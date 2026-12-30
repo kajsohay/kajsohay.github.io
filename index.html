@@ -63,6 +63,19 @@ footer{text-align:center;color:var(--sage);padding:40px 0;border-top:1px solid #
 .msg.a{background:#12a87b;color:#06211c;margin-left:auto;border-bottom-right-radius:5px;font-weight:600}
 .msg:nth-child(1){animation-delay:.8s}.msg:nth-child(2){animation-delay:1.7s}.msg:nth-child(3){animation-delay:2.6s}.msg:nth-child(4){animation-delay:3.5s}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+
+.card{cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(3,18,15,.82);z-index:50;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.mbox{background:#0a2e26;border:1px solid #2ee6a8;border-radius:26px;max-width:560px;width:100%;padding:34px;animation:pop .35s ease}
+.mbox h3{font-size:26px;margin-bottom:12px}.mbox p{color:#d7e2dc;line-height:1.8;margin-bottom:20px}
+.mbox .x{float:right;background:none;border:none;color:#afc0b9;font-size:26px;cursor:pointer}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.tab{background:#0a2e26;border:1px solid #14503f;color:#afc0b9;padding:10px 22px;border-radius:999px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.tab.on{background:#12a87b;color:#06211c;border-color:#12a87b}
+@media(max-width:640px){.hero{padding:44px 0 34px}.chat{margin-top:30px}.btn{display:block;text-align:center}.btn.ghost{margin-left:0}section{padding:40px 0}.terms{padding:24px}}
+@media(min-width:641px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body><div class="blob b1"></div><div class="blob b2"></div>
@@ -82,11 +95,11 @@ footer{text-align:center;color:var(--sage);padding:40px 0;border-top:1px solid #
 <section id="services">
   <h2>আমাদের সার্ভিস</h2>
   <p class="sub">যা যা পাবেন এক ছাদের নিচে</p>
-  <div class="grid">
-    <div class="card reveal"><span class="soon">অতি শীঘ্রই আসছে</span><div class="ic">🤖</div><h3>AI ইনবক্স এজেন্ট</h3><p>কাস্টমার পণ্যের নাম বললেই সঙ্গে সঙ্গে ছবি, দাম, সাইজ — তারপর অর্ডার পর্যন্ত। আপনি ঘুমে থাকলেও পেজ জেগে থাকবে।</p><div class="price">লঞ্চে জানানো হবে</div></div>
-    <div class="card reveal"><div class="ic">💬</div><h3>রিপ্লাই ও ক্যাপশন কিট</h3><p>বিক্রেতাদের জন্য তৈরি উত্তর আর ক্যাপশনের সংগ্রহ — দাম, ডেলিভারি, অর্ডার, অভিযোগ সব পরিস্থিতির জন্য।</p><div class="price">শীঘ্রই</div></div>
-    <div class="card reveal"><div class="ic">🎬</div><h3>ভিডিও প্যাক</h3><p>ফোনেই ফেসলেস ভিডিও — স্ক্রিপ্ট, বাংলা ভয়েস আর এডিটিংয়ের পুরো গাইড, নমুনাসহ।</p><div class="price">শীঘ্রই</div></div>
-    <div class="card reveal"><div class="ic">🎨</div><h3>পোস্ট ও পেজ সাজানো</h3><p>প্রফেশনাল পোস্ট ডিজাইন, কভার, লোগো আর পেজ সেটআপ — আপনার ব্র্যান্ডের নিজস্ব পরিচয়ে।</p><div class="price">আলোচনা সাপেক্ষে</div></div>
+  <div class="tabs"><button class="tab on" onclick="filterSvc(this,'all')">সব সার্ভিস</button><button class="tab" onclick="filterSvc(this,'agent')">AI এজেন্ট</button><button class="tab" onclick="filterSvc(this,'kit')">কিট ও প্যাক</button><button class="tab" onclick="filterSvc(this,'design')">ডিজাইন</button></div><div class="grid">
+    <div class="card reveal" data-cat="agent" data-cat="kit" data-cat="kit" data-cat="design" onclick="openSvc(this)"><span class="soon">অতি শীঘ্রই আসছে</span><div class="ic">🤖</div><h3>AI ইনবক্স এজেন্ট</h3><p>কাস্টমার পণ্যের নাম বললেই সঙ্গে সঙ্গে ছবি, দাম, সাইজ — তারপর অর্ডার পর্যন্ত। আপনি ঘুমে থাকলেও পেজ জেগে থাকবে।</p><div class="price">লঞ্চে জানানো হবে</div></div>
+    <div class="card reveal" onclick="openSvc(this)"><div class="ic">💬</div><h3>রিপ্লাই ও ক্যাপশন কিট</h3><p>বিক্রেতাদের জন্য তৈরি উত্তর আর ক্যাপশনের সংগ্রহ — দাম, ডেলিভারি, অর্ডার, অভিযোগ সব পরিস্থিতির জন্য।</p><div class="price">শীঘ্রই</div></div>
+    <div class="card reveal" onclick="openSvc(this)"><div class="ic">🎬</div><h3>ভিডিও প্যাক</h3><p>ফোনেই ফেসলেস ভিডিও — স্ক্রিপ্ট, বাংলা ভয়েস আর এডিটিংয়ের পুরো গাইড, নমুনাসহ।</p><div class="price">শীঘ্রই</div></div>
+    <div class="card reveal" onclick="openSvc(this)"><div class="ic">🎨</div><h3>পোস্ট ও পেজ সাজানো</h3><p>প্রফেশনাল পোস্ট ডিজাইন, কভার, লোগো আর পেজ সেটআপ — আপনার ব্র্যান্ডের নিজস্ব পরিচয়ে।</p><div class="price">আলোচনা সাপেক্ষে</div></div>
   </div>
 </section>
 
@@ -103,7 +116,7 @@ footer{text-align:center;color:var(--sage);padding:40px 0;border-top:1px solid #
 <section id="payment" class="pay">
   <h2>পেমেন্ট</h2>
   <p class="sub">সহজ ও নিরাপদ</p>
-  <div class="box"><b>বিকাশে পেমেন্ট</b><p style="margin-top:8px;line-height:1.7">লঞ্চের পর বিকাশ নম্বর ও পেমেন্টের নিয়ম এখানে দেওয়া হবে।<br>পেমেন্টের আগে সবসময় আমাদের ফেসবুক পেজে মেসেজ করে নিশ্চিত হোন।</p></div>
+  <div class="box"><b>বিকাশে পেমেন্ট করুন</b><p style="margin:10px 0 18px;line-height:1.8">১. সার্ভিস বেছে ফর্ম পূরণ করুন<br>২. আমরা মেসেজে বিকাশ নম্বর ও পরিমাণ জানাব<br>৩. বিকাশে পেমেন্ট করে স্ক্রিনশট পাঠান<br>৪. সঙ্গে সঙ্গে সার্ভিস চালু</p><a class="btn" href="https://kajsohay.github.io/kajsohay-form/">অর্ডার শুরু করুন</a></div>
 </section>
 
 <section id="terms">
@@ -124,5 +137,9 @@ footer{text-align:center;color:var(--sage);padding:40px 0;border-top:1px solid #
   <a href="https://www.facebook.com/kajsohay">facebook.com/kajsohay</a>
 </footer>
 </div>
-<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script></body>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script><div class="modal" id="modal" onclick="if(event.target==this)closeSvc()"><div class="mbox"><button class="x" onclick="closeSvc()">✕</button><h3 id="mt"></h3><p id="md"></p><a class="btn" href="https://kajsohay.github.io/kajsohay-form/">ফ্রি ট্রায়ালের আবেদন করুন</a></div></div><script>
+function openSvc(c){document.getElementById('mt').textContent=c.querySelector('h3').textContent;document.getElementById('md').textContent=c.querySelector('p').textContent+' বিস্তারিত জানতে ও ফ্রি ট্রায়াল পেতে নিচের ফর্মটি পূরণ করুন — লঞ্চ হলেই আমরাই যোগাযোগ করব ইনশাআল্লাহ।';document.getElementById('modal').classList.add('open')}
+function closeSvc(){document.getElementById('modal').classList.remove('open')}
+function filterSvc(b,cat){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.card').forEach(c=>c.style.display=(cat=='all'||c.dataset.cat==cat)?'':'none')}
+</script></body>
 </html>
