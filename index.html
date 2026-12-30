@@ -166,5 +166,44 @@ document.getElementById('pok').style.display='block';this.querySelector('button'
 function openSvc(c){document.getElementById('mt').textContent=c.querySelector('h3').textContent;document.getElementById('md').textContent=c.querySelector('p').textContent+' বিস্তারিত জানতে ও ফ্রি ট্রায়াল পেতে নিচের ফর্মটি পূরণ করুন — লঞ্চ হলেই আমরাই যোগাযোগ করব ইনশাআল্লাহ।';document.getElementById('modal').classList.add('open')}
 function closeSvc(){document.getElementById('modal').classList.remove('open')}
 function filterSvc(b,cat){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.card').forEach(c=>c.style.display=(cat=='all'||c.dataset.cat==cat)?'':'none')}
-</script></body>
+</script>
+<style>
+#chatbtn{position:fixed;bottom:22px;right:22px;width:62px;height:62px;border-radius:50%;background:#12a87b;border:none;font-size:28px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:60;animation:float 3s ease-in-out infinite}
+#chatbox{display:none;position:fixed;bottom:96px;right:22px;width:min(360px,calc(100vw - 32px));background:#f2f4f1;color:#0c1714;border-radius:24px;overflow:hidden;z-index:60;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+#chatbox.open{display:block;animation:pop .3s ease}
+#chead{background:#06211c;color:#f2f4f1;padding:16px 20px;font-weight:700}
+#chead span{display:block;font-size:13px;color:#2ee6a8;font-weight:500}
+#cbody{height:320px;overflow-y:auto;padding:16px}
+.cm{max-width:84%;padding:10px 14px;border-radius:16px;margin-bottom:9px;line-height:1.55;font-size:14.5px}
+.cm.b{background:#e2e8e4;border-bottom-left-radius:4px}
+.cm.u{background:#12a87b;margin-left:auto;border-bottom-right-radius:4px;font-weight:600}
+#cfoot{display:flex;gap:8px;padding:12px;border-top:1px solid #dde5e0}
+#cinput{flex:1;padding:12px 14px;border-radius:999px;border:1px solid #c9d4ce;font-family:inherit;font-size:15px}
+#csend{background:#12a87b;border:none;border-radius:999px;padding:0 20px;font-family:inherit;font-weight:700;cursor:pointer}
+.qr{display:inline-block;background:#fff;border:1px solid #12a87b;color:#0b6e50;border-radius:999px;padding:6px 13px;margin:0 6px 8px 0;font-size:13.5px;cursor:pointer;font-family:inherit}
+</style>
+<button id="chatbtn" onclick="toggleChat()">💬</button>
+<div id="chatbox"><div id="chead">KajSohay সহায়ক<span>● অনলাইন — সঙ্গে সঙ্গে উত্তর</span></div>
+<div id="cbody"></div>
+<div id="cfoot"><input id="cinput" placeholder="প্রশ্ন লিখুন..." onkeydown="if(event.key=='Enter')sendChat()"><button id="csend" onclick="sendChat()">পাঠান</button></div></div>
+<script>
+var greeted=false;
+function toggleChat(){var b=document.getElementById('chatbox');b.classList.toggle('open');if(!greeted){greeted=true;bot('আসসালামু আলাইকুম! আমি KajSohay-র সহায়ক। কী জানতে চান?');quick(['সার্ভিস কী কী?','ফ্রি ট্রায়াল কীভাবে?','দাম কত?','পেমেন্ট কীভাবে?'])}}
+function add(t,c){var d=document.createElement('div');d.className='cm '+c;d.textContent=t;var b=document.getElementById('cbody');b.appendChild(d);b.scrollTop=b.scrollHeight}
+function bot(t){setTimeout(function(){add(t,'b')},450)}
+function quick(list){var b=document.getElementById('cbody');list.forEach(function(q){var btn=document.createElement('button');btn.className='qr';btn.textContent=q;btn.onclick=function(){ask(q)};b.appendChild(btn)})}
+function ask(q){add(q,'u');reply(q)}
+function sendChat(){var i=document.getElementById('cinput');if(!i.value.trim())return;ask(i.value.trim());i.value=''}
+function reply(q){q=q.toLowerCase();
+if(/সার্ভিস|কী কী|কি কি|service/.test(q))bot('আমাদের সার্ভিস: ১) AI ইনবক্স এজেন্ট — ছবি, দাম, সাইজসহ অর্ডার পর্যন্ত উত্তর, ২) রিপ্লাই ও ক্যাপশন কিট, ৩) ভিডিও প্যাক, ৪) পোস্ট ও পেজ ডিজাইন। সব এক জায়গায়!');
+else if(/ট্রায়াল|trial|ফ্রি|free/.test(q))bot('ফ্রি ট্রায়ালের জন্য ওয়েবসাইটের ফর্মটি পূরণ করুন — কোনো পেমেন্ট লাগবে না। লঞ্চ হলেই সবার আগে আপনাকে জানাব ইনশাআল্লাহ।');
+else if(/দাম|মূল্য|price|কত টাকা|চার্জ/.test(q))bot('সার্ভিসটি অতি শীঘ্রই লঞ্চ হচ্ছে। নির্দিষ্ট চার্জ লঞ্চের সময় জানানো হবে — তার আগে ফ্রি ট্রায়ালে পরীক্ষা করে দেখতে পারবেন।');
+else if(/পেমেন্ট|বিকাশ|bkash|টাকা পাঠা/.test(q))bot('বিকাশে পেমেন্ট করুন এই নম্বরে: 01874049936 (Personal)। তারপর ওয়েবসাইটের পেমেন্ট ফর্মে আপনার নম্বরের শেষ ৩ সংখ্যা দিয়ে নিশ্চিত করুন।');
+else if(/এজেন্ট|agent|অর্ডার|ইনবক্স/.test(q))bot('AI এজেন্ট কাস্টমারের মেসেজের উত্তর দেবে সঙ্গে সঙ্গে — পণ্যের ছবি, দাম, সাইজ, তারপর অর্ডার পর্যন্ত। আপনি ঘুমে থাকলেও পেজ জেগে থাকবে।');
+else if(/কবে|লঞ্চ|launch|আসবে/.test(q))bot('অতি শীঘ্রই আসছে ইনশাআল্লাহ। ফর্ম পূরণ করে রাখলে লঞ্চের খবর সবার আগে পাবেন।');
+else if(/সালাম|হ্যালো|hello|hi/.test(q))bot('ওয়া আলাইকুমুস সালাম! কীভাবে সাহায্য করতে পারি?');
+else if(/ধন্যবাদ|thanks/.test(q))bot('আপনাকেও ধন্যবাদ! আর কিছু জানতে চাইলে বলুন।');
+else bot('ধন্যবাদ! এই প্রশ্নের উত্তর আমাদের টিম দেবে। ফেসবুক পেজে মেসেজ করুন: facebook.com/kajsohay — অথবা ফর্ম পূরণ করে রাখুন, আমরাই যোগাযোগ করব।');}
+</script>
+</body>
 </html>
