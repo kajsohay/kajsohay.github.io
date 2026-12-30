@@ -116,7 +116,32 @@ footer{text-align:center;color:var(--sage);padding:40px 0;border-top:1px solid #
 <section id="payment" class="pay">
   <h2>পেমেন্ট</h2>
   <p class="sub">সহজ ও নিরাপদ</p>
-  <div class="box"><b>বিকাশে পেমেন্ট করুন</b><p style="margin:10px 0 18px;line-height:1.8">১. সার্ভিস বেছে ফর্ম পূরণ করুন<br>২. আমরা মেসেজে বিকাশ নম্বর ও পরিমাণ জানাব<br>৩. বিকাশে পেমেন্ট করে স্ক্রিনশট পাঠান<br>৪. সঙ্গে সঙ্গে সার্ভিস চালু</p><a class="btn" href="https://kajsohay.github.io/kajsohay-form/">অর্ডার শুরু করুন</a></div>
+  <div class="box"><b>বিকাশে পেমেন্ট করুন</b><p style="margin:10px 0 18px;line-height:1.8">১. সার্ভিস বেছে ফর্ম পূরণ করুন<br>২. বিকাশে টাকা পাঠান এই নম্বরে: <b style="font-size:20px">01874049936</b> (Personal)<br>৩. নিচের ফর্মে শেষ ৩ সংখ্যা দিয়ে নিশ্চিত করুন<br>৪. সঙ্গে সঙ্গে সার্ভিস চালু</p><a class="btn" href="https://kajsohay.github.io/kajsohay-form/">অর্ডার শুরু করুন</a></div>
+
+<div class="terms" style="margin-top:26px;text-align:left">
+<h3 style="text-align:center;font-size:23px;margin-bottom:6px">পেমেন্ট নিশ্চিত করুন</h3>
+<p style="text-align:center;color:var(--sage);margin-bottom:20px">বিকাশে টাকা পাঠানোর পর নিচের তথ্য দিন</p>
+<form id="payform">
+<label>আপনার নাম</label><input required id="pn" placeholder="নাম লিখুন">
+<label>মোবাইল নম্বর</label><input required id="pm" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}">
+<label>যে নম্বর থেকে টাকা পাঠিয়েছেন, তার শেষ ৩টি সংখ্যা</label><input required id="pl" placeholder="যেমন: ৭৮৯" maxlength="3" pattern="[0-9০-৯]{3}">
+<label>পাঠানো টাকার পরিমাণ (টাকা)</label><input required id="pa" type="number" min="1" placeholder="যেমন: ৫০০">
+<button class="btn" style="width:100%;border:none;cursor:pointer;font-family:inherit" type="submit">সাবমিট করুন</button>
+<p id="pok" style="display:none;text-align:center;color:var(--mint);font-weight:700;margin-top:16px">ধন্যবাদ! পেমেন্টের তথ্য পৌঁছেছে। যাচাই করে আমরাই জানাব ইনশাআল্লাহ।</p>
+</form></div>
+<style>#payform label{display:block;margin:14px 0 6px;font-weight:600}#payform input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #14503f;background:#06211c;color:#f2f4f1;font-family:inherit;font-size:16px}</style>
+<script>
+document.getElementById('payform').addEventListener('submit',function(e){e.preventDefault();
+var d=new FormData();
+d.append('entry.1954261751',document.getElementById('pn').value);
+d.append('entry.503853700','পেমেন্ট নিশ্চিতকরণ');
+d.append('entry.933642585','-');
+d.append('entry.702446294',document.getElementById('pm').value);
+d.append('entry.715654429','বিকাশ শেষ ৩ সংখ্যা: '+document.getElementById('pl').value+', পরিমাণ: '+document.getElementById('pa').value+' টাকা');
+d.append('entry.274070866','-');
+fetch('https://docs.google.com/forms/d/e/1FAIpQLSdZPlMFt92SqIBTyZKiMQ0wroLtNtkDQ5D3lo5xLpaRK8vyZw/formResponse',{method:'POST',mode:'no-cors',body:d});
+document.getElementById('pok').style.display='block';this.querySelector('button').disabled=true;});
+</script>
 </section>
 
 <section id="terms">
