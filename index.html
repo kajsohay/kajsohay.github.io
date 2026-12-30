@@ -1,165 +1,261 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KajSohay — বিক্রেতাদের all-in-one সমাধান</title>
-<meta name="description" content="AI এজেন্ট, পোস্ট, ক্যাপশন, ভিডিও — ফেসবুক বিক্রেতাদের সব সমাধান এক জায়গায়।">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<title>KajSohay — বিক্রেতার সব কাজ, এক জায়গায়</title>
+<meta name="description" content="AI এজেন্ট, পোস্ট, ক্যাপশন, ভিডিও — ফেসবুক বিক্রেতাদের all-in-one সমাধান।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--deep:#06211c;--emerald:#12a87b;--mint:#2ee6a8;--ivory:#f2f4f1;--sage:#afc0b9;--ink:#0c1714}
+:root{--bg:#04150f;--bg2:#06211c;--card:#0a2e26;--line:#14503f;--ivory:#f2f4f1;--sage:#afc0b9;--em:#12a87b;--mint:#2ee6a8;--ink:#0c1714}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:'Hind Siliguri',sans-serif;background:var(--deep);color:var(--ivory);overflow-x:hidden}
-a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.blob{position:fixed;border-radius:50%;filter:blur(100px);opacity:.32;z-index:-1;animation:float 12s ease-in-out infinite}
-.b1{width:500px;height:500px;background:#12a87b;top:-180px;right:-140px}.b2{width:400px;height:400px;background:#0b6e50;bottom:-160px;left:-140px;animation-delay:-6s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(42px)}}
-@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-header{position:sticky;top:12px;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 18px;background:rgba(6,33,28,.82);border:1px solid rgba(46,230,168,.28);border-radius:20px;margin-top:14px;backdrop-filter:blur(12px)}
-.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
-.tile{width:44px;height:44px;background:linear-gradient(135deg,#2ee6a8,#12a87b);color:#06211c;box-shadow:0 8px 24px rgba(46,230,168,.45);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;position:relative}
-.tile::after{content:'';position:absolute;top:7px;right:7px;width:7px;height:7px;background:#fff;border-radius:50%}
-.logo b{font-family:Poppins,sans-serif;font-size:24px;color:#fff;display:block;line-height:1}
-.logo small{font-size:12.5px;color:#cfe0d8}
-nav{display:flex;align-items:center;gap:20px}nav a{color:var(--sage);font-weight:500;white-space:nowrap}nav a:hover{color:var(--mint)}
-.btn{display:inline-block;background:var(--emerald);color:var(--ink);font-weight:700;font-size:17px;padding:14px 32px;border-radius:999px;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(18,168,123,.45)}
-.btn.ghost{background:transparent;color:var(--mint);border:2px solid var(--emerald)}
-.btn.sm{padding:10px 22px;font-size:15px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:72px 0 56px}
-.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.28;animation:up 1s ease both}
-.hero h1 em{color:var(--mint);font-style:normal}
-.hero p{color:var(--sage);font-size:19px;margin:20px 0 30px;line-height:1.75;animation:up 1s .15s ease both}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;animation:up 1s .3s ease both}
-.badge{display:inline-block;background:#0a2e26;border:1px solid #14503f;color:var(--mint);padding:6px 16px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:18px;animation:up 1s ease both}
-.phone{max-width:390px;margin:0 auto;width:100%;background:#0a2e26;border:1px solid rgba(46,230,168,.35);border-radius:42px;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.55);animation:up 1s .4s ease both}
-.screen{background:var(--ivory);color:var(--ink);border-radius:32px;padding:20px 16px;min-height:470px}
-.phead{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #dde5e0;margin-bottom:16px}
-.phead .av{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2ee6a8,#12a87b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#06211c}
-.phead b{display:block;line-height:1.2}.phead span{font-size:12.5px;color:#12a87b;font-weight:600}
-.msg{max-width:84%;padding:11px 15px;border-radius:18px;margin-bottom:10px;line-height:1.55;font-size:15px;opacity:0;animation:msgloop 12s ease infinite}
-.msg.c{background:#e2e8e4;border-bottom-left-radius:5px}
-.msg.a{background:#12a87b;color:#06211c;margin-left:auto;border-bottom-right-radius:5px;font-weight:600}
-.msg:nth-child(2){animation-delay:.4s}.msg:nth-child(3){animation-delay:2.2s}.msg:nth-child(4){animation-delay:4s}.msg:nth-child(5){animation-delay:5.8s}.msg:nth-child(6){animation-delay:7.6s}
-@keyframes msgloop{0%{opacity:0;transform:translateY(14px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-section{padding:58px 0}h2{text-align:center;font-size:clamp(27px,4vw,40px);margin-bottom:12px}
-.sub{text-align:center;color:var(--sage);margin-bottom:38px;font-size:17px}
-.channels{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.chan{display:flex;align-items:center;gap:13px;background:#0a2e26;border:1px solid #14503f;border-radius:20px;padding:18px 26px;font-size:18px;font-weight:600;transition:transform .3s,border-color .3s}
-.chan:hover{transform:translateY(-6px);border-color:var(--mint)}.chan svg{width:38px;height:38px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;text-align:center}
-.step{background:#0a2e26;border:1px solid #14503f;border-radius:22px;padding:28px 20px}
-.step .n{width:50px;height:50px;margin:0 auto 14px;background:var(--emerald);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700}
-.step p{color:var(--sage);line-height:1.7;font-size:15px;margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#0a2e26;border:1px solid #14503f;border-radius:22px;padding:28px;cursor:pointer;transition:transform .35s,border-color .35s}
-.card:hover{transform:translateY(-8px);border-color:var(--mint)}
-.card .ic{font-size:36px;margin-bottom:14px}.card h3{font-size:21px;margin-bottom:8px}
-.card p{color:var(--sage);line-height:1.7;font-size:15.5px}
-.card .price{margin-top:16px;font-weight:700;color:var(--mint);font-size:18px}
-.soon{display:inline-block;background:#14503f;color:var(--mint);padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:12px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
-.tab{background:#0a2e26;border:1px solid #14503f;color:var(--sage);padding:10px 22px;border-radius:999px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
-.tab.on{background:var(--emerald);color:var(--ink);border-color:var(--emerald)}
-.teaser{background:linear-gradient(135deg,#0a2e26,#0d3d31);border:1px solid rgba(46,230,168,.4);border-radius:30px;padding:48px;text-align:center}
-.teaser h2{margin-bottom:14px}.teaser p{color:var(--sage);max-width:620px;margin:0 auto 28px;line-height:1.8;font-size:17px}
-.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;max-width:860px;margin:0 auto}
-.pcard{background:#0a2e26;border:1px solid #14503f;border-radius:26px;padding:36px;text-align:center}
-.pcard.hot{border-color:var(--mint);box-shadow:0 24px 60px rgba(18,168,123,.28)}
-.pcard .amt{font-size:34px;font-weight:700;color:var(--mint);margin:14px 0}
-.pcard p{color:var(--sage);line-height:1.8;margin-bottom:24px}
-.paybox{text-align:center;margin-top:34px}.paybox .box{display:inline-block;background:var(--ivory);color:var(--ink);border-radius:22px;padding:30px 44px;text-align:left}
-.terms{background:#0a2e26;border:1px solid #14503f;border-radius:22px;padding:34px;max-width:820px;margin:26px auto 0;text-align:left}
-.terms li{margin:0 0 12px 20px;color:#d7e2dc;line-height:1.75}
-.faq{max-width:820px;margin:0 auto}
-.faq details{background:#0a2e26;border:1px solid #14503f;border-radius:18px;padding:20px 24px;margin-bottom:14px}
-.faq summary{font-weight:700;font-size:17.5px;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';float:right;color:var(--mint);font-size:22px}
-.faq details[open] summary::after{content:'−'}
-.faq p{color:var(--sage);line-height:1.8;margin-top:12px}
-.final{text-align:center;background:linear-gradient(135deg,#0d3d31,#06211c);border:1px solid rgba(46,230,168,.4);border-radius:30px;padding:56px 30px}
-.final p{color:var(--sage);margin:14px auto 30px;max-width:560px;line-height:1.8;font-size:17px}
-footer{text-align:center;color:var(--sage);padding:42px 0;border-top:1px solid #14503f;font-size:15px;line-height:2}
-footer a{margin:0 10px}footer a:hover{color:var(--mint)}
-.reveal{opacity:0;transform:translateY(34px);transition:all .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
-.modal{display:none;position:fixed;inset:0;background:rgba(3,18,15,.82);z-index:50;align-items:center;justify-content:center;padding:18px}
-.modal.open{display:flex}.mbox{background:#0a2e26;border:1px solid var(--mint);border-radius:26px;max-width:560px;width:100%;padding:34px;animation:pop .35s ease}
-.mbox h3{font-size:26px;margin-bottom:12px}.mbox p{color:#d7e2dc;line-height:1.8;margin-bottom:20px}
-.mbox .x{float:right;background:none;border:none;color:var(--sage);font-size:26px;cursor:pointer}
-@media(min-width:641px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:860px){nav a:not(.btn){display:none}.hero{grid-template-columns:1fr;padding:48px 0 40px;text-align:center}.hero .cta{justify-content:center}section{padding:42px 0}.teaser,.final{padding:36px 22px}.terms{padding:24px}.paybox .box{padding:26px}}
-</style></head>
-<body><div class="blob b1"></div><div class="blob b2"></div><div class="wrap">
-<header>
-<a class="logo" href="#"><span class="tile">ক</span><span><b>KajSohay</b><small>আপনার কাজে, আমাদের সহায়</small></span></a>
+body{background:var(--bg);color:var(--ivory);font-family:'Hind Siliguri',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:rgba(4,21,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:Poppins;font-weight:800;font-size:24px}
+.tile{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--mint),var(--em));display:grid;place-items:center;color:var(--ink);font-family:'Hind Siliguri';font-weight:700;font-size:24px;box-shadow:0 0 24px rgba(46,230,168,.45)}
+nav{margin-left:auto;display:flex;gap:24px;align-items:center;font-weight:600}
+nav a:hover{color:var(--mint)}
+.btn{display:inline-block;background:var(--em);color:var(--ink);font-weight:700;padding:15px 30px;border-radius:999px;font-size:17px;transition:.25s;border:none;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--mint);transform:translateY(-2px);box-shadow:0 14px 34px rgba(46,230,168,.35)}
+.btn.ghost{background:transparent;color:var(--ivory);border:1.5px solid var(--line)}
+.btn.sm{padding:10px 20px;font-size:15px}
+section{padding:96px 0;position:relative}
+.kicker{color:var(--mint);font-weight:700;letter-spacing:2px;font-size:14px;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(44px,7vw,84px);line-height:1.12;font-weight:700}
+h2{font-size:clamp(34px,5vw,58px);line-height:1.2;font-weight:700;margin-bottom:16px}
+h2 .hl,h1 .hl{color:var(--mint)}
+.sub{color:var(--sage);font-size:19px;line-height:1.75;max-width:720px}
+.hero{padding:80px 0 90px;background:radial-gradient(900px 500px at 85% 10%,rgba(18,168,123,.28),transparent 60%),radial-gradient(700px 420px at 5% 90%,rgba(46,230,168,.14),transparent 60%)}
+.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 16px;color:var(--mint);font-weight:600;margin-bottom:22px;background:rgba(18,168,123,.1)}
+.hero p.lead{color:var(--sage);font-size:20px;line-height:1.8;margin:24px 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}.note{color:var(--sage);margin-top:16px;font-size:15px}
+.phone{width:min(360px,100%);margin:auto;background:#0b1f19;border:1px solid var(--line);border-radius:42px;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.55);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.screen{background:#e9f2ec;border-radius:32px;padding:18px 14px;min-height:520px;color:var(--ink)}
+.phead{display:flex;gap:10px;align-items:center;border-bottom:1px solid #d5e0d8;padding-bottom:12px;margin-bottom:14px;font-weight:700}
+.phead .tile{width:36px;height:36px;font-size:20px;border-radius:10px}
+.phead small{display:block;color:#0b6e50;font-weight:600}
+.msg{max-width:84%;padding:11px 15px;border-radius:18px;margin-bottom:10px;line-height:1.55;font-size:15px;opacity:0;transform:translateY(14px);animation:msgIn .5s forwards}
+.msg.c{background:#fff;border-bottom-left-radius:5px}.msg.a{background:#c9f2df;margin-left:auto;border-bottom-right-radius:5px}
+@keyframes msgIn{to{opacity:1;transform:none}}
+.prod{background:#fff;border-radius:18px;padding:12px;margin:4px 0 10px auto;max-width:88%;opacity:0;animation:msgIn .5s forwards}
+.tee{height:110px;border-radius:14px;background:linear-gradient(135deg,#123b30,#0a2e26);display:grid;place-items:center;font-size:52px}
+.chips span{display:inline-block;border:1.5px solid var(--em);color:#0b6e50;border-radius:999px;padding:3px 13px;margin:8px 5px 0 0;font-weight:700}
+.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--em)}
+.card h3{font-size:23px;margin:14px 0 10px}.card p{color:var(--sage);line-height:1.75}
+.icon{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:30px;font-weight:800;font-family:Poppins;color:#fff}
+.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}.wa{background:#25d366}
+.alt{background:var(--bg2)}
+.stepNum{width:54px;height:54px;border-radius:50%;background:var(--em);color:var(--ink);display:grid;place-items:center;font-size:24px;font-weight:800;font-family:Poppins;margin-bottom:16px}
+.timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:44px}
+.tstep{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 14px;text-align:center}
+.tstep b{color:var(--mint);font-family:Poppins}.tstep p{color:var(--sage);font-size:14.5px;line-height:1.6;margin-top:8px}
+.mock{background:#081d16;border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.mockBar{display:flex;gap:8px;margin-bottom:18px}.dot{width:12px;height:12px;border-radius:50%}
+.row{display:flex;justify-content:space-between;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin-bottom:11px}
+.row span{color:var(--sage)}.pill{background:rgba(46,230,168,.15);color:var(--mint);border-radius:999px;padding:3px 13px;font-weight:700;font-size:14px;white-space:nowrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.teach{background:#e9f2ec;color:var(--ink);border-radius:26px;padding:26px}
+.teach .you{background:#fff;border-radius:16px;padding:15px 18px;margin-bottom:12px;font-weight:600}
+.teach .ai{background:#c9f2df;border-radius:16px;padding:15px 18px;line-height:1.7}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch;margin-top:44px}
+.vsBadge{align-self:center;width:64px;height:64px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;font-family:Poppins;font-weight:800;font-size:20px}
+.vs ul{list-style:none;margin-top:14px}.vs li{color:var(--sage);line-height:2}
+.big{font-size:clamp(40px,6vw,68px);font-weight:700;color:var(--mint);line-height:1.15}
+.priceCard{background:linear-gradient(160deg,#0d3a2d,#07231b);border:1.5px solid var(--em);border-radius:30px;padding:40px}
+#payform label{display:block;margin:14px 0 6px;font-weight:600}
+#payform input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ivory);font-family:inherit;font-size:16px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:13px}
+.faq summary{font-weight:700;font-size:18px;cursor:pointer}.faq p{color:var(--sage);line-height:1.8;margin-top:10px}
+.final{text-align:center;background:radial-gradient(700px 380px at 50% 0,rgba(46,230,168,.22),transparent 65%),var(--card);border:1px solid var(--line);border-radius:36px;padding:70px 30px}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--sage)}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px}
+footer h4{color:var(--ivory);margin-bottom:14px}footer a{display:block;line-height:2.1}footer a:hover{color:var(--mint)}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){nav a:not(.btn){display:none}.heroGrid,.split{grid-template-columns:1fr}.g3,.g4,.g2{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}.vs{grid-template-columns:1fr}.vsBadge{margin:auto}.fgrid{grid-template-columns:1fr 1fr}section{padding:64px 0}}
+</style></head><body>
+<header><div class="wrap hbar">
+<a class="logo" href="#"><span class="tile">ক</span>KajSohay</a>
 <nav><a href="#how">কীভাবে কাজ করে</a><a href="#features">ফিচার</a><a href="#pricing">দাম</a><a href="#faq">প্রশ্নোত্তর</a><a href="agent.html">লগইন</a><a class="btn sm" href="https://kajsohay.github.io/kajsohay-form/">ফ্রি শুরু করুন</a></nav>
-</header>
+</div></header>
 
-<div class="hero">
-<div><span class="badge">বিক্রেতাদের all-in-one সমাধান</span>
-<h1>আপনি ঘুমে থাকলেও<br><em>আপনার পেজ জেগে থাকবে।</em></h1>
-<p>কাস্টমার পণ্যের নাম বললেই সঙ্গে সঙ্গে ছবি, দাম, সাইজ — তারপর অর্ডার পর্যন্ত। পোস্ট, ক্যাপশন, ভিডিওসহ বিক্রেতার সব কাজ এক জায়গায়।</p>
-<div class="cta"><a class="btn" href="https://kajsohay.github.io/kajsohay-form/">ফ্রি ট্রায়ালের আবেদন করুন</a><a class="btn ghost" href="agent.html">এজেন্ট বানিয়ে দেখুন</a></div></div>
+<section class="hero"><div class="wrap heroGrid">
+<div><span class="badge">● অতি শীঘ্রই আসছে — ফ্রি ট্রায়ালের আবেদন চলছে</span>
+<h1>আপনি ঘুমে,<br><span class="hl">আপনার পেজ জেগে।</span></h1>
+<p class="lead">কাস্টমার মেসেজ দিলেই উত্তর যাবে সঙ্গে সঙ্গে — ছবি, দাম, সাইজসহ অর্ডার পর্যন্ত। ফেসবুক, ইনস্টাগ্রাম, হোয়াটসঅ্যাপ — বিক্রেতার সব কাজ এক জায়গায়।</p>
+<div class="cta"><a class="btn" href="https://kajsohay.github.io/kajsohay-form/">ফ্রি ট্রায়ালের আবেদন করুন</a><a class="btn ghost" href="agent.html">এজেন্ট বানিয়ে দেখুন</a></div>
+<p class="note">কার্ড লাগবে না · আগে পরীক্ষা, পরে সিদ্ধান্ত</p></div>
 <div class="phone"><div class="screen">
-<div class="phead"><span class="av">ক</span><span><b>আপনার পেজ</b><span>● এজেন্ট অনলাইনে</span></span></div>
-<div class="msg c">ভাই, কালো টি-শার্টটা আছে?</div>
-<div class="msg a">আছে ভাই ✅ ছবি পাঠালাম। দাম ৫৫০ টাকা, সাইজ M, L, XL।</div>
-<div class="msg c">L সাইজটা নেব।</div>
-<div class="msg a">ধন্যবাদ! নাম, ঠিকানা আর মোবাইল নম্বরটা দিন।</div>
-<div class="msg c">রহিম, মিরপুর, ঢাকা। 01XXXXXXXXX</div>
+<div class="phead"><span class="tile">ক</span><div>আপনার পেজ<small>● এজেন্ট সক্রিয়</small></div></div>
+<div class="msg c" style="animation-delay:.4s">ভাই, কালো টি-শার্টটা আছে?</div>
+<div class="prod" style="animation-delay:1.4s"><div class="tee">👕</div><b>কালো টি-শার্ট — ৫৫০ টাকা</b><div class="chips"><span>M</span><span>L</span><span>XL</span></div></div>
+<div class="msg c" style="animation-delay:2.6s">L সাইজ, অর্ডার করব</div>
+<div class="msg a" style="animation-delay:3.6s">ধন্যবাদ! নাম, মোবাইল নম্বর আর ঠিকানা দিন, অর্ডার নিশ্চিত করে দিচ্ছি।</div>
+<div class="msg a" style="animation-delay:4.8s">✅ অর্ডার নিশ্চিত হয়েছে</div>
 </div></div>
+</div></section>
+
+<section style="padding:56px 0"><div class="wrap">
+<p class="kicker" style="text-align:center">যেখানে কাস্টমার, সেখানেই উত্তর</p>
+<div class="grid g3">
+<div class="card reveal"><div class="icon fb">f</div><h3>ফেসবুক মেসেঞ্জার</h3><p>পেজের ইনবক্সে সঙ্গে সঙ্গে উত্তর, পোস্টের কমেন্টেও রিপ্লাই আর ইনবক্সে বিস্তারিত।</p></div>
+<div class="card reveal"><div class="icon ig">◎</div><h3>ইনস্টাগ্রাম</h3><p>ডিএমে ছবি চাইলে ছবি, দাম চাইলে দাম — একই এজেন্ট, একই যত্ন।</p></div>
+<div class="card reveal"><div class="icon wa">✆</div><h3>WhatsApp Business</h3><p>নিজের নম্বরেই অর্ডার নেওয়া, কাস্টমারের সঙ্গে সরাসরি যোগাযোগ।</p></div>
+</div></div></section>
+
+<section id="how" class="alt"><div class="wrap">
+<p class="kicker">কীভাবে কাজ করে</p><h2>একটা অর্ডার, <span class="hl">সাত ধাপে শেষ</span></h2>
+<p class="sub">কাস্টমারের প্রথম মেসেজ থেকে অর্ডার নিশ্চিত পর্যন্ত — আপনি হাত না দিলেও সব এগিয়ে যাবে।</p>
+<div class="timeline">
+<div class="tstep reveal"><b>০১</b><p>কাস্টমার মেসেজ দেয়</p></div>
+<div class="tstep reveal"><b>০২</b><p>এজেন্ট সালাম দিয়ে স্বাগত জানায়</p></div>
+<div class="tstep reveal"><b>০৩</b><p>পণ্যের ছবি ও দাম পাঠায়</p></div>
+<div class="tstep reveal"><b>০৪</b><p>সাইজ ও রঙ বেছে নেয় কাস্টমার</p></div>
+<div class="tstep reveal"><b>০৫</b><p>নাম, নম্বর, ঠিকানা নেয়</p></div>
+<div class="tstep reveal"><b>০৬</b><p>অর্ডার নিশ্চিত করে রসিদ পাঠায়</p></div>
+<div class="tstep reveal"><b>০৭</b><p>আপনার ড্যাশবোর্ডে অর্ডার জমা হয়</p></div>
+</div></div></section>
+
+<section><div class="wrap split">
+<div class="reveal"><p class="kicker">মানুষের হাতে হস্তান্তর</p><h2>জটিল হলে <span class="hl">আপনার কাছেই আসবে</span></h2>
+<p class="sub">অভিযোগ, রিফান্ড বা বিশেষ অনুরোধ এলে এজেন্ট নিজে সিদ্ধান্ত নেবে না। কারণসহ চ্যাটটা আপনার কাছে পাঠিয়ে দেবে, আপনি এক চাপে দায়িত্ব নেবেন। কাজ শেষ হলে আবার এজেন্টের হাতে ফিরে যাবে।</p></div>
+<div class="mock reveal"><div class="mockBar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span></div>
+<div class="row"><div><b>রহিম উদ্দিন</b><br><span>রিফান্ডের বিষয়ে কথা বলতে চান</span></div><span class="pill">আপনার অপেক্ষায়</span></div>
+<div class="row"><div><b>ফাতেমা আক্তার</b><br><span>অর্ডার নিশ্চিত হয়েছে</span></div><span class="pill">এজেন্ট সামলেছে</span></div>
+<div class="row"><div><b>করিম হোসেন</b><br><span>ডেলিভারির খবর জানতে চান</span></div><span class="pill">এজেন্ট সামলেছে</span></div>
+</div></div></section>
+
+<section id="features" class="alt"><div class="wrap">
+<p class="kicker">ড্যাশবোর্ড</p><h2>সব চ্যাট, সব অর্ডার — <span class="hl">এক পর্দায়</span></h2>
+<p class="sub">ফেসবুক, ইনস্টাগ্রাম, হোয়াটসঅ্যাপের সব কথোপকথন এক জায়গায়। কে অপেক্ষায়, কার অর্ডার হলো, কোন পণ্য বেশি চলছে — সব চোখের সামনে।</p>
+<div class="grid g4" style="margin-top:44px">
+<div class="card reveal"><h3>📥 এক ইনবক্স</h3><p>সব চ্যানেলের মেসেজ একসাথে, অপেক্ষার সময় অনুযায়ী সাজানো।</p></div>
+<div class="card reveal"><h3>🧾 অর্ডার তালিকা</h3><p>নাম, নম্বর, ঠিকানা, পণ্য — গোছানো তালিকা, কুরিয়ারে পাঠানো সহজ।</p></div>
+<div class="card reveal"><h3>👥 কাস্টমার ইতিহাস</h3><p>কে আগে কী কিনেছে, কার সঙ্গে কী কথা হয়েছে — সব মনে থাকবে।</p></div>
+<div class="card reveal"><h3>📊 হিসাব ও রিপোর্ট</h3><p>কত উত্তর গেল, কত অর্ডার হলো — পরিষ্কার হিসাব প্রতিদিন।</p></div>
+</div></div></section>
+
+<section><div class="wrap split">
+<div class="teach reveal">
+<div class="you">আপনি: "ডেলিভারি চার্জ এখন থেকে ৮০ টাকা করো"</div>
+<div class="ai">এজেন্ট: ঠিক আছে! আগে ছিল ১০০ টাকা, এখন থেকে কাস্টমারকে ৮০ টাকাই বলব। নমুনা উত্তর দেখুন — পছন্দ হলে চালু করে দিচ্ছি। ✅</div>
 </div>
-
-<section><h2>যেখানে কাস্টমার, সেখানেই উত্তর</h2><p class="sub">তিনটি চ্যানেলেই এজেন্ট কাজ করবে</p>
-<div class="channels">
-<div class="chan reveal"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1877f2"/><path d="M30 42V27h5l1-6h-6v-4c0-2 1-3 3-3h3V9h-5c-5 0-7 3-7 7v5h-4v6h4v15z" fill="#fff"/></svg>ফেসবুক</div>
-<div class="chan reveal"><svg viewBox="0 0 48 48"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="12" fill="url(#ig)"/><circle cx="24" cy="24" r="9" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="36" cy="12" r="3" fill="#fff"/></svg>ইনস্টাগ্রাম</div>
-<div class="chan reveal"><svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="11" fill="#25d366"/><path d="M24 10a13 13 0 0 0-11 20L11 38l8-2a13 13 0 1 0 5-26z" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 17c0 7 5 12 12 12l2-4-5-2-2 2c-2-1-4-3-5-5l2-2-2-5z" fill="#fff"/><path d="M36 8v8M32 12h8" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>WhatsApp Business</div>
+<div class="reveal"><p class="kicker">এজেন্ট ডেস্ক</p><h2>সাধারণ কথায় <span class="hl">শেখান এজেন্টকে</span></h2>
+<p class="sub">কোনো জটিল সেটিংস নয়। নিজের ভাষায় বললেই এজেন্ট শিখে নেবে — দাম বদল, নতুন অফার, দোকানের সময়। বদলানোর আগে নমুনা উত্তর দেখিয়ে নেবে, ভুল হলে এক চাপে আগের অবস্থায় ফেরা যাবে।</p>
+<p style="margin-top:22px"><a class="btn ghost" href="agent.html">নিজের এজেন্ট বানিয়ে দেখুন →</a></p></div>
 </div></section>
 
-<section id="how"><h2>কীভাবে কাজ করে</h2><p class="sub">মাত্র পাঁচ ধাপে শুরু</p>
-<div class="steps">
-<div class="step reveal"><div class="n">১</div><h3>আবেদন করুন</h3><p>ফর্মে নাম, পেজের লিংক আর মোবাইল নম্বর দিন।</p></div>
-<div class="step reveal"><div class="n">২</div><h3>পেজ যুক্ত করুন</h3><p>লঞ্চের পর আপনার ফেসবুক পেজ এজেন্টের সঙ্গে যুক্ত হবে।</p></div>
-<div class="step reveal"><div class="n">৩</div><h3>পণ্য যোগ করুন</h3><p>ছবি, দাম আর সাইজ দিয়ে নিজের ক্যাটালগ সাজান।</p></div>
-<div class="step reveal"><div class="n">৪</div><h3>টেস্ট করুন</h3><p>নিজে মেসেজ পাঠিয়ে কাস্টমারের চোখে উত্তর দেখুন।</p></div>
-<div class="step reveal"><div class="n">৫</div><h3>লাইভ যান</h3><p>দিন-রাত উত্তর যাবে, অর্ডার আসবে গুছিয়ে।</p></div>
-</div></section>
+<section class="alt"><div class="wrap">
+<p class="kicker">সার্ভিস ব্যবসার জন্যও</p><h2>শুধু পণ্য নয়, <span class="hl">বুকিংও নেবে</span></h2>
+<p class="sub">কোচিংয়ে ভর্তি, ক্লিনিকে সিরিয়াল, সেলুনে অ্যাপয়েন্টমেন্ট — সময় বেছে নেওয়া, অগ্রিম পেমেন্টের তথ্য নেওয়া, আগের দিন মনে করিয়ে দেওয়া, সব এজেন্টের কাজ।</p>
+<div class="grid g3" style="margin-top:44px">
+<div class="card reveal"><h3>🎓 কোচিং ও কোর্স</h3><p>ভর্তির তথ্য, ফি, সময়সূচি — প্রশ্নের উত্তর আর ভর্তি নেওয়া।</p></div>
+<div class="card reveal"><h3>🏥 ক্লিনিক ও সেবা</h3><p>সিরিয়াল বুকিং, সময় নিশ্চিতকরণ, মনে করিয়ে দেওয়ার মেসেজ।</p></div>
+<div class="card reveal"><h3>✂️ সেলুন ও স্টুডিও</h3><p>অ্যাপয়েন্টমেন্ট, প্যাকেজের দাম, অগ্রিম পেমেন্টের হিসাব।</p></div>
+</div></div></section>
 
-<section id="features"><h2>আমাদের সার্ভিস ও ফিচার</h2><p class="sub">যা যা পাবেন এক ছাদের নিচে</p>
-<div class="tabs"><button class="tab on" onclick="filterSvc(this,'all')">সব সার্ভিস</button><button class="tab" onclick="filterSvc(this,'agent')">AI এজেন্ট</button><button class="tab" onclick="filterSvc(this,'kit')">কিট ও প্যাক</button><button class="tab" onclick="filterSvc(this,'design')">ডিজাইন</button></div>
-<div class="grid">
-<div class="card reveal" data-cat="agent" onclick="openSvc(this)"><span class="soon">অতি শীঘ্রই আসছে</span><div class="ic">🤖</div><h3>AI ইনবক্স এজেন্ট</h3><p>কাস্টমার পণ্যের নাম বললেই সঙ্গে সঙ্গে ছবি, দাম, সাইজ — তারপর অর্ডার পর্যন্ত। আপনি ঘুমে থাকলেও পেজ জেগে থাকবে।</p><div class="price">লঞ্চে জানানো হবে</div></div>
-<div class="card reveal" data-cat="kit" onclick="openSvc(this)"><div class="ic">💬</div><h3>রিপ্লাই ও ক্যাপশন কিট</h3><p>বিক্রেতাদের জন্য তৈরি উত্তর আর ক্যাপশনের সংগ্রহ — দাম, ডেলিভারি, অর্ডার, অভিযোগ সব পরিস্থিতির জন্য।</p><div class="price">শীঘ্রই</div></div>
-<div class="card reveal" data-cat="kit" onclick="openSvc(this)"><div class="ic">🎬</div><h3>ভিডিও প্যাক</h3><p>ফোনেই ফেসলেস ভিডিও — স্ক্রিপ্ট, বাংলা ভয়েস আর এডিটিংয়ের পুরো গাইড, নমুনাসহ।</p><div class="price">শীঘ্রই</div></div>
-<div class="card reveal" data-cat="design" onclick="openSvc(this)"><div class="ic">🎨</div><h3>পোস্ট ও পেজ সাজানো</h3><p>প্রফেশনাল পোস্ট ডিজাইন, কভার, লোগো আর পেজ সেটআপ — আপনার ব্র্যান্ডের নিজস্ব পরিচয়ে।</p><div class="price">আলোচনা সাপেক্ষে</div></div>
-</div></section>
+<section><div class="wrap">
+<p class="kicker" style="text-align:center">তুলনা করে দেখুন</p>
+<h2 style="text-align:center">মডারেটর বনাম <span class="hl">KajSohay এজেন্ট</span></h2>
+<div class="vs">
+<div class="card reveal"><h3>মানুষ মডারেটর</h3><ul><li>• দিনে নির্দিষ্ট ঘণ্টা কাজ</li><li>• রাতে উত্তর বন্ধ, অর্ডার হাতছাড়া</li><li>• মাসে নির্দিষ্ট বেতন, কাজ থাকুক বা না থাকুক</li><li>• ছুটি, অসুস্থতা, মনোযোগের ঘাটতি</li></ul></div>
+<div class="vsBadge">VS</div>
+<div class="card reveal" style="border-color:var(--em)"><h3 style="color:var(--mint)">KajSohay এজেন্ট</h3><ul><li>✓ দিন-রাত, প্রতিদিন, বিরতিহীন</li><li>✓ সঙ্গে সঙ্গে উত্তর, অর্ডার পর্যন্ত</li><li>✓ যত কাজ, তত খরচ — বাড়তি নয়</li><li>✓ প্রতিটা কাস্টমারকে একই যত্ন</li></ul></div>
+</div></div></section>
 
-<section><div class="teaser reveal"><h2>নিজের এজেন্ট নিজেই বানান</h2>
-<p>পেজের নাম দিন, পণ্য যোগ করুন, টেস্ট চ্যাটে পরীক্ষা করুন — অর্ডার পর্যন্ত পুরো অভিজ্ঞতা এখনই দেখে নিন।</p>
-<a class="btn" href="agent.html">এজেন্ট বিল্ডার খুলুন</a></div></section>
+<section class="alt"><div class="wrap split">
+<div class="reveal"><p class="kicker">খরচের হিসাব</p><h2>একজন মডারেটরের বেতনে <span class="hl">কত কাস্টমার?</span></h2>
+<p class="sub">মাসে ১৫,০০০ টাকা বেতনের মডারেটর দিনে ৮ ঘণ্টা কাজ করেন। এজেন্ট কাজ করে ২৪ ঘণ্টা, আর খরচ হয় শুধু যখন সত্যিই উত্তর যায়। ছোট পেজের জন্য এটাই সবচেয়ে বড় সাশ্রয়।</p></div>
+<div class="mock reveal">
+<div class="row"><span>মডারেটর (মাসিক বেতন)</span><b>১৫,০০০ টাকা</b></div>
+<div class="row"><span>কাজের সময়</span><b>দিনে ৮ ঘণ্টা</b></div>
+<div class="row"><span>KajSohay এজেন্ট</span><b style="color:var(--mint)">দিন-রাত ২৪ ঘণ্টা</b></div>
+<div class="row"><span>খরচের ধরন</span><b style="color:var(--mint)">যতটুকু ব্যবহার, ততটুকু</b></div>
+</div></div></section>
 
-<section id="pricing"><h2>দাম</h2><p class="sub">স্বচ্ছ ও সহজ — আগে পরীক্ষা, তারপর পেমেন্ট</p>
-<div class="price-grid">
-<div class="pcard hot reveal"><h3>ফ্রি ট্রায়াল</h3><div class="amt">০ টাকা</div><p>লঞ্চের পর প্রথমে ফ্রি ট্রায়ালে নিজে পরীক্ষা করুন। কোনো পেমেন্ট বা কার্ড লাগবে না। মেয়াদ লঞ্চে জানানো হবে।</p><a class="btn" href="https://kajsohay.github.io/kajsohay-form/">আবেদন করুন</a></div>
-<div class="pcard reveal"><h3>নিয়মিত সার্ভিস</h3><div class="amt">লঞ্চে জানানো হবে</div><p>ট্রায়ালে সন্তুষ্ট হলেই কেবল নির্দিষ্ট চার্জ। আগে থেকে কোনো বাধ্যবাধকতা নেই, পেমেন্ট বিকাশে।</p><a class="btn ghost" href="#payment">পেমেন্ট দেখুন</a></div>
-</div>
-<div class="paybox" id="payment"><div class="box"><b style="font-size:22px">বিকাশে পেমেন্ট করুন</b>
-<p style="margin:10px 0 18px;line-height:1.8">১. সার্ভিস বেছে ফর্ম পূরণ করুন<br>২. বিকাশে টাকা পাঠান এই নম্বরে: <b style="font-size:20px">01874049936</b> (Personal)<br>৩. নিচের ফর্মে শেষ ৩ সংখ্যা দিয়ে নিশ্চিত করুন<br>৪. যাচাইয়ের পর সার্ভিস চালু</p>
-<a class="btn" href="https://kajsohay.github.io/kajsohay-form/">অর্ডার শুরু করুন</a></div>
-<div class="terms" style="margin-top:26px;text-align:left">
-<h3 style="text-align:center;font-size:23px;margin-bottom:6px">পেমেন্ট নিশ্চিত করুন</h3>
-<p style="text-align:center;color:var(--sage);margin-bottom:20px">বিকাশে টাকা পাঠানোর পর নিচের তথ্য দিন</p>
+<section id="pricing"><div class="wrap">
+<p class="kicker">দাম</p><h2>মাসিক ফি নেই, <span class="hl">যতটুকু ব্যবহার ততটুকু</span></h2>
+<p class="sub">আগে ফ্রি ট্রায়ালে নিজে পরীক্ষা করুন। নির্দিষ্ট চার্জ লঞ্চের সময় জানানো হবে — পছন্দ হলেই কেবল পেমেন্ট, আগে থেকে কোনো বাধ্যবাধকতা নেই।</p>
+<div class="grid g2" style="margin-top:44px">
+<div class="priceCard reveal"><h3>ফ্রি ট্রায়াল</h3><div class="big">০ টাকা</div>
+<p style="color:var(--sage);line-height:1.8;margin:14px 0 24px">কার্ড লাগবে না। নিজের পেজে পরীক্ষা করে দেখুন এজেন্ট কেমন উত্তর দেয়, তারপর সিদ্ধান্ত নিন। মেয়াদ লঞ্চে জানানো হবে।</p>
+<a class="btn" href="https://kajsohay.github.io/kajsohay-form/">আবেদন করুন</a></div>
+<div class="card reveal"><h3>বিকাশে পেমেন্ট</h3>
+<p>বিকাশ (Personal): <b style="color:var(--mint);font-size:20px">01874049936</b><br>টাকা পাঠিয়ে নিচের ফর্মে শেষ ৩ সংখ্যা ও পরিমাণ দিয়ে নিশ্চিত করুন।</p>
 <form id="payform">
 <label>আপনার নাম</label><input required id="pn" placeholder="নাম লিখুন">
 <label>মোবাইল নম্বর</label><input required id="pm" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}">
 <label>যে নম্বর থেকে টাকা পাঠিয়েছেন, তার শেষ ৩টি সংখ্যা</label><input required id="pl" placeholder="যেমন: ৭৮৯" maxlength="3" pattern="[0-9০-৯]{3}">
 <label>পাঠানো টাকার পরিমাণ (টাকা)</label><input required id="pa" type="number" min="1" placeholder="যেমন: ৫০০">
-<button class="btn" style="width:100%;border:none;cursor:pointer;font-family:inherit" type="submit">সাবমিট করুন</button>
+<button class="btn" style="width:100%;margin-top:18px" type="submit">সাবমিট করুন</button>
 <p id="pok" style="display:none;text-align:center;color:var(--mint);font-weight:700;margin-top:16px">ধন্যবাদ! পেমেন্টের তথ্য পৌঁছেছে। যাচাই করে আমরাই জানাব ইনশাআল্লাহ।</p>
 </form></div>
-<style>#payform label{display:block;margin:14px 0 6px;font-weight:600}#payform input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #14503f;background:#06211c;color:#f2f4f1;font-family:inherit;font-size:16px}</style>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<p class="kicker">ঝুঁকি ছাড়াই শুরু</p><h2>আগে পরীক্ষা, <span class="hl">পরে পেমেন্ট</span></h2>
+<div class="grid g3" style="margin-top:40px">
+<div class="card reveal"><h3>🆓 ফ্রি ট্রায়াল</h3><p>টাকা ছাড়াই নিজের পেজে এজেন্ট চালিয়ে দেখুন। ভালো না লাগলে থামিয়ে দিন।</p></div>
+<div class="card reveal"><h3>🚫 বাধ্যবাধকতা নেই</h3><p>চুক্তি নেই, জোর করে চালু রাখার শর্ত নেই। যখন ইচ্ছা বন্ধ করা যাবে।</p></div>
+<div class="card reveal"><h3>🤝 নিজেরাই পাশে আছি</h3><p>সমস্যা হলে ফেসবুক পেজে মেসেজ করুন — আমরা নিজেরাই উত্তর দেব ইনশাআল্লাহ।</p></div>
+</div></div></section>
+
+<section><div class="wrap split">
+<div class="reveal"><p class="kicker">তথ্য ও নিয়ন্ত্রণ</p><h2>আপনার তথ্য, <span class="hl">আপনার হাতেই</span></h2>
+<p class="sub">পেজের তথ্য শুধু সার্ভিস দেওয়ার কাজেই ব্যবহার হবে, কারো কাছে বিক্রি বা শেয়ার করা হবে না। এজেন্ট কী বলবে, কোন দাম বলবে — সব আপনার দেওয়া তথ্য থেকেই, নিজে থেকে বানিয়ে কিছু বলবে না।</p></div>
+<div class="grid" style="gap:16px">
+<div class="row reveal"><span>দাম ও পণ্যের তথ্য</span><span class="pill">আপনার দেওয়া</span></div>
+<div class="row reveal"><span>কাস্টমারের তথ্য শেয়ার</span><span class="pill">কখনো নয়</span></div>
+<div class="row reveal"><span>এজেন্ট বন্ধ করা</span><span class="pill">যেকোনো সময়</span></div>
+<div class="row reveal"><span>ভুয়া বা অবৈধ ব্যবসা</span><span class="pill">সার্ভিস নয়</span></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<p class="kicker">সেটআপ</p><h2>মাত্র <span class="hl">১০ মিনিটে লাইভ</span></h2>
+<div class="timeline" style="grid-template-columns:repeat(5,1fr)">
+<div class="tstep reveal"><b>০:০০</b><p>ফর্মে আবেদন করুন</p></div>
+<div class="tstep reveal"><b>০:০২</b><p>ফেসবুক পেজ যুক্ত করুন</p></div>
+<div class="tstep reveal"><b>০:০৪</b><p>হোয়াটসঅ্যাপ যুক্ত করুন</p></div>
+<div class="tstep reveal"><b>০:০৬</b><p>পণ্য, দাম, ডেলিভারি চার্জ দিন</p></div>
+<div class="tstep reveal"><b>১০:০০</b><p>টেস্ট মেসেজ, তারপর লাইভ ✅</p></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<p class="kicker">প্রশ্নোত্তর</p><h2>সাধারণ <span class="hl">প্রশ্ন</span></h2>
+<div class="faq" style="margin-top:36px">
+<details class="reveal"><summary>এজেন্ট কি সত্যিই রাতে উত্তর দেবে?</summary><p>হ্যাঁ, এজেন্ট দিন-রাত সবসময় উত্তর দেবে — আপনি ঘুমে থাকলেও কাস্টমার ছবি, দাম, সাইজ পেয়ে অর্ডার করতে পারবে।</p></details>
+<details class="reveal"><summary>শুরু করতে কী লাগবে?</summary><p>শুধু ফর্মে নাম, পেজের লিংক আর মোবাইল নম্বর। লঞ্চের পর পেজ যুক্ত করে পণ্য যোগ করলেই টেস্ট করা যাবে।</p></details>
+<details class="reveal"><summary>দাম কত?</summary><p>আগে ফ্রি ট্রায়াল। নিয়মিত সার্ভিসের নির্দিষ্ট চার্জ লঞ্চের সময় জানানো হবে — পছন্দ হলেই কেবল পেমেন্ট।</p></details>
+<details class="reveal"><summary>পেমেন্ট কীভাবে করব?</summary><p>বিকাশে 01874049936 (Personal) নম্বরে পাঠিয়ে ওয়েবসাইটের ফর্মে শেষ ৩ সংখ্যা ও পরিমাণ দিয়ে নিশ্চিত করুন।</p></details>
+<details class="reveal"><summary>আমার পেজের তথ্য কি নিরাপদ?</summary><p>আপনার তথ্য শুধু সার্ভিস দেওয়ার কাজেই ব্যবহার হবে, কারো কাছে বিক্রি বা শেয়ার করা হবে না।</p></details>
+<details class="reveal"><summary>এজেন্ট ভুল দাম বলবে না তো?</summary><p>না। এজেন্ট শুধু আপনার দেওয়া পণ্য ও দামের তথ্য থেকেই উত্তর দেবে, নিজে থেকে বানিয়ে কিছু বলবে না।</p></details>
+<details class="reveal"><summary>জটিল প্রশ্ন এলে কী হবে?</summary><p>অভিযোগ বা বিশেষ অনুরোধ এলে এজেন্ট চ্যাটটা কারণসহ আপনার কাছে পাঠিয়ে দেবে, আপনি নিজে সামলাবেন।</p></details>
+<details class="reveal"><summary>হোয়াটসঅ্যাপেও কাজ করবে?</summary><p>হ্যাঁ, WhatsApp Business নম্বরে যুক্ত করা যাবে, ফোন আপনার হাতেই থাকবে।</p></details>
+<details class="reveal"><summary>বন্ধ করতে চাইলে?</summary><p>যেকোনো সময় বন্ধ করা যাবে, কোনো বাধ্যবাধকতা নেই।</p></details>
+<details class="reveal"><summary>কবে লঞ্চ হচ্ছে?</summary><p>অতি শীঘ্রই ইনশাআল্লাহ। ফর্ম পূরণ করে রাখলে লঞ্চের খবর সবার আগে পাবেন।</p></details>
+</div></div></section>
+
+<section><div class="wrap"><div class="final reveal">
+<h2>আজই অপেক্ষা তালিকায় <span class="hl">নাম লিখুন</span></h2>
+<p class="sub" style="margin:0 auto 30px">লঞ্চ হলেই সবার আগে জানাব ইনশাআল্লাহ। ফ্রি ট্রায়াল দিয়ে নিজে পরীক্ষা করে তবেই সিদ্ধান্ত নিন।</p>
+<a class="btn" href="https://kajsohay.github.io/kajsohay-form/">ফ্রি শুরু করুন</a>
+</div></div></section>
+
+<footer><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="#"><span class="tile">ক</span>KajSohay</a><p style="margin-top:14px;line-height:1.8">আপনার কাজে, আমাদের সহায়।<br>বিক্রেতাদের all-in-one সমাধান।</p></div>
+<div><h4>সার্ভিস</h4><a href="#features">AI এজেন্ট</a><a href="agent.html">এজেন্ট বানান</a><a href="#pricing">দাম</a></div>
+<div><h4>সাহায্য</h4><a href="#how">কীভাবে কাজ করে</a><a href="#faq">প্রশ্নোত্তর</a><a href="https://www.facebook.com/kajsohay">ফেসবুক পেজ</a></div>
+<div><h4>যোগাযোগ</h4><a href="https://www.facebook.com/kajsohay">facebook.com/kajsohay</a><a href="https://kajsohay.github.io/kajsohay-form/">ফ্রি ট্রায়াল ফর্ম</a></div>
+</div>
+<p style="margin-top:40px;font-size:14px">© KajSohay — সার্ভিসটি অতি শীঘ্রই আসছে ইনশাআল্লাহ।</p>
+</div></footer>
+
 <script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.getElementById('payform').addEventListener('submit',function(e){e.preventDefault();
 var d=new FormData();
 d.append('entry.1954261751',document.getElementById('pn').value);
@@ -170,39 +266,6 @@ d.append('entry.715654429','বিকাশ শেষ ৩ সংখ্যা: '+
 d.append('entry.274070866','-');
 fetch('https://docs.google.com/forms/d/e/1FAIpQLSdZPlMFt92SqIBTyZKiMQ0wroLtNtkDQ5D3lo5xLpaRK8vyZw/formResponse',{method:'POST',mode:'no-cors',body:d});
 document.getElementById('pok').style.display='block';this.querySelector('button').disabled=true;});
-</script>
-</div></section>
-
-<section id="faq"><h2>সাধারণ প্রশ্ন</h2><p class="sub">জানতে চাওয়া বিষয়গুলো</p><div class="faq">
-<details class="reveal"><summary>এজেন্ট কি সত্যিই রাতে উত্তর দেবে?</summary><p>হ্যাঁ, এজেন্ট দিন-রাত সবসময় উত্তর দেবে — আপনি ঘুমে থাকলেও কাস্টমার ছবি, দাম, সাইজ পেয়ে অর্ডার করতে পারবে।</p></details>
-<details class="reveal"><summary>শুরু করতে কী লাগবে?</summary><p>শুধু ফর্মে নাম, পেজের লিংক আর মোবাইল নম্বর। লঞ্চের পর পেজ যুক্ত করে পণ্য যোগ করলেই টেস্ট করা যাবে।</p></details>
-<details class="reveal"><summary>দাম কত?</summary><p>আগে ফ্রি ট্রায়াল। নিয়মিত সার্ভিসের নির্দিষ্ট চার্জ লঞ্চের সময় জানানো হবে — পছন্দ হলেই কেবল পেমেন্ট।</p></details>
-<details class="reveal"><summary>পেমেন্ট কীভাবে করব?</summary><p>বিকাশে 01874049936 (Personal) নম্বরে পাঠিয়ে ওয়েবসাইটের ফর্মে শেষ ৩ সংখ্যা ও পরিমাণ দিয়ে নিশ্চিত করুন।</p></details>
-<details class="reveal"><summary>আমার পেজের তথ্য কি নিরাপদ?</summary><p>আপনার তথ্য শুধু সার্ভিস দেওয়ার কাজেই ব্যবহার হবে, কারো কাছে বিক্রি বা শেয়ার করা হবে না।</p></details>
-<details class="reveal"><summary>কবে লঞ্চ হচ্ছে?</summary><p>অতি শীঘ্রই ইনশাআল্লাহ। ফর্ম পূরণ করে রাখলে লঞ্চের খবর সবার আগে পাবেন।</p></details>
-</div></section>
-
-<section id="terms"><h2>শর্তাবলি</h2><p class="sub">স্বচ্ছ ও সহজ ভাষায়</p><div class="terms"><ul>
-    <li>AI এজেন্ট সার্ভিসটি এখনো লঞ্চ হয়নি; ফর্ম পূরণ করলে লঞ্চের খবর সবার আগে পাবেন।</li>
-    <li>ফ্রি ট্রায়ালের মেয়াদ লঞ্চের সময় জানানো হবে; ট্রায়ালের জন্য কোনো পেমেন্ট বা কার্ড লাগবে না।</li>
-    <li>ট্রায়াল শেষে সার্ভিস চালু রাখতে চাইলে তখনই কেবল নির্দিষ্ট চার্জ প্রযোজ্য হবে — আগে থেকে কোনো বাধ্যবাধকতা নেই।</li>
-    <li>আপনার পেজের তথ্য শুধু সার্ভিস দেওয়ার কাজেই ব্যবহার হবে, কারো কাছে বিক্রি বা শেয়ার করা হবে না।</li>
-    <li>ভুয়া পণ্য, প্রতারণা বা অবৈধ ব্যবসার জন্য সার্ভিস দেওয়া হবে না।</li>
-    <li>কোনো সমস্যা হলে ফেসবুক পেজে মেসেজ করুন — আমরা নিজেরাই উত্তর দেব ইনশাআল্লাহ।</li>
-  </ul></div></section>
-
-<section><div class="final reveal"><h2>আজই অপেক্ষা তালিকায় নাম লিখুন</h2>
-<p>লঞ্চ হলেই সবার আগে জানাব ইনশাআল্লাহ। ফ্রি ট্রায়াল দিয়ে নিজে পরীক্ষা করে তবেই সিদ্ধান্ত নিন।</p>
-<a class="btn" href="https://kajsohay.github.io/kajsohay-form/">ফ্রি শুরু করুন</a></div></section>
-
-<footer><b style="color:var(--ivory)">KajSohay</b> — আপনার কাজে, আমাদের সহায়<br>
-<a href="#how">কীভাবে কাজ করে</a><a href="#features">ফিচার</a><a href="#pricing">দাম</a><a href="#faq">প্রশ্নোত্তর</a><a href="agent.html">এজেন্ট বানান</a><a href="https://www.facebook.com/kajsohay">facebook.com/kajsohay</a></footer>
-</div>
-<script>const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script>
-<div class="modal" id="modal" onclick="if(event.target==this)closeSvc()"><div class="mbox"><button class="x" onclick="closeSvc()">✕</button><h3 id="mt"></h3><p id="md"></p><a class="btn" href="https://kajsohay.github.io/kajsohay-form/">ফ্রি ট্রায়ালের আবেদন করুন</a></div></div><script>
-function openSvc(c){document.getElementById('mt').textContent=c.querySelector('h3').textContent;document.getElementById('md').textContent=c.querySelector('p').textContent+' বিস্তারিত জানতে ও ফ্রি ট্রায়াল পেতে নিচের ফর্মটি পূরণ করুন — লঞ্চ হলেই আমরাই যোগাযোগ করব ইনশাআল্লাহ।';document.getElementById('modal').classList.add('open')}
-function closeSvc(){document.getElementById('modal').classList.remove('open')}
-function filterSvc(b,cat){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.card').forEach(c=>c.style.display=(cat=='all'||c.dataset.cat==cat)?'':'none')}
 </script>
 <style>
 #chatbtn{position:fixed;bottom:22px;right:22px;width:62px;height:62px;border-radius:50%;background:#12a87b;border:none;font-size:28px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:60;animation:float 3s ease-in-out infinite}
