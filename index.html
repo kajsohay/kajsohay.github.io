@@ -90,7 +90,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 :focus-visible{outline:2px solid #2ee6a8;outline-offset:3px;border-radius:8px}
 @media(max-width:900px){.hbar{gap:14px;flex-wrap:wrap;padding:12px 0}nav{gap:16px;flex-wrap:wrap;margin-left:0}.logo{font-size:21px}.tile{width:38px;height:38px;font-size:21px}}
 @media(max-width:520px){.wrap{padding:0 16px}nav{gap:12px;font-size:14px}.btn.sm{padding:8px 14px}}
-.ks-top{max-width:calc(100vw - 24px);margin-left:auto;margin-right:auto;box-sizing:border-box;overflow:visible}</style>
+.ks-top{max-width:calc(100vw - 24px);margin-left:auto;margin-right:auto;box-sizing:border-box;overflow:visible}html,body{overflow-x:hidden;max-width:100vw}*{box-sizing:border-box}</style>
 <style id="ks-polish2">
 /* header */
 header{background:linear-gradient(180deg,rgba(6,33,28,.96),rgba(4,21,15,.92))!important;box-shadow:0 10px 34px rgba(0,0,0,.35)}
@@ -167,7 +167,7 @@ header.ks-head.scrolled .ks-bar{padding-top:7px;padding-bottom:7px;border-color:
 .ks-bar .tile{position:relative;width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#2ee6a8,#12a87b 70%);display:grid;place-items:center;color:#06211c;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:26px;line-height:1;padding-bottom:4px;box-shadow:0 10px 26px rgba(18,168,123,.5),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .3s}
 .ks-bar .logo:hover .tile{transform:rotate(-5deg) scale(1.05)}
 .ks-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9)}
-.ks-word{display:flex;flex-direction:column;line-height:1.05}
+.ks-word{display:none;flex-direction:column;line-height:1.05}
 .ks-word b{font-family:Poppins,sans-serif;font-weight:800;font-size:24px;letter-spacing:.2px;color:#fff}
 .ks-word b em{font-style:normal;color:#2ee6a8}
 .ks-word small{font-size:12px;color:#afc0b9;font-weight:600;margin-top:2px;white-space:nowrap}
@@ -600,7 +600,7 @@ document.querySelectorAll('h1,h2,h3,h4,.kicker,.ks-top-mid,.ks-word small,.badge
 /* build the toggle: Bangla first (default), then English, then Arabic */
 var box=document.createElement('div');
 box.className='ks-lang';box.setAttribute('role','group');box.setAttribute('aria-label','ভাষা / Language / اللغة');
-box.innerHTML='<button type="button" class="ks-lang-cur">বাংলা ▾</button><div class="ks-lang-menu" hidden><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">عربي</button></div>';box.style.position='relative';var cur=box.querySelector('.ks-lang-cur'),menu=box.querySelector('.ks-lang-menu');menu.style.cssText='position:absolute;top:110%;right:0;background:#064E3B;border-radius:12px;padding:6px;display:flex;flex-direction:column;z-index:99';cur.onclick=function(){menu.hidden=!menu.hidden};
+box.innerHTML='<button type="button" class="ks-lang-cur">বাংলা ▾</button><div class="ks-lang-menu" hidden><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">عربي</button></div>';box.style.position='relative';var cur=box.querySelector('.ks-lang-cur'),menu=box.querySelector('.ks-lang-menu');menu.style.cssText='position:absolute;top:110%;right:0;background:#064E3B;border-radius:12px;padding:6px;display:none;flex-direction:column;z-index:99';cur.onclick=function(){menu.style.display=menu.style.display==='flex'?'none':'flex'};
 var actions=document.querySelector('.ks-actions');
 if(actions)actions.insertBefore(box,actions.firstChild);
 function apply(lang){
@@ -616,7 +616,7 @@ function apply(lang){
   try{localStorage.setItem('ks-lang',lang);}catch(e){}
 }
 box.addEventListener('click',function(e){
-  var b=e.target.closest('button[data-lang]'); if(b){apply(b.getAttribute('data-lang'));menu.hidden=true;}
+  var b=e.target.closest('button[data-lang]'); if(b){apply(b.getAttribute('data-lang'));menu.style.display='none';}
 });
 var saved='bn';
 try{saved=localStorage.getItem('ks-lang')||'bn';}catch(e){}
