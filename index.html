@@ -266,12 +266,14 @@ html{scroll-behavior:smooth}
 .cm{animation:ksMsg .3s ease}
 @keyframes ksMsg{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.payHead{margin:64px 0 6px}.payHead h2{margin-bottom:8px}.payTrust{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.payTrust span{background:rgba(46,230,168,.1);border:1px solid rgba(46,230,168,.3);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14.5px}.payWarn{margin-top:16px;background:rgba(226,19,110,.12);border:1px solid rgba(226,19,110,.4);border-radius:16px;padding:14px 16px;line-height:1.7;font-size:15px}.payNum b{word-break:break-all}@media(max-width:560px){.payNum b{font-size:27px}.copyBtn{width:100%;padding:12px}.payTrust span{width:100%;text-align:center}}
 </style>
 </head><body>
 <div class="ks-top"><div class="wrap ks-top-in"><span class="ks-live"><i></i>ফ্রি ট্রায়ালের আবেদন চলছে</span><span class="ks-top-mid">সেটআপ আমরাই করে দেব — আপনি শুধু ছবি আর দাম দিন</span><a href="signup.html">আবেদন করুন →</a></div></div>
 <header class="ks-head" id="ksHead"><div class="wrap"><div class="ks-bar">
 <a class="logo" href="index.html" aria-label="KajSohay হোম"><span class="tile">ক<span class="ks-dot"></span></span><span class="ks-word"><b>Kaj<em>Sohay</em></b><small>আপনার কাজে, আমাদের সহায়</small></span></a>
-<nav class="ks-nav" id="ksNav" aria-label="প্রধান মেনু"><a href="index.html" data-ic="🏠">হোম</a><a href="categories.html" data-ic="🧩">ক্যাটাগরি</a><a href="pricing.html" data-ic="💰">দাম</a><a href="agent.html" data-ic="🤖">এজেন্ট বানান</a><a href="help.html" data-ic="💬">সাহায্য</a><a href="about.html" data-ic="🌿">আমাদের সম্পর্কে</a><a class="ks-monly" href="login.html" data-ic="🔐">লগইন</a><a class="ks-monly ks-mcta" href="signup.html">ফ্রি শুরু করুন →</a></nav>
+<nav class="ks-nav" id="ksNav" aria-label="প্রধান মেনু"><a href="index.html" data-ic="🏠">হোম</a><a href="index.html#services" data-ic="🧰">সার্ভিস</a><a href="categories.html" data-ic="🧩">ক্যাটাগরি</a><a href="pricing.html" data-ic="💰">দাম</a><a href="agent.html" data-ic="🤖">এজেন্ট বানান</a><a href="help.html" data-ic="💬">সাহায্য</a><a href="about.html" data-ic="🌿">আমাদের সম্পর্কে</a><a class="ks-monly" href="login.html" data-ic="🔐">লগইন</a><a class="ks-monly ks-mcta" href="signup.html">ফ্রি শুরু করুন →</a></nav>
 <div class="ks-actions"><a class="ks-login" href="login.html">লগইন</a><a class="ks-cta" href="signup.html">ফ্রি শুরু করুন <span>→</span></a><button class="ks-burger" id="ksBurger" type="button" aria-expanded="false" aria-controls="ksNav" aria-label="মেনু খুলুন"><i></i><i></i><i></i></button></div>
 <span class="ks-progress" id="ksProg"></span>
 </div></div></header>
@@ -298,6 +300,18 @@ html{scroll-behavior:smooth}
 <div class="card reveal"><div class="icon fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg></div><h3>ফেসবুক মেসেঞ্জার</h3><p>পেজের ইনবক্সে সঙ্গে সঙ্গে উত্তর, পোস্টের কমেন্টেও রিপ্লাই আর ইনবক্সে বিস্তারিত।</p></div>
 <div class="card reveal"><div class="icon ig"><svg viewBox="0 0 24 24"><path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-2.1a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm6.9-.3a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0zM12 4.2c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9 0 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9C4.2 14.8 4.2 14.5 4.2 12s0-2.8.1-3.8c.1-2.6 1.3-3.8 3.9-3.9C9.2 4.2 9.5 4.2 12 4.2zM12 2.5c-2.6 0-2.9 0-3.9.1-3.4.2-5.2 1.9-5.4 5.4C2.6 9.1 2.5 9.4 2.5 12s0 2.9.1 3.9c.2 3.4 1.9 5.2 5.4 5.4 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.4-.2 5.2-1.9 5.4-5.4.1-1 .1-1.3.1-3.9s0-2.9-.1-3.9c-.2-3.4-1.9-5.2-5.4-5.4-1 0-1.3-.1-3.9-.1z"/></svg></div><h3>ইনস্টাগ্রাম</h3><p>ডিএমে ছবি চাইলে ছবি, দাম চাইলে দাম — একই এজেন্ট, একই যত্ন।</p></div>
 <div class="card reveal"><div class="icon wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></div><h3>WhatsApp Business</h3><p>নিজের নম্বরেই অর্ডার নেওয়া, কাস্টমারের সঙ্গে সরাসরি যোগাযোগ।</p></div>
+</div></div></section>
+
+<section id="services"><div class="wrap">
+<p class="kicker">আমাদের সার্ভিস</p><h2>প্রতিটা কাজ, <span class="hl">আলাদা করে গোছানো</span></h2>
+<p class="sub">আপনার যেটা দরকার, শুধু সেটাই নিন। প্রতিটা সার্ভিসের কাজ এক লাইনেই বোঝা যাবে।</p>
+<div class="grid g3" style="margin-top:34px">
+<div class="card reveal"><h3><span class="cic">🤖</span>AI এজেন্ট</h3><p>কমেন্ট আর মেসেজে সঙ্গে সঙ্গে উত্তর — ছবি, দাম, সাইজসহ অর্ডার পর্যন্ত।</p><p style="margin-top:14px"><a href="agent.html" style="color:var(--mint);font-weight:700">এজেন্ট বানিয়ে দেখুন →</a></p></div>
+<div class="card reveal"><h3><span class="cic">🌐</span>ওয়েবসাইট তৈরি</h3><p>আপনার ব্যবসার নিজের ওয়েবসাইট — পণ্যের পেজ, দাম আর অর্ডার এক জায়গায়।</p><p style="margin-top:14px"><a href="signup.html" style="color:var(--mint);font-weight:700">ওয়েবসাইটের আবেদন করুন →</a></p></div>
+<div class="card reveal"><h3><span class="cic">✍️</span>পোস্ট ও ক্যাপশন</h3><p>পণ্যের ছবি দিলেই সুন্দর পোস্ট আর মন ছুঁয়ে যাওয়া ক্যাপশন তৈরি।</p><p style="margin-top:14px"><a href="signup.html" style="color:var(--mint);font-weight:700">পোস্টের আবেদন করুন →</a></p></div>
+<div class="card reveal"><h3><span class="cic">🎬</span>ভিডিও তৈরি</h3><p>আপনার পণ্য বা সার্ভিসের জন্য প্রফেশনাল রিল আর প্রোমো ভিডিও।</p><p style="margin-top:14px"><a href="signup.html" style="color:var(--mint);font-weight:700">ভিডিওর আবেদন করুন →</a></p></div>
+<div class="card reveal"><h3><span class="cic">📦</span>ডিজিটাল পণ্য</h3><p>বিক্রেতার কাজ সহজ করার তৈরি টুল আর কিট — নমুনা দেখে তারপর সিদ্ধান্ত।</p><p style="margin-top:14px"><a href="categories.html" style="color:var(--mint);font-weight:700">ক্যাটাগরি দেখুন →</a></p></div>
+<div class="card reveal"><h3><span class="cic">💰</span>দাম ও ফ্রি ট্রায়াল</h3><p>আগে ফ্রি ট্রায়ালে পরীক্ষা করুন, পছন্দ হলেই কেবল পেমেন্ট।</p><p style="margin-top:14px"><a href="pricing.html" style="color:var(--mint);font-weight:700">দাম দেখুন →</a></p></div>
 </div></div></section>
 
 <section id="how" class="alt"><div class="wrap">
@@ -377,17 +391,19 @@ html{scroll-behavior:smooth}
 <div class="priceCard reveal"><h3>ফ্রি ট্রায়াল</h3><div class="big">০ টাকা</div>
 <p style="color:var(--sage);line-height:1.8;margin:14px 0 24px">কার্ড লাগবে না। নিজের পেজে পরীক্ষা করে দেখুন এজেন্ট কেমন উত্তর দেয়, তারপর সিদ্ধান্ত নিন। মেয়াদ লঞ্চে জানানো হবে।</p>
 <a class="btn" href="https://kajsohay.github.io/kajsohay-form/">আবেদন করুন</a></div>
+<div class="payHead" id="payment"><p class="kicker">পেমেন্ট</p><h2>বিকাশে পেমেন্ট, <span class="hl">সহজ চার ধাপে</span></h2><p class="sub">আগে ফ্রি ট্রায়ালে পরীক্ষা করুন। পছন্দ হলে তবেই টাকা পাঠান — কোনো লুকানো খরচ নেই।</p><div class="payTrust"><span>🔒 তথ্য গোপন থাকবে</span><span>✓ যাচাইয়ের পর সার্ভিস চালু</span><span>🤝 KajSohay-এর নিজস্ব নম্বর</span></div></div>
 <div class="payWrap"><div class="payCard reveal"><span class="bkBadge">bKash <small>Personal</small></span>
 <div class="payNum"><b>01874-049936</b><button type="button" class="copyBtn" onclick="ksCopy('01874049936',this)">📋 নম্বর কপি করুন</button></div>
 <p style="color:var(--sage)">এই নম্বরে টাকা পাঠিয়ে পাশের ফর্মে নিশ্চিত করুন।</p>
 <div class="paySteps">
 <div class="payStep"><i>১</i><p><b>বিকাশ অ্যাপ খুলুন</b><br>Send Money-তে উপরের নম্বরটি দিন।</p></div>
 <div class="payStep"><i>২</i><p><b>টাকা পাঠান</b><br>যে নম্বর থেকে পাঠালেন, তার শেষ ৩ সংখ্যা মনে রাখুন।</p></div>
-<div class="payStep"><i>৩</i><p><b>ফর্মে নিশ্চিত করুন</b><br>নাম, মোবাইল, শেষ ৩ সংখ্যা ও পরিমাণ দিয়ে সাবমিট করুন — যাচাই করে আমরাই জানাব।</p></div>
+<div class="payStep"><i>৩</i><p><b>ফর্মে নিশ্চিত করুন</b><br>নাম, মোবাইল নম্বর, শেষ ৩ সংখ্যা ও টাকার পরিমাণ দিয়ে সাবমিট করুন।</p></div>
+<div class="payStep"><i>৪</i><p><b>যাচাই ও সার্ভিস চালু</b><br>আমরা পেমেন্ট যাচাই করে জানাব, তারপর আপনার সার্ভিস চালু করে দেওয়া হবে ইনশাআল্লাহ।</p></div>
 </div>
-<p class="secureNote">🔒 আপনার তথ্য শুধু পেমেন্ট যাচাইয়ের কাজেই ব্যবহার হবে, কারো কাছে শেয়ার করা হবে না।</p></div>
+<p class="secureNote">🔒 আপনার তথ্য শুধু পেমেন্ট যাচাইয়ের কাজেই ব্যবহার হবে, কারো কাছে শেয়ার করা হবে না। এটি ম্যানুয়াল নিশ্চিতকরণ — স্বয়ংক্রিয় গেটওয়ে নয়, তাই যাচাইয়ে কিছুটা সময় লাগতে পারে।</p><p class="payWarn">⚠️ টাকা পাঠানোর আগে নম্বরটি ভালো করে মিলিয়ে নিন: <b>01874049936</b>। KajSohay কখনো আপনার বিকাশ PIN বা OTP চাইবে না — কাউকে দেবেন না।</p></div>
 <form id="payform" class="payForm reveal"><h3 style="font-size:24px">🧾 পেমেন্ট নিশ্চিতকরণ</h3>
-<p style="color:var(--sage);line-height:1.7;margin-top:8px">টাকা পাঠানোর পর এই তথ্যগুলো দিন, তাহলেই যাচাই সহজ হবে।</p>
+<p style="color:var(--sage);line-height:1.7;margin-top:8px">টাকা পাঠানোর পর নিচের তথ্যগুলো দিন। যাচাই শেষ হলেই সার্ভিস চালু করে জানিয়ে দেওয়া হবে।</p>
 <div class="fgrid2"><div><label>👤 আপনার নাম</label><input required id="pn" placeholder="নাম লিখুন"></div>
 <div><label>📱 মোবাইল নম্বর</label><input required id="pm" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}"></div>
 <div><label>🔢 পাঠানো নম্বরের শেষ ৩ সংখ্যা</label><input required id="pl" placeholder="যেমন: ৭৮৯" maxlength="3" pattern="[0-9০-৯]{3}"></div>
@@ -609,4 +625,5 @@ try{saved=localStorage.getItem('ks-lang')||'bn';}catch(e){}
 apply(saved);
 })();
 </script>
-<script>setInterval(()=>{document.querySelectorAll('.phone .msg,.phone .prod,.teach .you,.teach .ai').forEach(e=>{e.style.animationPlayState='running'})},2000);</script></body></html>
+<script>setInterval(()=>{document.querySelectorAll('.phone .msg,.phone .prod,.teach .you,.teach .ai').forEach(e=>{e.style.animationPlayState='running'})},2000);</script><script data-goatcounter="https://kajsohay.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
