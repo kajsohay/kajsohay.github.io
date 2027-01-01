@@ -256,16 +256,16 @@ const g=document.querySelector('.glow');let tx=innerWidth*.75,ty=180,x=tx,y=ty;
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
 (function loop(){x+=(tx-x)*.06;y+=(ty-y)*.06;g.style.left=(x-410)+'px';g.style.top=(y-410)+'px';requestAnimationFrame(loop)})();
 </script><script>
-const msgs=[["me","ভাই, কালো টি-শার্টটার দাম কত?"],["agent","আসসালামু আলাইকুম। ছবি, দাম আর সাইজ পাঠালাম। কোন সাইজটা নেবেন?"],["me","L সাইজ, একটা।"],["agent","ঠিক আছে, অর্ডার নেওয়া হয়েছে ✓ নাম, ঠিকানা আর মোবাইল নম্বরটা দিন।"]];
+const msgs=[["me","ভাই, কালো টি-শার্টটার দাম কত?"],["agent","আসসালামু আলাইকুম। এই যে ছবিটা —"],["card","👕 কালো টি-শার্ট<br><b>দাম: ৫৫০৳</b><br>সাইজ: M · L · XL"],["agent","কোন সাইজটা নেবেন?"],["me","L সাইজ, একটা।"],["agent","ঠিক আছে ✓ অর্ডার রাখলাম। নাম, ঠিকানা আর মোবাইল নম্বরটা দিন।"],["me","রহিম, ঢাকা, 01XXXXXXXXX"],["agent","ধন্যবাদ! অর্ডার নিশ্চিত ✓ ক্যাশ অন ডেলিভারিতে পৌঁছে যাবে।"]];
 const box=document.getElementById('phchat');let i=0;
 function step(){if(i>=msgs.length){setTimeout(()=>{box.innerHTML='';i=0;step()},3600);return}
-const d=document.createElement('div');d.className='bubble '+msgs[i][0];d.textContent=msgs[i][1];d.style.animation='rise .6s both';box.appendChild(d);i++;setTimeout(step,1500)}
+const d=document.createElement('div');d.className='bubble '+msgs[i][0];d.innerHTML=msgs[i][1];if(msgs[i][0]=='card'){d.className='bubble agent';d.style.background='#fff';d.style.color='#111';d.style.border='1px solid #ddd'};d.style.animation='rise .6s both';box.appendChild(d);i++;setTimeout(step,1500)}
 step();
 const box2=document.getElementById('phchat2');let j=0;
 function step2(){if(!box2)return;if(j>=msgs.length){setTimeout(()=>{box2.innerHTML='';j=0;step2()},3600);return}
-const d=document.createElement('div');d.className='bubble '+msgs[j][0];d.textContent=msgs[j][1];d.style.animation='rise .6s both';box2.appendChild(d);j++;setTimeout(step2,1500)}
+const d=document.createElement('div');d.className='bubble '+msgs[j][0];d.innerHTML=msgs[j][1];if(msgs[j][0]=='card'){d.className='bubble agent';d.style.background='#fff';d.style.color='#111';d.style.border='1px solid #ddd'};d.style.animation='rise .6s both';box2.appendChild(d);j++;setTimeout(step2,1500)}
 step2();
-</script><button id="chatbtn" type="button" style="position:fixed;right:22px;bottom:22px;z-index:9;touch-action:none;user-select:none;-webkit-user-select:none;background:#0a0a0a;color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)">💬 লাইভ চ্যাট</button>
+</script><button id="chatbtn" type="button" style="position:fixed;right:22px;bottom:22px;z-index:9;touch-action:none;user-select:none;-webkit-user-select:none;background:#0a0a0a;color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)"><img src="logo.png" style="height:22px;vertical-align:-5px;filter:invert(1)"> লাইভ চ্যাট</button>
 <script>
 document.querySelectorAll('.faqpill').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;const was=a.classList.contains('open');document.querySelectorAll('.faqans').forEach(x=>x.classList.remove('open'));if(!was)a.classList.add('open')});
 </script><div id="livechat" style="display:none;position:fixed;right:22px;bottom:92px;z-index:99;width:min(380px,92vw);left:50%;transform:translateX(-50%);right:auto;bottom:96px;flex-direction:column;background:rgba(255,255,255,.75);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 34px 90px rgba(0,0,0,.22);padding:22px">
