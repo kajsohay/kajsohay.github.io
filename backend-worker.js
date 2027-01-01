@@ -72,6 +72,22 @@ export async function handle(req,env){
   }
   if(p==='/api/my/orders'){const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
     const r=await db.prepare('SELECT o.* FROM orders o JOIN stores s ON s.id=o.store_id WHERE s.owner_id=? ORDER BY o.created_at DESC').bind(userId).all();return json({orders:r.results});}
+  const orderStatuses=['pending','confirmed','shipped','delivered','cancelled'];
+  if(p==='/api/my/orders/status'&&req.method==='POST'){
+    const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
+    if(!orderStatuses.includes(body.status))return json({error:'সঠিক অর্ডারের অবস্থা বাছুন'},400);
+    const o=await db.prepare('SELECT o.* FROM orders o JOIN stores s ON s.id=o.store_id WHERE o.id=? AND s.owner_id=?').bind(body.order_id||'',userId).first();
+    if(!o)return json({error:'অর্ডার আপনার দোকানের নয়'},403);
+    await db.prepare('UPDATE orders SET status=? WHERE id=?').bind(body.status,o.id).run();
+    return json({ok:true,order:{id:o.id,status:body.status}});
+  }
+  const orderTrack=p.match(/^\/api\/orders\/([A-Za-z0-9-]+)$/);
+  if(orderTrack&&req.method==='GET'){
+    const o=await db.prepare('SELECT * FROM orders WHERE id=?').bind(orderTrack[1]).first();
+    if(!o)return json({error:'অর্ডার পাওয়া যায়নি, আইডি ঠিক করে দিন'},404);
+    let items=[];try{items=JSON.parse(o.items||'[]')}catch(e){}
+    return json({order:{id:o.id,status:o.status,total:o.total,items:items.map(i=>({name:i.name,qty:i.qty,size:i.size||''})),created_at:o.created_at}});
+  }
   if(p==='/api/payments/bkash'&&req.method==='POST'){
     if(!body.order_id||!/^\d{3}$/.test(body.last3||''))return json({error:'অর্ডার ও বিকাশ নম্বরের শেষ ৩ ডিজিট দিন'},400);
     const id=uid();
@@ -153,6 +169,13 @@ export async function handle(req,env){
     if(p==='/api/admin/customers')return json({customers:(await db.prepare('SELECT * FROM users').all()).results.map(({pw_hash,pw_salt,...u})=>u)});
     if(p==='/api/admin/stores')return json({stores:(await db.prepare('SELECT * FROM stores').all()).results});
     if(p==='/api/admin/orders')return json({orders:(await db.prepare('SELECT * FROM orders').all()).results});
+    if(p==='/api/admin/orders/status'&&req.method==='POST'){
+      if(!['pending','confirmed','shipped','delivered','cancelled'].includes(body.status))return json({error:'সঠিক অর্ডারের অবস্থা বাছুন'},400);
+      const o=await db.prepare('SELECT * FROM orders WHERE id=?').bind(body.order_id||'').first();
+      if(!o)return json({error:'অর্ডার পাওয়া যায়নি'},404);
+      await db.prepare('UPDATE orders SET status=? WHERE id=?').bind(body.status,o.id).run();
+      return json({ok:true,order:{id:o.id,status:body.status}});
+    }
     if(p==='/api/admin/payments')return json({payments:(await db.prepare('SELECT * FROM payments').all()).results});
     if(p==='/api/admin/services')return json({service_requests:(await db.prepare('SELECT * FROM service_requests').all()).results});
     if(p==='/api/admin/payments/verify'&&req.method==='POST'){

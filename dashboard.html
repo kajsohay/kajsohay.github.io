@@ -31,12 +31,27 @@
 body.dark .pw-toggle{background:rgba(255,255,255,.09);color:#e8f5ec;border-color:rgba(0,255,140,.35)}
 body.dark .pw-toggle:hover,body.dark .pw-toggle[aria-pressed="true"]{color:#5cff9d}
 @media(prefers-reduced-motion:reduce){.pw-toggle,.pw-toggle svg{transition:none}}
+</style><style id="ks-remember-style">
+.ks-remember{display:flex;align-items:center;gap:11px;margin:12px 2px 4px;padding:10px 12px;border-radius:14px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.ks-remember:hover{background:rgba(0,200,83,.07)}
+.ks-remember:active{transform:scale(.985)}
+.ks-remember input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;pointer-events:none}
+.ks-remember .ks-box{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:2px solid rgba(0,140,60,.45);background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(234,255,241,.7));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 10px rgba(0,120,55,.12);display:flex;align-items:center;justify-content:center;transition:all .32s cubic-bezier(.34,1.56,.64,1)}
+.ks-remember .ks-box svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transform:scale(.5);transition:stroke-dashoffset .34s ease .05s,transform .34s cubic-bezier(.34,1.8,.64,1)}
+.ks-remember input:checked+.ks-box{background:linear-gradient(135deg,#00d95f,#00a846);border-color:#00a846;box-shadow:0 6px 18px rgba(0,200,83,.38),inset 0 1px 0 rgba(255,255,255,.55);transform:scale(1.06)}
+.ks-remember input:checked+.ks-box svg{stroke-dashoffset:0;transform:scale(1)}
+.ks-remember input:focus-visible+.ks-box{outline:3px solid rgba(0,200,83,.55);outline-offset:2px}
+.ks-remember .ks-rm-text{font-weight:700;font-size:16px;line-height:1.35}
+.ks-remember .ks-rm-hint{display:block;font-weight:500;font-size:13.5px;opacity:.62}
+body.dark .ks-remember:hover{background:rgba(0,255,140,.08)}
+body.dark .ks-remember .ks-box{background:rgba(255,255,255,.1);border-color:rgba(0,255,140,.45)}
+@media(prefers-reduced-motion:reduce){.ks-remember,.ks-remember .ks-box,.ks-remember .ks-box svg{transition:none}}
 </style></head><body>
 <header><div class="wrap nav"><img src="logo.png" alt="KajSohay লোগো"><div><b>KajSohay</b><br><span>আপনার কাজে, আমাদের সহায়</span></div><a class="btn homebtn" href="index.html" aria-label="হোম পেজে ফিরুন"><span class="hic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21 11h-2.6v8.2a1 1 0 0 1-1 1h-3.9v-6.1h-3v6.1H6.6a1 1 0 0 1-1-1V11H3L12 3.2Z" fill="#fff"/></svg></span>হোম</a><nav><a href="builder.html">ওয়েবসাইট বানান</a><a href="dashboard.html">ড্যাশবোর্ড</a><a href="index.html">সার্ভিস</a></nav></div></header>
 <main><div class="wrap"><span class="pill">ড্যাশবোর্ড</span><h1>আপনার ব্যবসা, <em>এক জায়গায়।</em></h1><div class="msg" id="msg"></div>
 <div class="card" id="authBox" style="max-width:560px"><div class="tabs"><button type="button" class="tab on" id="tabLogin" onclick="mode('login')">লগইন</button><button type="button" class="tab" id="tabSignup" onclick="mode('signup')">নতুন অ্যাকাউন্ট</button></div>
 <div id="nameRow" style="display:none"><label>নাম</label><input id="name" autocomplete="name" placeholder="আপনার নাম"></div><label>ইমেইল / মোবাইল</label><input id="identity" autocomplete="username" placeholder="Gmail অথবা মোবাইল নম্বর"><label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
-<p style="margin-top:18px"><button type="button" class="btn green" id="authBtn" onclick="auth()">লগইন করুন</button></p><p id="authSwitch" style="margin-top:14px;color:#4c5a50"></p></div>
+<label class="ks-remember" for="remember"><input type="checkbox" id="remember" checked><span class="ks-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="ks-rm-text">আমাকে মনে রাখুন<span class="ks-rm-hint">চালু থাকলে পরেরবার নিজে নিজেই লগইন থাকবে</span></span></label><p style="margin-top:18px"><button type="button" class="btn green" id="authBtn" onclick="auth()">লগইন করুন</button></p><p id="authSwitch" style="margin-top:14px;color:#4c5a50"></p></div>
 <div id="app" style="display:none"><div class="row" style="justify-content:space-between"><h2 id="hello"></h2><button class="btn ghost" onclick="logout()">লগআউট</button></div>
 <h2 style="margin-top:26px">আমার দোকান</h2><div class="grid" id="stores"></div>
 <div class="grid2" style="margin-top:26px">
@@ -44,12 +59,17 @@ body.dark .pw-toggle:hover,body.dark .pw-toggle[aria-pressed="true"]{color:#5cff
 <div class="card"><h2>পণ্য যোগ করুন</h2><label>দোকান</label><select id="pstore"></select><label>পণ্যের নাম</label><input id="pname"><label>দাম (টাকা)</label><input id="pprice" type="number" min="1"><label>সাইজ (কমা দিয়ে, যেমন M,L,XL)</label><input id="psizes"><label>পণ্যের ছবি</label><div class="imgup" id="imgUp" onclick="document.getElementById('pfile').click()"><b>📷 ছবি আপলোড করুন</b><br><small>ফোন/কম্পিউটার থেকে সরাসরি ছবি বাছুন — নিজে থেকে ছোট করে সেভ হবে</small><img id="pimgPrev" alt="পণ্যের ছবির প্রিভিউ"></div><input id="pfile" type="file" accept="image/*" style="display:none" onchange="pickImage(this)"><label>অথবা ছবির লিংক</label><input id="pimg" placeholder="https://…" oninput="previewLink()"><label>স্টক</label><input id="pstock" type="number" value="99"><p style="margin-top:16px"><button class="btn green" onclick="addProduct()">পণ্য যোগ করুন</button></p></div>
 <div class="card"><h2>নিজের ডোমেইন যুক্ত করুন</h2><p class="sub">ডোমেইন আমরা বিক্রি করি না — আপনি কিনে এনে এখানে যুক্ত করুন।</p><label>দোকান</label><select id="dstore"></select><label>ডোমেইন</label><input id="domain" placeholder="yourshop.com"><p style="margin-top:16px"><button class="btn" onclick="connectDomain()">যুক্ত করুন</button></p><div id="domainOut"></div></div>
 <div class="card"><h2>সার্ভিসের আবেদন</h2><label>সার্ভিস</label><select id="service"><option value="website">ওয়েবসাইট</option><option value="agent">AI এজেন্ট</option><option value="video">ভিডিও</option><option value="post">পোস্ট/ক্যাপশন</option><option value="domain">ডোমেইন যুক্ত করা</option></select><label>বিস্তারিত</label><textarea id="details" rows="3"></textarea><p style="margin-top:16px"><button class="btn" onclick="serviceReq()">আবেদন পাঠান</button></p></div></div>
-<h2 style="margin-top:30px">আমার অর্ডার</h2><div class="card" id="orders"></div></div></div></main>
+<h2 style="margin-top:30px">আমার অর্ডার</h2><div class="row" id="orderFilters" style="margin-bottom:12px"></div><div class="card" id="orders"></div></div></div></main>
 <footer><div class="wrap"><a class="btn homebtn" href="index.html" aria-label="হোম পেজে ফিরুন"><span class="hic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21 11h-2.6v8.2a1 1 0 0 1-1 1h-3.9v-6.1h-3v6.1H6.6a1 1 0 0 1-1-1V11H3L12 3.2Z" fill="#fff"/></svg></span>হোম</a><p style="margin-top:16px"><b style="color:#fff">KajSohay</b> — আপনার কাজে, আমাদের সহায়</p></div></footer>
 <script>const API='https://kajsohay-backend.contact-noorhsadiq.workers.dev';
 const el=id=>document.getElementById(id);
+function ksToken(){try{return localStorage.getItem('ks_token')||sessionStorage.getItem('ks_token')}catch(e){return null}}
+function ksUserRaw(){try{return localStorage.getItem('ks_user')||sessionStorage.getItem('ks_user')}catch(e){return null}}
+function ksClearAuth(){try{[localStorage,sessionStorage].forEach(s=>{s.removeItem('ks_token');s.removeItem('ks_user')})}catch(e){}}
+function ksSaveAuth(token,user,remember){ksClearAuth();const s=remember?localStorage:sessionStorage;s.setItem('ks_token',token);s.setItem('ks_user',JSON.stringify(user||{}))}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function api(path,opts={}){const t=localStorage.getItem('ks_token');let r;
+async function api(path,opts={}){const t=ksToken();let r;
 try{r=await fetch(API+path,{...opts,headers:{'content-type':'application/json',...(t?{authorization:'Bearer '+t}:{}),...(opts.headers||{})}})}
 catch(e){throw new Error('সংযোগে সমস্যা হচ্ছে। ইন্টারনেট দেখে আবার চেষ্টা করুন।')}
 const d=await r.json().catch(()=>({}));
@@ -75,25 +95,30 @@ if(m==='login'&&!pw)return show('msg','পাসওয়ার্ড দিন�
 btn.disabled=true;btn.textContent='অপেক্ষা করুন…';
 try{const d=await api(m==='signup'?'/api/signup':'/api/login',{method:'POST',body:JSON.stringify({name:nm,identity:id,password:pw})});
 if(!d.token)throw new Error('কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন।');
-localStorage.setItem('ks_token',d.token);localStorage.setItem('ks_user',JSON.stringify(d.user||{}));
+ksSaveAuth(d.token,d.user||{},el('remember').checked);
 show('msg',m==='signup'?'অ্যাকাউন্ট তৈরি হয়েছে ✓':'লগইন হয়েছে ✓');await enter()}
 catch(e){show('msg',e.message,false)}
 btn.disabled=false;btn.textContent=m==='signup'?'অ্যাকাউন্ট খুলুন':'লগইন করুন'}
-function logout(){localStorage.removeItem('ks_token');localStorage.removeItem('ks_user');location.href='dashboard.html?mode=login'}
-function currentUser(){try{const u=JSON.parse(localStorage.getItem('ks_user')||'null');return u&&typeof u==='object'?u:{}}catch(e){return {}}}
-async function enter(){if(!localStorage.getItem('ks_token')){el('authBox').style.display='block';el('app').style.display='none';return}
+function logout(){ksClearAuth();location.href='dashboard.html?mode=login'}
+function currentUser(){try{const u=JSON.parse(ksUserRaw()||'null');return u&&typeof u==='object'?u:{}}catch(e){return {}}}
+async function enter(){if(!ksToken()){el('authBox').style.display='block';el('app').style.display='none';return}
 const u=currentUser();el('hello').textContent='আসসালামু আলাইকুম, '+(u.name||u.identity||'');
 el('authBox').style.display='none';el('app').style.display='block';
 try{await loadAll()}catch(e){
-if(e.status===401||e.status===403){localStorage.removeItem('ks_token');localStorage.removeItem('ks_user');
+if(e.status===401||e.status===403){ksClearAuth();
 el('app').style.display='none';el('authBox').style.display='block';show('msg','লগইনের মেয়াদ শেষ। আবার লগইন করুন।',false)}
 else show('msg',e.message,false)}}
+const ORDER_STATUS={pending:'অপেক্ষমাণ',confirmed:'নিশ্চিত',shipped:'পাঠানো হয়েছে',delivered:'ডেলিভারি হয়েছে',cancelled:'বাতিল'};
+let myOrders=[],orderFilter='all';
+function renderOrders(){const f=el('orderFilters');if(f)f.innerHTML=[['all','সব'],...Object.entries(ORDER_STATUS)].map(([k,v])=>`<button type="button" class="tab ${orderFilter===k?'on':''}" onclick="orderFilter='${k}';renderOrders()">${v}</button>`).join('');
+const orders=myOrders.filter(x=>orderFilter==='all'||x.status===orderFilter);
+el('orders').innerHTML=orders.length?`<table><tr><th>ক্রেতা</th><th>পণ্য</th><th>মোট</th><th>অবস্থা ও নিয়ন্ত্রণ</th></tr>${orders.map(x=>`<tr><td>${esc(x.customer_name)}<br>${esc(x.phone)}<br>${esc(x.address)}<br><small>আইডি: ${esc(x.id)}</small></td><td>${esc(JSON.parse(x.items||'[]').map(i=>i.name+' × '+i.qty+(i.size?' ('+i.size+')':'')).join(', '))}</td><td>${esc(x.total)} টাকা</td><td><span class="badge">${esc(ORDER_STATUS[x.status]||x.status)}</span><div class="row" style="margin-top:8px">${Object.entries(ORDER_STATUS).filter(([k])=>k!==x.status).map(([k,v])=>`<button type="button" class="btn ghost" style="padding:7px 12px;font-size:14px" onclick="setOrderStatus('${esc(x.id)}','${k}')">${v}</button>`).join('')}</div></td></tr>`).join('')}</table>`:'এই অবস্থায় কোনো অর্ডার নেই।'}
+async function setOrderStatus(id,status){try{await api('/api/my/orders/status',{method:'POST',body:JSON.stringify({order_id:id,status})});const x=myOrders.find(o=>o.id===id);if(x)x.status=status;renderOrders();show('msg','অর্ডারের অবস্থা বদলেছে: '+(ORDER_STATUS[status]||status))}catch(e){show('msg',e.message,false)}}
 async function loadAll(){const d=await api('/api/my/stores');myStores=d.stores||[];
 el('stores').innerHTML=myStores.length?myStores.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><p class="sub">${esc(s.category)} · থিম: ${esc(s.theme)}</p><label>থিম বদলান</label><select id="th-${esc(s.id)}">${KS_THEMES.map(t=>`<option ${t.name===s.theme?'selected':''}>${t.name}</option>`).join('')}</select><p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="applyStoreTheme('${esc(s.id)}')">থিম প্রয়োগ করুন</button><a class="btn green" href="store.html?s=${esc(s.slug)}">দোকান দেখুন</a></p></div>`).join(''):'<p>এখনো দোকান নেই — নিচে বানান।</p>';
 const opts=myStores.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
 el('pstore').innerHTML=opts;el('dstore').innerHTML=opts;
-const o=await api('/api/my/orders');const orders=o.orders||[];
-el('orders').innerHTML=orders.length?`<table><tr><th>ক্রেতা</th><th>পণ্য</th><th>মোট</th><th>অবস্থা</th></tr>${orders.map(x=>`<tr><td>${esc(x.customer_name)}<br>${esc(x.phone)}<br>${esc(x.address)}</td><td>${esc(JSON.parse(x.items||'[]').map(i=>i.name+' × '+i.qty).join(', '))}</td><td>${esc(x.total)} টাকা</td><td><span class="badge">${esc(x.status)}</span></td></tr>`).join('')}</table>`:'এখনো অর্ডার আসেনি।'}
+const o=await api('/api/my/orders');myOrders=o.orders||[];renderOrders()}
 async function createStore(){try{const d=await api('/api/stores',{method:'POST',body:JSON.stringify({name:el('sname').value.trim(),slug:el('sslug').value.trim(),category:el('scat').value,theme:el('stheme').value})});
 el('storeOut').innerHTML=`<div class="msg ok">দোকান চালু হয়েছে: <a href="store.html?s=${esc(d.store.slug)}">store.html?s=${esc(d.store.slug)}</a></div>`;await loadAll()}catch(e){show('msg',e.message,false)}}
 async function addProduct(){try{await api('/api/products',{method:'POST',body:JSON.stringify({store_id:el('pstore').value,name:el('pname').value.trim(),price:+el('pprice').value,sizes:el('psizes').value,image_url:uploadedImg||el('pimg').value.trim(),stock:+el('pstock').value})});uploadedImg='';el('pimg').value='';el('pimgPrev').style.display='none';show('msg','পণ্য যোগ হয়েছে।')}catch(e){show('msg',e.message,false)}}

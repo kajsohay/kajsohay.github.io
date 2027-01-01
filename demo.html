@@ -123,6 +123,21 @@ body.dark{background:#0a0a0a;color:#f5f5f5}body.dark section,body.dark .card{bac
 body.dark .pw-toggle{background:rgba(255,255,255,.09);color:#e8f5ec;border-color:rgba(0,255,140,.35)}
 body.dark .pw-toggle:hover,body.dark .pw-toggle[aria-pressed="true"]{color:#5cff9d}
 @media(prefers-reduced-motion:reduce){.pw-toggle,.pw-toggle svg{transition:none}}
+</style><style id="ks-remember-style">
+.ks-remember{display:flex;align-items:center;gap:11px;margin:12px 2px 4px;padding:10px 12px;border-radius:14px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.ks-remember:hover{background:rgba(0,200,83,.07)}
+.ks-remember:active{transform:scale(.985)}
+.ks-remember input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;pointer-events:none}
+.ks-remember .ks-box{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:2px solid rgba(0,140,60,.45);background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(234,255,241,.7));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 10px rgba(0,120,55,.12);display:flex;align-items:center;justify-content:center;transition:all .32s cubic-bezier(.34,1.56,.64,1)}
+.ks-remember .ks-box svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transform:scale(.5);transition:stroke-dashoffset .34s ease .05s,transform .34s cubic-bezier(.34,1.8,.64,1)}
+.ks-remember input:checked+.ks-box{background:linear-gradient(135deg,#00d95f,#00a846);border-color:#00a846;box-shadow:0 6px 18px rgba(0,200,83,.38),inset 0 1px 0 rgba(255,255,255,.55);transform:scale(1.06)}
+.ks-remember input:checked+.ks-box svg{stroke-dashoffset:0;transform:scale(1)}
+.ks-remember input:focus-visible+.ks-box{outline:3px solid rgba(0,200,83,.55);outline-offset:2px}
+.ks-remember .ks-rm-text{font-weight:700;font-size:16px;line-height:1.35}
+.ks-remember .ks-rm-hint{display:block;font-weight:500;font-size:13.5px;opacity:.62}
+body.dark .ks-remember:hover{background:rgba(0,255,140,.08)}
+body.dark .ks-remember .ks-box{background:rgba(255,255,255,.1);border-color:rgba(0,255,140,.45)}
+@media(prefers-reduced-motion:reduce){.ks-remember,.ks-remember .ks-box,.ks-remember .ks-box svg{transition:none}}
 </style></head><body>
 <div class="glow"></div>
 <header><div class="lockup"><img src="logo-black.png" alt="KajSohay"><div><div class="name">KajSohay</div><div class="slogan">আপনার কাজে, আমাদের সহায়</div></div></div>
@@ -252,6 +267,7 @@ body.dark .pw-toggle:hover,body.dark .pw-toggle[aria-pressed="true"]{color:#5cff
 <input id="su-name" placeholder="আপনার নাম" autocomplete="name">
 <input id="su-id" placeholder="Gmail অথবা মোবাইল নম্বর" autocomplete="username">
 <input id="su-pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password">
+<label class="ks-remember" for="su-remember"><input type="checkbox" id="su-remember" checked><span class="ks-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="ks-rm-text">আমাকে মনে রাখুন<span class="ks-rm-hint">চালু থাকলে পরেরবার নিজে নিজেই লগইন থাকবে</span></span></label>
 <button type="button" id="su-btn" onclick="doAuth()">সাইন আপ করুন</button>
 <p id="su-switch" style="text-align:center;margin-top:14px;color:#555">আগে সাইন আপ করেছেন? <a href="#" onclick="authMode('login');return false" style="color:#0a0a0a;font-weight:800">লগইন করুন</a></p>
 </div>
@@ -338,6 +354,10 @@ ph.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`
 ph.addEventListener('pointerleave',()=>ph.style.transform='rotate(-3deg)')});
 </script><script>
 const API='https://kajsohay-backend.contact-noorhsadiq.workers.dev';
+function ksToken(){try{return localStorage.getItem('ks_token')||sessionStorage.getItem('ks_token')}catch(e){return null}}
+function ksUserRaw(){try{return localStorage.getItem('ks_user')||sessionStorage.getItem('ks_user')}catch(e){return null}}
+function ksClearAuth(){try{[localStorage,sessionStorage].forEach(s=>{s.removeItem('ks_token');s.removeItem('ks_user')})}catch(e){}}
+function ksSaveAuth(token,user,remember){ksClearAuth();const s=remember?localStorage:sessionStorage;s.setItem('ks_token',token);s.setItem('ks_user',JSON.stringify(user||{}))}
 let authM='signup';
 function escH(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function authMsg(text,ok){const e=document.getElementById('su-msg');e.style.display='block';e.textContent=text;e.style.background=ok?'#eafff1':'#fff1f1';e.style.border='1px solid '+(ok?'#b9f2cd':'#ffc9c9');e.style.color=ok?'#067a37':'#a11'}
@@ -360,7 +380,7 @@ if(authM==='signup'&&pw.length<6)return authMsg('পাসওয়ার্ড 
 if(authM==='login'&&!pw)return authMsg('পাসওয়ার্ড দিন।',false);
 btn.disabled=true;btn.textContent='অপেক্ষা করুন…';
 try{const d=await apiCall(authM==='signup'?'/api/signup':'/api/login',{name:nm,identity:id,password:pw});
-localStorage.setItem('ks_token',d.token);localStorage.setItem('ks_user',JSON.stringify(d.user));
+ksSaveAuth(d.token,d.user,document.getElementById('su-remember').checked);
 authMsg(authM==='signup'?'অ্যাকাউন্ট তৈরি হয়েছে ✓ ড্যাশবোর্ডে নিচ্ছি…':'লগইন হয়েছে ✓ ড্যাশবোর্ডে নিচ্ছি…',true);
 setTimeout(()=>location.href='dashboard.html',600)}
 catch(e){authMsg(e.message,false);btn.disabled=false;btn.textContent=authM==='signup'?'সাইন আপ করুন':'লগইন করুন'}}
@@ -369,17 +389,17 @@ async function submitApplication(){const e=document.getElementById('app-msg'),bt
 const show=(t,ok)=>{e.style.display='block';e.textContent=t;e.style.background=ok?'#eafff1':'#fff1f1';e.style.border='1px solid '+(ok?'#b9f2cd':'#ffc9c9');e.style.color=ok?'#067a37':'#a11'};
 const nm=document.getElementById('app-name').value.trim(),ph=document.getElementById('app-phone').value.trim(),pg=document.getElementById('app-page').value.trim();
 if(!nm||!ph||!pg)return show('নাম, মোবাইল নম্বর আর পেজের নাম দিন।',false);
-const token=localStorage.getItem('ks_token');
+const token=ksToken();
 if(!token){show('আবেদনের আগে সাইন আপ করুন — সাইন আপ পেজে নিচ্ছি…',false);setTimeout(()=>location.href='dashboard.html?mode=signup',900);return}
 btn.disabled=true;btn.textContent='অপেক্ষা করুন…';
 try{await apiCall('/api/services/request',{service:'agent',details:'নাম: '+nm+' | মোবাইল: '+ph+' | পেজ: '+pg+' | ধরন: '+document.getElementById('app-type').value+' | প্যাকেজ: '+document.getElementById('app-plan').value},token);
 show('আবেদন জমা হয়েছে ✓ আমরা যোগাযোগ করব।',true)}
 catch(err){show(err.message,false)}
 btn.disabled=false;btn.textContent='আবেদন জমা দিন'}
-function logout(){localStorage.removeItem('ks_token');localStorage.removeItem('ks_user');location.reload()}
-function currentUser(){try{const u=JSON.parse(localStorage.getItem('ks_user')||'null');return u&&typeof u==='object'?u:null}catch(e){return null}}
-function showDash(){const token=localStorage.getItem('ks_token'),user=currentUser();
-if(!token||!user){if(localStorage.getItem('ks_user')&&!token)localStorage.removeItem('ks_user');return}
+function logout(){ksClearAuth();location.reload()}
+function currentUser(){try{const u=JSON.parse(ksUserRaw()||'null');return u&&typeof u==='object'?u:null}catch(e){return null}}
+function showDash(){const token=ksToken(),user=currentUser();
+if(!token||!user){if(ksUserRaw()&&!token)ksClearAuth();return}
 const u=user.name||user.identity||'KajSohay';
 document.getElementById('signupbox').style.display='none';
 const d=document.getElementById('dashboard');d.style.display='block';
