@@ -107,7 +107,7 @@ html,body{max-width:100%;overflow-x:hidden}
  section{clear:both;max-width:1280px;margin:auto}
  header{max-width:1280px;margin:auto}
 }
-</style></head><body>
+body.dark{background:#0a0a0a;color:#f5f5f5}body.dark section,body.dark .card{background:#141414;color:#f5f5f5}</style></head><body>
 <div class="glow"></div>
 <header><div class="lockup"><img src="logo-black.png" alt="KajSohay"><div><div class="name">KajSohay</div><div class="slogan">আপনার কাজে, আমাদের সহায়</div></div></div>
 <nav><a href="#services">সার্ভিস</a><a href="#how">কীভাবে কাজ করে</a><a href="#demo">ডেমো</a><a href="#price">প্রাইসিং</a><a href="#faq">প্রশ্ন</a><a href="#join">যোগাযোগ</a><a class="cta" href="#join">শুরু করুন</a>
@@ -279,7 +279,7 @@ const box2=document.getElementById('phchat2');let j=0;
 function step2(){if(!box2)return;if(j>=msgs.length){setTimeout(()=>{box2.innerHTML='';j=0;step2()},3600);return}
 const d=document.createElement('div');d.className='bubble '+msgs[j][0];d.innerHTML=msgs[j][1];if(msgs[j][0]=='card'){d.className='bubble agent';d.style.background='#fff';d.style.color='#111';d.style.border='1px solid #ddd'};d.style.animation='rise .6s both';box2.appendChild(d);j++;setTimeout(step2,1500)}
 step2();
-</script><button id="chatbtn" type="button" style="position:fixed;right:22px;bottom:22px;z-index:9;touch-action:none;user-select:none;-webkit-user-select:none;background:#0a0a0a;color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)"><span style="display:inline-flex;width:34px;height:34px;border-radius:50%;background:#fff;align-items:center;justify-content:center;vertical-align:-11px;margin-right:8px"><img src="logo-black.png" style="height:22px"></span>লাইভ চ্যাট</button>
+</script><button id="chatbtn" type="button" style="position:fixed;right:22px;bottom:22px;z-index:9;touch-action:none;user-select:none;-webkit-user-select:none;background:#0a0a0a;color:#fff;padding:10px 22px 10px 12px;border-radius:999px;font-weight:700;display:inline-flex;align-items:center;gap:10px;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)"><span style="display:inline-flex;width:34px;height:34px;border-radius:50%;background:#fff;align-items:center;justify-content:center;vertical-align:-11px;margin-right:8px"><img src="logo-black.png" style="height:22px"></span>লাইভ চ্যাট</button>
 <script>
 document.querySelectorAll('.faqpill').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;const was=a.classList.contains('open');document.querySelectorAll('.faqans').forEach(x=>x.classList.remove('open'));if(!was)a.classList.add('open')});
 </script><div id="livechat" style="display:none;position:fixed;right:22px;bottom:92px;z-index:99;width:min(380px,92vw);left:50%;transform:translateX(-50%);right:auto;bottom:96px;flex-direction:column;background:rgba(255,255,255,.75);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 34px 90px rgba(0,0,0,.22);padding:22px">
@@ -323,7 +323,14 @@ function showDash(){const u=localStorage.getItem('ks_user');if(!u)return;
 document.getElementById('signupbox').style.display='none';
 const d=document.getElementById('dashboard');d.style.display='block';
 document.getElementById('dash-who').textContent='স্বাগতম, '+u+' — আপনি সাইন আপ করেছেন ✓';
-const cta=document.querySelector('nav .cta');if(cta)cta.textContent=u}
+const cta=document.querySelector('nav .cta');
+if(cta){const ini=(u[0]||'K').toUpperCase();
+cta.innerHTML='<span style="display:inline-flex;width:34px;height:34px;border-radius:50%;background:#0a0a0a;color:#fff;align-items:center;justify-content:center;font-weight:800;vertical-align:-11px;margin-right:8px">'+ini+'</span>'+u;
+cta.onclick=e=>{e.preventDefault();let m=document.getElementById('acctmenu');
+if(!m){m=document.createElement('div');m.id='acctmenu';
+m.style.cssText='position:fixed;top:76px;right:16px;z-index:100;background:#fff;border:1px solid #eee;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.18);padding:18px;width:250px';
+m.innerHTML='<b>'+u+'</b><p style="color:#666;margin:6px 0 14px">আপনি সাইন আপ করেছেন ✓</p><p><a href="#join" style="color:#111">আমার ড্যাশবোর্ড</a></p><p style="margin-top:10px"><a href="#price" style="color:#111">আমার প্যাকেজ</a></p><p style="margin-top:10px"><a href="#" onclick="document.body.classList.toggle(&quot;dark&quot;);return false" style="color:#111">থিম বদলান</a></p><p style="margin-top:10px"><a href="#" onclick="logout();return false" style="color:#c00">লগআউট</a></p>';
+document.body.appendChild(m)}else m.style.display=m.style.display=='none'?'block':'none'}}}
 showDash();
 // live chat: simple click toggle + drag
 const cb2=document.getElementById('chatbtn');
