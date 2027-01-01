@@ -4,7 +4,7 @@
 <style>
 *{margin:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
 body{background:linear-gradient(160deg,#ffffff 0%,#f4fff8 55%,#eafff2 100%);color:#0a0a0a;overflow-x:hidden}
-.glow{position:absolute;left:auto;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(0,220,120,.38),transparent 65%);top:-280px;right:-220px;filter:blur(50px);pointer-events:none}
+.glow{position:fixed;left:auto;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(0,220,120,.38),transparent 65%);top:-280px;right:-220px;filter:blur(50px);pointer-events:none}
 header{display:flex;align-items:center;padding:20px 6vw;position:relative;z-index:3}
 .lockup{display:flex;align-items:center;gap:16px}
 .lockup img{width:64px;height:64px;object-fit:contain}
@@ -197,7 +197,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <script>
 const g=document.querySelector('.glow');let tx=innerWidth*.75,ty=180,x=tx,y=ty;
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
-(function loop(){x+=(tx-x)*.06;y+=(ty-y)*.06;g.style.left=(x-410)+'px';g.style.top=(y-410+scrollY)+'px';requestAnimationFrame(loop)})();
+(function loop(){x+=(tx-x)*.06;y+=(ty-y)*.06;g.style.left=(x-410)+'px';g.style.top=(y-410)+'px';requestAnimationFrame(loop)})();
 </script><script>
 const msgs=[["me","ভাই, কালো টি-শার্টটার দাম কত?"],["agent","আসসালামু আলাইকুম। ছবি, দাম আর সাইজ পাঠালাম। কোন সাইজটা নেবেন?"],["me","L সাইজ, একটা।"],["agent","ঠিক আছে, অর্ডার নেওয়া হয়েছে ✓ নাম, ঠিকানা আর মোবাইল নম্বরটা দিন।"]];
 const box=document.getElementById('phchat');let i=0;
