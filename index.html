@@ -86,10 +86,18 @@ html,body{max-width:100%;overflow-x:hidden}
  .pill.p2{left:0}
  .btn{padding:13px 26px;font-size:17px}
 }
+
+#drawer{display:none;position:absolute;top:86px;right:5vw;z-index:20;flex-direction:column;gap:6px;background:rgba(255,255,255,.78);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.95);border-radius:26px;padding:20px 26px;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+#drawer.open{display:flex}
+#drawer a{color:#0a0a0a;text-decoration:none;font-size:19px;font-weight:600;padding:8px 4px}
 </style></head><body>
 <div class="glow"></div>
 <header><div class="lockup"><img src="logo-black.png" alt="KajSohay"><div><div class="name">KajSohay</div><div class="slogan">আপনার কাজে, আমাদের সহায়</div></div></div>
-<nav><a href="#services">সার্ভিস</a><a href="#how">কীভাবে কাজ করে</a><a href="#demo">ডেমো</a><a href="#price">দাম</a><a class="cta" href="#start">শুরু করুন</a></nav></header>
+<nav><a href="#services">সার্ভিস</a><a href="#how">কীভাবে কাজ করে</a><a href="#demo">ডেমো</a><a href="#price">প্রাইসিং</a><a href="#faq">প্রশ্ন</a><a href="#join">যোগাযোগ</a><a class="cta" href="#join">শুরু করুন</a>
+<button id="burger" onclick="document.getElementById('drawer').classList.toggle('open')" style="border:0;background:none;font-size:30px;cursor:pointer">☰</button></nav>
+<div id="drawer">
+<a href="#services">সার্ভিস</a><a href="#how">কীভাবে কাজ করে</a><a href="#demo">ডেমো</a><a href="#price">প্রাইসিং</a><a href="#pay">পেমেন্ট</a><a href="#faq">সাধারণ প্রশ্ন</a><a href="#join">আবেদন ও লগইন</a><a href="#join">যোগাযোগ</a>
+</div></header>
 
 <div class="hero">
 <h1>আপনি ঘুমে,<br><span>আপনার পেজ জেগে।</span></h1>
