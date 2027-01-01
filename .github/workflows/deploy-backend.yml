@@ -1,0 +1,37 @@
+name: Deploy KajSohay Backend
+
+# Deploys the kajsohay-backend Cloudflare Worker from the repo root
+# (backend-worker.js + wrangler.toml). Requires the repo secret
+# CLOUDFLARE_API_TOKEN (Workers Scripts: Edit + D1: Edit permissions).
+# Does not touch the separate kajsohay-agent worker.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend-worker.js"
+      - "wrangler.toml"
+      - ".github/workflows/deploy-backend.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-kajsohay-backend
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Cloudflare Workers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy kajsohay-backend
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 14cce790954fe7884156a49b9b129310
+          command: deploy
