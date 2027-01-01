@@ -54,7 +54,7 @@ footer p{color:#ccc;margin-top:18px;line-height:1.7;max-width:640px}
 @media(max-width:760px){nav a:not(.cta){display:none}}
 
 .phonewrap{position:relative;z-index:2;float:right;width:38%;padding:40px 6vw 30px 0}
-.phone{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:44px;padding:22px;box-shadow:0 44px 110px rgba(0,0,0,.2),inset 0 1px 0 #fff;backdrop-filter:blur(24px) saturate(160%);min-height:560px;display:flex;flex-direction:column}
+.phone{transform:rotate(-3deg);transition:transform .6s;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:44px;padding:22px;box-shadow:0 44px 110px rgba(0,0,0,.2),inset 0 1px 0 #fff;backdrop-filter:blur(24px) saturate(160%);min-height:560px;display:flex;flex-direction:column}
 .ph-head{display:flex;gap:12px;align-items:center;border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:14px}
 .ph-head img{width:44px;height:44px}.ph-head small{display:block;color:#666}
 #phchat{flex:1;padding:16px 2px}
@@ -269,4 +269,9 @@ function pickPlan(el){const name=el.querySelector('h3').textContent,amt=el.query
 document.getElementById('payplan').textContent=name+' প্যাকেজ';
 document.getElementById('paytk').textContent=amt;
 document.getElementById('pay').scrollIntoView({behavior:'smooth'})}
+</script><script>
+document.querySelectorAll('.phone').forEach(ph=>{
+ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ph.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
+ph.addEventListener('pointerleave',()=>ph.style.transform='rotate(-3deg)')});
 </script></body></html>
