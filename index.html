@@ -112,7 +112,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="hero">
 <h1>আপনি ঘুমে,<br><span>আপনার পেজ জেগে।</span></h1>
 <p>কমেন্টে উত্তর, ইনবক্সে অর্ডার, পোস্ট আর ওয়েবসাইট — আপনি শুধু ছবি আর দাম দিন, বাকি সব আমরা সাজিয়ে দেব।</p>
-<div class="btns"><a class="btn primary" href="#start">এখনই শুরু করুন</a><a class="btn glass" href="#demo">ডেমো দেখুন</a></div>
+<div class="btns"><a class="btn primary" href="#price">এখনই শুরু করুন</a><a class="btn glass" href="#demo">ডেমো দেখুন</a></div>
 </div>
 <section style="padding:26px 6vw 6px"><h2 style="font-size:30px">কীভাবে শুরু করবেন — মাত্র ৩ ধাপ</h2>
 <div class="cards" style="margin-top:18px">
@@ -177,7 +177,7 @@ html,body{max-width:100%;overflow-x:hidden}
 </div></section>
 <section id="start" style="text-align:center"><h2>শুরু করতে প্রস্তুত?</h2>
 <p class="sub" style="margin-left:auto;margin-right:auto">আপনি শুধু ছবি আর দাম দিন, বাকি সব আমরা সাজিয়ে দেব।</p>
-<a class="btn primary" href="#">এখনই শুরু করুন</a></section>
+<a class="btn primary" href="#price">এখনই শুরু করুন</a></section>
 
 <section><h2>এক নজরে</h2><div class="cards">
 <div class="card"><h3>২৪/৭</h3><p>রাত ৩টায়ও উত্তর যায়।</p></div>
@@ -265,7 +265,7 @@ const box2=document.getElementById('phchat2');let j=0;
 function step2(){if(!box2)return;if(j>=msgs.length){setTimeout(()=>{box2.innerHTML='';j=0;step2()},3600);return}
 const d=document.createElement('div');d.className='bubble '+msgs[j][0];d.textContent=msgs[j][1];d.style.animation='rise .6s both';box2.appendChild(d);j++;setTimeout(step2,1500)}
 step2();
-</script><a id="chatbtn" href="#" style="position:fixed;right:22px;bottom:22px;z-index:9;touch-action:none;user-select:none;-webkit-user-select:none;background:#0a0a0a;color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)">💬 লাইভ চ্যাট</a>
+</script><button id="chatbtn" type="button" style="position:fixed;right:22px;bottom:22px;z-index:9;touch-action:none;user-select:none;-webkit-user-select:none;background:#0a0a0a;color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)">💬 লাইভ চ্যাট</button>
 <script>
 document.querySelectorAll('.faqpill').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;const was=a.classList.contains('open');document.querySelectorAll('.faqans').forEach(x=>x.classList.remove('open'));if(!was)a.classList.add('open')});
 </script><div id="livechat" style="display:none;position:fixed;right:22px;bottom:92px;z-index:99;width:min(380px,92vw);left:50%;transform:translateX(-50%);right:auto;bottom:96px;flex-direction:column;background:rgba(255,255,255,.75);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 34px 90px rgba(0,0,0,.22);padding:22px">
@@ -281,7 +281,7 @@ const cb=document.getElementById('chatbtn'),lc=document.getElementById('livechat
 let drag=false,moved=false,sx,sy,ox,oy;
 cb.addEventListener('pointerdown',e=>{drag=true;moved=false;sx=e.clientX;sy=e.clientY;const r=cb.getBoundingClientRect();ox=r.left;oy=r.top;cb.setPointerCapture(e.pointerId)});
 cb.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){cb.style.left=Math.max(4,Math.min(innerWidth-cb.offsetWidth-4,ox+dx))+'px';cb.style.top=Math.max(4,Math.min(innerHeight-cb.offsetHeight-4,oy+dy))+'px';cb.style.right='auto';cb.style.bottom='auto'}});
-cb.addEventListener('pointerup',e=>{drag=false;if(!moved){lc.style.display=lc.style.display=='flex'?'none':'flex'}e.preventDefault()});
+cb.addEventListener('pointerup',e=>{drag=false});
 const msgs=document.getElementById('lcmsgs'),inp=document.getElementById('lcin');
 async function send(){const t=inp.value.trim();if(!t)return;inp.value='';
 const u=document.createElement('div');u.className='bubble cust';u.textContent=t;msgs.appendChild(u);msgs.scrollTop=99999;
@@ -313,7 +313,7 @@ const cta=document.querySelector('nav .cta');if(cta)cta.textContent=u}
 showDash();
 // live chat: simple click toggle + drag
 const cb2=document.getElementById('chatbtn');
-cb2.addEventListener('click',e=>{e.preventDefault();const lc=document.getElementById('livechat');
+cb2.onclick=,e=>{e.preventDefault();const lc=document.getElementById('livechat');
 lc.style.display=lc.style.display=='flex'?'none':'flex';
 if(lc.style.display=='flex')document.getElementById('lcin').focus()});
 </script></body></html>
