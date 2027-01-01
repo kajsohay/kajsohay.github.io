@@ -11,6 +11,16 @@ export async function handle(req,env){
   const db=env.DB;
   const body=req.method==='GET'?{}:await req.json().catch(()=>({}));
   const auth=async()=>{const t=(req.headers.get('authorization')||'').replace('Bearer ','');if(!t)return null;const s=await db.prepare('SELECT * FROM sessions WHERE token=? AND expires_at>?').bind(t,Date.now()).first();return s?s.user_id:null;};
+  // --- KajSohay parity layer: config/coupons/landing/courier/abandoned live in service_requests (details=JSON, service='ks:*') so no DB migration is needed to deploy. Proper tables are in schema-v2.sql for later.
+  const parseJ=(x,f)=>{try{return JSON.parse(x||'')}catch(e){return f}};
+  const isBooking=o=>{const i=parseJ(o&&o.items,null);return !!(i&&!Array.isArray(i)&&i.type==='booking')};
+  const allConfigs=async()=>((await db.prepare('SELECT * FROM service_requests').all()).results||[]).filter(r=>String(r.service||'').startsWith('ks:')&&r.status!=='deleted').map(r=>({...r,data:parseJ(r.details,{})}));
+  const storeConfigs=async(storeId,kind)=> (await allConfigs()).filter(r=>r.data.store_id===storeId&&(!kind||r.service==='ks:'+kind));
+  const latestConfig=async(storeId,kind)=>{const r=await storeConfigs(storeId,kind);return r.length?r[r.length-1].data:null};
+  const saveConfig=async(userId,kind,data)=>{const id=uid();await db.prepare('INSERT INTO service_requests(id,user_id,service,details,status,created_at) VALUES(?,?,?,?,?,?)').bind(id,userId,'ks:'+kind,JSON.stringify(data),'active',Date.now()).run();return id};
+  const ownStore=async(storeId)=>{const userId=await auth();if(!userId)return{error:json({error:'লগইন করুন'},401)};const st=await db.prepare('SELECT * FROM stores WHERE id=? AND owner_id=?').bind(storeId||'',userId).first();if(!st)return{error:json({error:'দোকান আপনার নয়'},403)};return{userId,store:st}};
+  const myStoreIds=async(userId)=>((await db.prepare('SELECT * FROM stores WHERE owner_id=?').bind(userId).all()).results||[]);
+  const myAllOrders=async(userId)=>{const stores=await myStoreIds(userId);const ids=stores.map(x=>x.id);const r=await db.prepare('SELECT o.* FROM orders o JOIN stores s ON s.id=o.store_id WHERE s.owner_id=? ORDER BY o.created_at DESC').bind(userId).all();return{stores,orders:(r.results||[]).filter(o=>ids.includes(o.store_id))}};
   if(p==='/health')return json({ok:true,service:'kajsohay-backend',version:'mvp-1'});
   if(p==='/api/signup'&&req.method==='POST'){
     const {name,identity,password}=body;
@@ -46,7 +56,11 @@ export async function handle(req,env){
     const s=await db.prepare('SELECT * FROM stores WHERE slug=?').bind(storeMatch[1]).first();
     if(!s)return json({error:'দোকান পাওয়া যায়নি'},404);
     const pr=await db.prepare('SELECT * FROM products WHERE store_id=? AND active=1').bind(s.id).all();
-    return json({store:s,products:pr.results});
+    const settings=await latestConfig(s.id,'settings');const landing=await latestConfig(s.id,'landing');
+    const cats=await storeConfigs(s.id,'category');const pcats=await storeConfigs(s.id,'product-cat');
+    const catMap={};pcats.forEach(r=>{catMap[r.data.product_id]=r.data.category});
+    const products=(pr.results||[]).map(x=>({...x,category:catMap[x.id]||''}));
+    return json({store:s,products,settings:settings||{},landing:landing||null,categories:[...new Set([...cats.map(r=>r.data.name),...products.map(x=>x.category)].filter(Boolean))]});
   }
   if(p==='/api/products'&&req.method==='POST'){
     const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
@@ -55,23 +69,35 @@ export async function handle(req,env){
     if(!body.name||!(body.price>0))return json({error:'পণ্যের নাম ও দাম দিন'},400);
     const id=uid();
     await db.prepare('INSERT INTO products(id,store_id,name,price,sizes,image_url,stock,active,created_at) VALUES(?,?,?,?,?,?,?,1,?)').bind(id,s.id,body.name,body.price,body.sizes||'',body.image_url||'',body.stock??99,Date.now()).run();
-    return json({product:{id,name:body.name,price:body.price}},201);
+    if(body.category)await saveConfig(userId,'product-cat',{store_id:s.id,product_id:id,category:String(body.category).slice(0,60)});
+    return json({product:{id,name:body.name,price:body.price,category:body.category||''}},201);
   }
   if(p==='/api/orders'&&req.method==='POST'){
     const s=await db.prepare('SELECT * FROM stores WHERE slug=?').bind(body.store_slug||'').first();
     if(!s)return json({error:'দোকান পাওয়া যায়নি'},404);
     if(!body.customer_name||!body.phone||!body.address||!Array.isArray(body.items)||!body.items.length)return json({error:'নাম, মোবাইল, ঠিকানা ও পণ্য দিন'},400);
-    let total=0;const items=[];
+    let subtotal=0;const items=[];const stockRows=[];
     for(const it of body.items){const pr=await db.prepare('SELECT * FROM products WHERE id=? AND store_id=? AND active=1').bind(it.product_id,s.id).first();
       if(!pr)return json({error:'পণ্য পাওয়া যায়নি'},400);
-      const qty=Math.max(1,it.qty||1);total+=pr.price*qty;items.push({product_id:pr.id,name:pr.name,price:pr.price,qty,size:it.size||''});}
-    const delivery=body.delivery_charge??100;total+=delivery;
+      const qty=Math.max(1,it.qty||1);
+      if(pr.stock!==null&&pr.stock!==undefined&&pr.stock<qty)return json({error:`${pr.name} স্টকে মাত্র ${pr.stock}টি আছে`},400);
+      subtotal+=pr.price*qty;items.push({product_id:pr.id,name:pr.name,price:pr.price,qty,size:it.size||''});stockRows.push({pr,qty});}
+    const settings=await latestConfig(s.id,'settings')||{};
+    let discount=0,coupon=null;
+    if(body.coupon){const code=String(body.coupon).trim().toUpperCase();const found=(await storeConfigs(s.id,'discount')).map(r=>r.data).filter(d=>String(d.code||'').toUpperCase()===code&&d.active!==false).pop();
+      if(!found)return json({error:'ডিসকাউন্ট কোডটি সঠিক নয়'},400);
+      if(found.min_order&&subtotal<found.min_order)return json({error:`এই কোডে কমপক্ষে ${found.min_order} টাকার অর্ডার লাগবে`},400);
+      discount=found.type==='flat'?Math.min(subtotal,+found.value||0):Math.round(subtotal*(+found.value||0)/100);coupon=code;}
+    const delivery=body.area==='inside'?(settings.delivery_inside??60):body.area==='outside'?(settings.delivery_outside??120):(body.delivery_charge??settings.delivery_outside??100);
+    const total=subtotal-discount+delivery;
     const id=uid();
     await db.prepare('INSERT INTO orders(id,store_id,customer_name,phone,address,items,total,status,created_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,s.id,body.customer_name,body.phone,body.address,JSON.stringify(items),total,'pending',Date.now()).run();
-    return json({order:{id,total,status:'pending',payment:'ক্যাশ অন ডেলিভারি অথবা বিকাশে অগ্রিম পাঠিয়ে শেষ ৩ ডিজিট জানান'}},201);
+    for(const {pr,qty} of stockRows){if(pr.stock!==null&&pr.stock!==undefined)await db.prepare('UPDATE products SET stock=? WHERE id=?').bind(Math.max(0,pr.stock-qty),pr.id).run();}
+    const payNote=settings.bkash?`ক্যাশ অন ডেলিভারি অথবা বিকাশ (${settings.bkash})-এ অগ্রিম পাঠিয়ে শেষ ৩ ডিজিট জানান`:'ক্যাশ অন ডেলিভারি অথবা বিকাশে অগ্রিম পাঠিয়ে শেষ ৩ ডিজিট জানান';
+    return json({order:{id,total,subtotal,discount,delivery,coupon,status:'pending',payment:payNote}},201);
   }
   if(p==='/api/my/orders'){const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
-    const r=await db.prepare('SELECT o.* FROM orders o JOIN stores s ON s.id=o.store_id WHERE s.owner_id=? ORDER BY o.created_at DESC').bind(userId).all();return json({orders:r.results});}
+    const {orders}=await myAllOrders(userId);return json({orders:orders.filter(o=>!isBooking(o))});}
   const orderStatuses=['pending','confirmed','shipped','delivered','cancelled'];
   if(p==='/api/my/orders/status'&&req.method==='POST'){
     const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
@@ -85,8 +111,9 @@ export async function handle(req,env){
   if(orderTrack&&req.method==='GET'){
     const o=await db.prepare('SELECT * FROM orders WHERE id=?').bind(orderTrack[1]).first();
     if(!o)return json({error:'অর্ডার পাওয়া যায়নি, আইডি ঠিক করে দিন'},404);
-    let items=[];try{items=JSON.parse(o.items||'[]')}catch(e){}
-    return json({order:{id:o.id,status:o.status,total:o.total,items:items.map(i=>({name:i.name,qty:i.qty,size:i.size||''})),created_at:o.created_at}});
+    let items=parseJ(o.items,[]);if(!Array.isArray(items))items=[{name:items.service||'বুকিং',qty:1,size:items.date||''}];
+    const courier=(await storeConfigs(o.store_id,'courier')).map(r=>r.data).filter(d=>d.order_id===o.id).pop()||null;
+    return json({order:{id:o.id,status:o.status,total:o.total,courier,items:items.map(i=>({name:i.name,qty:i.qty,size:i.size||''})),created_at:o.created_at}});
   }
   if(p==='/api/payments/bkash'&&req.method==='POST'){
     if(!body.order_id||!/^\d{3}$/.test(body.last3||''))return json({error:'অর্ডার ও বিকাশ নম্বরের শেষ ৩ ডিজিট দিন'},400);
@@ -153,6 +180,115 @@ export async function handle(req,env){
   }
 
   const requireAdmin=async()=>{const userId=await auth();if(!userId)return null;const u=await db.prepare('SELECT * FROM users WHERE id=?').bind(userId).first();return u&&u.role==='admin'?u:null;};
+  // ---- Parity: products/stock/categories/bulk ----
+  if(p==='/api/my/products'){const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
+    const stores=await myStoreIds(userId);let products=[];
+    for(const st of stores){const pr=await db.prepare('SELECT * FROM products WHERE store_id=? AND active=1').bind(st.id).all();
+      const pcats=await storeConfigs(st.id,'product-cat');const catMap={};pcats.forEach(r=>{catMap[r.data.product_id]=r.data.category});
+      products.push(...(pr.results||[]).map(x=>({...x,store_name:st.name,store_slug:st.slug,category:catMap[x.id]||'',low_stock:(x.stock??99)<=5})));}
+    return json({products,low_stock:products.filter(x=>x.low_stock)});}
+  if(p==='/api/products/update'&&req.method==='POST'){
+    const pr0=await db.prepare('SELECT * FROM products WHERE id=? AND store_id=? AND active=1').bind(body.product_id||'',body.store_id||'').first();
+    const own=await ownStore(body.store_id);if(own.error)return own.error;if(!pr0)return json({error:'পণ্য পাওয়া যায়নি'},404);
+    if(body.price!==undefined){if(!(body.price>0))return json({error:'সঠিক দাম দিন'},400);await db.prepare('UPDATE products SET price=? WHERE id=?').bind(+body.price,pr0.id).run();}
+    if(body.stock!==undefined)await db.prepare('UPDATE products SET stock=? WHERE id=?').bind(Math.max(0,+body.stock||0),pr0.id).run();
+    if(body.name)await db.prepare('UPDATE products SET name=? WHERE id=?').bind(String(body.name).slice(0,120),pr0.id).run();
+    if(body.sizes!==undefined)await db.prepare('UPDATE products SET sizes=? WHERE id=?').bind(String(body.sizes),pr0.id).run();
+    if(body.active!==undefined)await db.prepare('UPDATE products SET active=? WHERE id=?').bind(body.active?1:0,pr0.id).run();
+    if(body.category!==undefined)await saveConfig(own.userId,'product-cat',{store_id:own.store.id,product_id:pr0.id,category:String(body.category).slice(0,60)});
+    return json({ok:true,product_id:pr0.id});}
+  if(p==='/api/products/bulk'&&req.method==='POST'){
+    const own=await ownStore(body.store_id);if(own.error)return own.error;
+    const rows=Array.isArray(body.products)?body.products.slice(0,200):[];let added=0;
+    for(const r of rows){if(!r.name||!(r.price>0))continue;const id=uid();
+      await db.prepare('INSERT INTO products(id,store_id,name,price,sizes,image_url,stock,active,created_at) VALUES(?,?,?,?,?,?,?,1,?)').bind(id,own.store.id,String(r.name).slice(0,120),+r.price,r.sizes||'',r.image_url||'',r.stock??99,Date.now()).run();
+      if(r.category)await saveConfig(own.userId,'product-cat',{store_id:own.store.id,product_id:id,category:String(r.category).slice(0,60)});added++;}
+    return json({ok:true,added},201);}
+  if(p==='/api/my/categories'&&req.method==='POST'){
+    const own=await ownStore(body.store_id);if(own.error)return own.error;
+    if(!body.name)return json({error:'ক্যাটাগরির নাম দিন'},400);
+    const id=await saveConfig(own.userId,'category',{store_id:own.store.id,name:String(body.name).slice(0,60)});
+    return json({ok:true,id,name:body.name},201);}
+  // ---- Parity: booking (stored in orders, items={type:'booking'}) ----
+  if(p==='/api/bookings'&&req.method==='POST'){
+    const s=await db.prepare('SELECT * FROM stores WHERE slug=?').bind(body.store_slug||'').first();
+    if(!s)return json({error:'দোকান পাওয়া যায়নি'},404);
+    if(!body.customer_name||!body.phone||!body.service||!body.date)return json({error:'নাম, মোবাইল, সার্ভিস ও তারিখ দিন'},400);
+    const id=uid();const item={type:'booking',service:String(body.service).slice(0,120),date:body.date,time:body.time||'',note:String(body.note||'').slice(0,300)};
+    await db.prepare('INSERT INTO orders(id,store_id,customer_name,phone,address,items,total,status,created_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,s.id,body.customer_name,body.phone,body.address||'',JSON.stringify(item),+body.price||0,'pending',Date.now()).run();
+    return json({booking:{id,status:'pending',...item}},201);}
+  if(p==='/api/my/bookings'){const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
+    const {orders}=await myAllOrders(userId);
+    return json({bookings:orders.filter(isBooking).map(o=>({...o,booking:parseJ(o.items,{})}))});}
+  // ---- Parity: customers + analytics (derived from orders) ----
+  if(p==='/api/my/customers'){const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
+    const {orders}=await myAllOrders(userId);const map={};
+    for(const o of orders){const k=o.phone||o.customer_name;if(!map[k])map[k]={name:o.customer_name,phone:o.phone,address:o.address,orders:0,bookings:0,spent:0,last_at:0};
+      if(isBooking(o))map[k].bookings++;else{map[k].orders++;if(o.status!=='cancelled')map[k].spent+=o.total||0;}
+      map[k].last_at=Math.max(map[k].last_at,o.created_at||0);map[k].address=o.address||map[k].address;}
+    return json({customers:Object.values(map).sort((a,b)=>b.last_at-a.last_at)});}
+  if(p==='/api/my/analytics'){const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
+    const {stores,orders}=await myAllOrders(userId);const real=orders.filter(o=>!isBooking(o));const now=Date.now();
+    const sum=list=>list.filter(o=>o.status!=='cancelled').reduce((a,o)=>a+(o.total||0),0);
+    const top={};real.filter(o=>o.status!=='cancelled').forEach(o=>{(parseJ(o.items,[])||[]).forEach(i=>{top[i.name]=(top[i.name]||0)+(i.qty||1)})});
+    let low=[];for(const st of stores){const pr=await db.prepare('SELECT * FROM products WHERE store_id=? AND active=1').bind(st.id).all();low.push(...(pr.results||[]).filter(x=>(x.stock??99)<=5).map(x=>({name:x.name,stock:x.stock,store:st.name})));}
+    return json({analytics:{stores:stores.length,orders:real.length,bookings:orders.length-real.length,pending:real.filter(o=>o.status==='pending').length,
+      revenue:sum(real),revenue_today:sum(real.filter(o=>now-(o.created_at||0)<864e5)),revenue_7d:sum(real.filter(o=>now-(o.created_at||0)<7*864e5)),revenue_30d:sum(real.filter(o=>now-(o.created_at||0)<30*864e5)),
+      customers:new Set(real.map(o=>o.phone)).size,top_products:Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([name,qty])=>({name,qty})),low_stock:low}});}
+  // ---- Parity: settings (payment/delivery/courier/marketing) + landing + discount ----
+  if(p==='/api/my/settings'&&req.method==='POST'){
+    const own=await ownStore(body.store_id);if(own.error)return own.error;
+    const prev=await latestConfig(own.store.id,'settings')||{};
+    const data={...prev,store_id:own.store.id,cod:body.cod!==false,bkash:String(body.bkash||prev.bkash||'').slice(0,20),nagad:String(body.nagad||prev.nagad||'').slice(0,20),
+      delivery_inside:body.delivery_inside!==undefined?Math.max(0,+body.delivery_inside||0):(prev.delivery_inside??60),
+      delivery_outside:body.delivery_outside!==undefined?Math.max(0,+body.delivery_outside||0):(prev.delivery_outside??120),
+      courier:String(body.courier||prev.courier||'').slice(0,40),whatsapp:String(body.whatsapp||prev.whatsapp||'').slice(0,20),
+      announcement:String(body.announcement??prev.announcement??'').slice(0,200),spotlight:String(body.spotlight??prev.spotlight??'').slice(0,300),
+      pixel_id:String(body.pixel_id??prev.pixel_id??'').slice(0,40)};
+    await saveConfig(own.userId,'settings',data);return json({ok:true,settings:data});}
+  if(p==='/api/my/settings'){const own=await ownStore(url.searchParams.get('store_id'));if(own.error)return own.error;
+    return json({settings:await latestConfig(own.store.id,'settings')||{},landing:await latestConfig(own.store.id,'landing')});}
+  if(p==='/api/my/landing'&&req.method==='POST'){
+    const own=await ownStore(body.store_id);if(own.error)return own.error;
+    if(!body.headline)return json({error:'ল্যান্ডিং পেজের শিরোনাম দিন'},400);
+    const data={store_id:own.store.id,headline:String(body.headline).slice(0,140),sub:String(body.sub||'').slice(0,300),product_id:body.product_id||'',cta:String(body.cta||'এখনই অর্ডার করুন').slice(0,60),active:body.active!==false};
+    await saveConfig(own.userId,'landing',data);
+    return json({ok:true,landing:data,url:`https://kajsohay.github.io/store.html?s=${own.store.slug}&landing=1`});}
+  if(p==='/api/my/discounts'&&req.method==='POST'){
+    const own=await ownStore(body.store_id);if(own.error)return own.error;
+    const code=String(body.code||'').trim().toUpperCase();if(!/^[A-Z0-9-]{3,24}$/.test(code))return json({error:'কোড ইংরেজি অক্ষর/সংখ্যায় ৩-২৪ অক্ষরের দিন'},400);
+    if(!(body.value>0))return json({error:'ছাড়ের পরিমাণ দিন'},400);
+    const data={store_id:own.store.id,code,type:body.type==='flat'?'flat':'percent',value:+body.value,min_order:+body.min_order||0,active:true};
+    const id=await saveConfig(own.userId,'discount',data);return json({ok:true,id,discount:data},201);}
+  if(p==='/api/my/discounts'){const own=await ownStore(url.searchParams.get('store_id'));if(own.error)return own.error;
+    const rows=await storeConfigs(own.store.id,'discount');
+    return json({discounts:rows.map(r=>({id:r.id,...r.data}))});}
+  if(p==='/api/my/discounts/delete'&&req.method==='POST'){
+    const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
+    const row=(await allConfigs()).find(r=>r.id===body.id&&r.user_id===userId&&r.service==='ks:discount');
+    if(!row)return json({error:'কোড পাওয়া যায়নি'},404);
+    await db.prepare('UPDATE service_requests SET status=? WHERE id=?').bind('deleted',row.id).run();
+    return json({ok:true});}
+  // ---- Parity: courier booking (manual partner handoff, tracking saved) ----
+  if(p==='/api/my/orders/courier'&&req.method==='POST'){
+    const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
+    const {orders}=await myAllOrders(userId);const o=orders.find(x=>x.id===body.order_id);
+    if(!o)return json({error:'অর্ডার আপনার দোকানের নয়'},403);
+    const data={store_id:o.store_id,order_id:o.id,courier:String(body.courier||'নিজে ডেলিভারি').slice(0,40),tracking:String(body.tracking||'').slice(0,80),at:Date.now()};
+    await saveConfig(userId,'courier',data);
+    await db.prepare('UPDATE orders SET status=? WHERE id=?').bind('shipped',o.id).run();
+    return json({ok:true,courier:data,status:'shipped'});}
+  // ---- Parity: abandoned cart capture + list ----
+  if(p==='/api/cart/abandoned'&&req.method==='POST'){
+    const s=await db.prepare('SELECT * FROM stores WHERE slug=?').bind(body.store_slug||'').first();
+    if(!s)return json({error:'দোকান পাওয়া যায়নি'},404);
+    if(!body.phone||!Array.isArray(body.items)||!body.items.length)return json({error:'মোবাইল ও কার্ট দিন'},400);
+    const id=await saveConfig(s.owner_id,'abandoned',{store_id:s.id,phone:String(body.phone).slice(0,20),name:String(body.name||'').slice(0,80),items:body.items.slice(0,20),at:Date.now()});
+    return json({ok:true,id},201);}
+  if(p==='/api/my/abandoned'){const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
+    const stores=await myStoreIds(userId);const ids=stores.map(x=>x.id);
+    const rows=(await allConfigs()).filter(r=>r.service==='ks:abandoned'&&ids.includes(r.data.store_id));
+    return json({abandoned:rows.map(r=>({id:r.id,...r.data})).reverse()});}
   if(p==='/api/services/request'&&req.method==='POST'){
     const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
     if(!['website','video','post','agent','domain'].includes(body.service))return json({error:'সার্ভিস বাছুন'},400);
