@@ -403,15 +403,7 @@ if(!token||!user){if(ksUserRaw()&&!token)ksClearAuth();return}
 const u=user.name||user.identity||'KajSohay';
 document.getElementById('signupbox').style.display='none';
 const d=document.getElementById('dashboard');d.style.display='block';
-document.getElementById('dash-who').textContent='স্বাগতম, '+u+' ✓';
-const cta=document.querySelector('nav .cta');
-if(cta){const ini=(u[0]||'K').toUpperCase();cta.href='dashboard.html';
-cta.innerHTML='<span style="display:inline-flex;width:34px;height:34px;border-radius:50%;background:#fff;color:#0a0a0a;align-items:center;justify-content:center;font-weight:800;vertical-align:-11px;margin-right:8px">'+escH(ini)+'</span>'+escH(u);
-cta.onclick=e=>{e.preventDefault();let m=document.getElementById('acctmenu');
-if(!m){m=document.createElement('div');m.id='acctmenu';
-m.style.cssText='position:fixed;top:76px;right:16px;z-index:100;background:#fff;border:1px solid #eee;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.18);padding:18px;width:250px';
-m.innerHTML='<b>'+escH(u)+'</b><p style="color:#666;margin:6px 0 14px">আপনি লগইন করেছেন ✓</p><p><a href="dashboard.html" style="color:#111">আমার ড্যাশবোর্ড</a></p><p style="margin-top:10px"><a href="#price" style="color:#111">আমার প্যাকেজ</a></p><p style="margin-top:10px"><a href="#" onclick="document.body.classList.toggle(&quot;dark&quot;);return false" style="color:#111">থিম বদলান</a></p><p style="margin-top:10px"><a href="#" onclick="logout();return false" style="color:#c00">লগআউট</a></p>';
-document.body.appendChild(m)}else m.style.display=m.style.display=='none'?'block':'none'}}}
+document.getElementById('dash-who').textContent='স্বাগতম, '+u+' ✓';}
 authMode('signup');showDash();
 // live chat: simple click toggle + drag
 const cb2=document.getElementById('chatbtn');
