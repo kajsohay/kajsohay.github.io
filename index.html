@@ -99,6 +99,7 @@ html,body{max-width:100%;overflow-x:hidden}
  .brand small{font-size:10.5px;white-space:nowrap}
  .cta{white-space:nowrap;padding:10px 18px;font-size:15px}
 }
+.fl{display:block;color:#ccc;text-decoration:none;margin:9px 0;font-size:16px}
 </style></head><body>
 <div class="glow"></div>
 <header><div class="lockup"><img src="logo-black.png" alt="KajSohay"><div><div class="name">KajSohay</div><div class="slogan">আপনার কাজে, আমাদের সহায়</div></div></div>
@@ -208,9 +209,17 @@ html,body{max-width:100%;overflow-x:hidden}
 <select><option>প্যাকেজ বাছুন</option><option>Basic — ৯৯৯৳</option><option>Standard — ১,৪৯৯৳</option><option>Premium — ২,৪৯৯৳</option></select>
 <button>আবেদন জমা দিন</button>
 <button style="background:rgba(255,255,255,.7);color:#0a0a0a;border:1px solid rgba(0,0,0,.18);box-shadow:none">লগইন করুন</button>
+<p style="text-align:center;margin-top:16px;color:#555">আগে অ্যাকাউন্ট খোলেননি? <a href="#join" style="color:#0a0a0a;font-weight:800">সাইন আপ করুন</a></p>
 </div></section>
 <footer><div class="lockup"><img src="logo.png" alt="KajSohay" style="filter:invert(0)"><div><div class="name">KajSohay</div><div class="slogan">আপনার কাজে, আমাদের সহায়</div></div></div>
-<p>কমেন্টে উত্তর, ইনবক্সে অর্ডার, পোস্ট আর ওয়েবসাইট — বিক্রির সব কাজ, KajSohay-এর হাতে।</p></footer>
+<p>কমেন্টে উত্তর, ইনবক্সে অর্ডার, পোস্ট আর ওয়েবসাইট — বিক্রির সব কাজ, KajSohay-এর হাতে।</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px;margin-top:40px">
+<div><h4 style="margin-bottom:14px">আমাদের সম্পর্কে</h4><a class="fl" href="#services">আমরা কারা</a><a class="fl" href="#how">কীভাবে কাজ করে</a><a class="fl" href="#demo">ডেমো দেখুন</a></div>
+<div><h4 style="margin-bottom:14px">আমাদের সার্ভিস</h4><a class="fl" href="#services">কমেন্টে উত্তর</a><a class="fl" href="#services">ইনবক্সে অর্ডার</a><a class="fl" href="#services">পোস্ট ও ভিডিও</a><a class="fl" href="#services">নিজের ওয়েবসাইট</a></div>
+<div><h4 style="margin-bottom:14px">মেনু</h4><a class="fl" href="#price">প্রাইসিং</a><a class="fl" href="#pay">পেমেন্ট</a><a class="fl" href="#faq">সাধারণ প্রশ্ন</a><a class="fl" href="#join">যোগাযোগ</a></div>
+<div><h4 style="margin-bottom:14px">অ্যাকাউন্ট</h4><a class="fl" href="#join">সাইন আপ</a><a class="fl" href="#join">লগইন</a><a class="fl" href="#join">আবেদন করুন</a></div>
+</div>
+<p style="margin-top:44px;font-size:14px;color:#888">© KajSohay — আপনার কাজে, আমাদের সহায়</p></footer>
 <script>
 const g=document.querySelector('.glow');let tx=innerWidth*.75,ty=180,x=tx,y=ty;
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
@@ -228,7 +237,7 @@ step2();
 </script><a id="chatbtn" href="#" style="position:fixed;right:22px;bottom:22px;z-index:9;touch-action:none;user-select:none;-webkit-user-select:none;background:#0a0a0a;color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)">💬 লাইভ চ্যাট</a>
 <script>
 document.querySelectorAll('.faqpill').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;const was=a.classList.contains('open');document.querySelectorAll('.faqans').forEach(x=>x.classList.remove('open'));if(!was)a.classList.add('open')});
-</script><div id="livechat" style="display:none;position:fixed;right:22px;bottom:92px;z-index:10;width:min(380px,90vw);flex-direction:column;background:rgba(255,255,255,.75);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 34px 90px rgba(0,0,0,.22);padding:22px">
+</script><div id="livechat" style="display:none;position:fixed;right:22px;bottom:92px;z-index:99;width:min(380px,92vw);left:50%;transform:translateX(-50%);right:auto;bottom:96px;flex-direction:column;background:rgba(255,255,255,.75);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 34px 90px rgba(0,0,0,.22);padding:22px">
 <div class="ph-head"><img src="logo-black.png"><div><b>KajSohay</b><small>এখন সক্রিয় আছে</small></div>
 <button onclick="document.getElementById('livechat').style.display='none'" style="margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer">✕</button></div>
 <div class="bubble agent" style="margin-top:16px">আসসালামু আলাইকুম। KajSohay সম্পর্কে যা জানতে চান, জিজ্ঞেস করুন।</div>
