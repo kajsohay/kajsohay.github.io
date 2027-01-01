@@ -1,0 +1,12 @@
+# KajSohay backend Worker — designed for the GitHub repo root
+# (kajsohay/kajsohay.github.io), where the worker code is backend-worker.js.
+# Deploy via GitHub Actions (.github/workflows/deploy-backend.yml);
+# do not touch the separate kajsohay-agent worker.
+name = "kajsohay-backend"
+main = "backend-worker.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kajsohay-db"
+database_id = "3325a47f-128b-4570-ba23-6a2daa638e00"
