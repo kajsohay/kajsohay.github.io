@@ -270,7 +270,7 @@ const g=document.querySelector('.glow');let tx=innerWidth*.75,ty=180,x=tx,y=ty;
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
 (function loop(){x+=(tx-x)*.06;y+=(ty-y)*.06;g.style.left=(x-410)+'px';g.style.top=(y-410)+'px';requestAnimationFrame(loop)})();
 </script><script>
-const msgs=[["me","ভাই, কালো টি-শার্টটার দাম কত?"],["agent","আসসালামু আলাইকুম। এই যে ছবিটা —"],["card","👕 কালো টি-শার্ট<br><b>দাম: ৫৫০৳</b><br>সাইজ: M · L · XL"],["agent","কোন সাইজটা নেবেন?"],["me","L সাইজ, একটা।"],["agent","ঠিক আছে ✓ অর্ডার রাখলাম। নাম, ঠিকানা আর মোবাইল নম্বরটা দিন।"],["me","রহিম, ঢাকা, 01XXXXXXXXX"],["agent","ধন্যবাদ! অর্ডার নিশ্চিত ✓ ক্যাশ অন ডেলিভারিতে পৌঁছে যাবে।"]];
+const msgs=[["me","আসসালামু আলাইকুম"],["agent","ওয়ালাইকুমুস সালাম। রহিম ফ্যাশনে স্বাগতম। আজ কী খুঁজছেন?"],["me","কালো টি-শার্ট"],["agent","নতুন কালেকশন নিচে দিলাম 👇"],["card","👕 কালো টি-শার্ট<br><b>দাম: ৫৫০৳</b><br>সাইজ: M · L · XL<br><span style='color:#0084ff;font-weight:700'>এটা চাই</span> · <span style='color:#0084ff'>বিস্তারিত</span>"],["agent","কোন সাইজটা নেবেন? M / L / XL"],["me","L সাইজ, একটা।"],["agent","L স্টকে আছে ✓ অর্ডার রাখলাম। নাম, ঠিকানা আর মোবাইল নম্বরটা দিন।"],["me","রহিম, ঢাকা, 01XXXXXXXXX"],["agent","অর্ডার নিশ্চিত ✓ মোট ৬৫০৳ (ডেলিভারিসহ)। কুরিয়ারে দিলে জানিয়ে দেব।"],["card","🧾 <b>অর্ডার রসিদ</b><br>কালো টি-শার্ট · L ×১ — ৫৫০৳<br>ডেলিভারি — ১০০৳<br><b>মোট — ৬৫০৳</b> · ক্যাশ অন ডেলিভারি"],["agent","আজ পার্সেল পৌঁছাবে, রাইডার কল করবেন। ৬৫০৳ হাতে রাখবেন।"],["agent","ডেলিভারি সম্পন্ন ✓ ধন্যবাদ! আপনার মতামত জানালে খুশি হব।"]];
 const box=document.getElementById('phchat');let i=0;
 function step(){if(i>=msgs.length){setTimeout(()=>{box.innerHTML='';i=0;step()},3600);return}
 const d=document.createElement('div');d.className='bubble '+msgs[i][0];d.innerHTML=msgs[i][1];if(msgs[i][0]=='card'){d.className='bubble agent';d.style.background='#fff';d.style.color='#111';d.style.border='1px solid #ddd'};d.style.animation='rise .6s both';box.appendChild(d);i++;setTimeout(step,1500)}
@@ -327,7 +327,7 @@ const cta=document.querySelector('nav .cta');if(cta)cta.textContent=u}
 showDash();
 // live chat: simple click toggle + drag
 const cb2=document.getElementById('chatbtn');
-cb2.onclick=,e=>{e.preventDefault();const lc=document.getElementById('livechat');
+cb2.onclick=e=>{e.preventDefault();const lc=document.getElementById('livechat');
 lc.style.display=lc.style.display=='flex'?'none':'flex';
-if(lc.style.display=='flex')document.getElementById('lcin').focus()});
+if(lc.style.display=='flex')document.getElementById('lcin').focus()};
 </script></body></html>
