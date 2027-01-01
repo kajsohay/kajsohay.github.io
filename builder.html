@@ -84,6 +84,20 @@ table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px s
 footer{background:#0a0f0c;color:#cfe3d4;padding:44px 0;margin-top:30px}
 @media(max-width:640px){.nav{gap:8px}.nav img{width:38px;height:38px}.nav b{font-size:19px}.nav span{display:none}.nav .btn{padding:9px 14px;font-size:14px}}
 @media(max-width:900px){.grid4,.themes{grid-template-columns:1fr 1fr}.bgrid,.dash{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}h1{font-size:38px}.nav nav{display:none}}
+
+/* ks themes */
+.ks-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.ks-theme{text-align:left;background:#fff;border:2px solid #e4eae4;border-radius:22px;padding:10px;cursor:pointer;font:inherit;transition:.2s;width:100%}
+.ks-theme:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.13)}
+.ks-theme.sel{border-color:#00c853;box-shadow:0 0 0 3px rgba(0,200,83,.25),0 16px 40px rgba(0,200,83,.18)}
+.ks-mini{display:block;overflow:hidden;border:1px solid rgba(0,0,0,.08);padding-bottom:10px}
+.ks-mini-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:14px}
+.ks-mini-bar i{width:26px;height:10px;border-radius:99px;display:block}
+.ks-mini-hero{display:block;padding:14px 12px 8px}.ks-mini-hero b{font-size:20px;display:block;line-height:1.25}.ks-mini-hero small{opacity:.75}
+.ks-mini-prod{display:flex;gap:9px;align-items:center;margin:8px 10px 0;padding:9px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.ks-mini-prod em{font-style:normal;font-size:24px}.ks-mini-prod span{flex:1}.ks-mini-prod b{display:block;font-size:14px;line-height:1.3}.ks-mini-prod small{font-weight:800}
+.ks-mini-prod u{text-decoration:none;color:#fff;font-size:12px;font-weight:800;padding:6px 10px;border-radius:99px}
+.ks-theme-meta{display:block;padding:12px 6px 4px}.ks-theme-meta b{font-size:18px;display:block}.ks-theme-meta small{color:#5a6a5f;display:block}.ks-theme-meta strong{color:#00a846;display:block;margin-top:6px}
 </style></head><body>
 <header><div class="wrap nav"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAYAAAA+VemSAAAUeElEQVR4nO3dfbQcdX3H8c/3tze5d3dmH+5VGj2Nxkqr1lO1PhwPbT2n1ZSiHNqqLR4OIaBRNJpDQEPkwRDFJkgAr4EGKgiYYLDokYooKO3Bg2L1GK0KVSuVFlEeRJO7Ozszu/dp59s/9t7mEu7DzO7szs7u5/WXJ87Dl+S+78zO7s4AREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREdAxJeoAOGhobG8slPcRSJiYmfACNpOdowfDo6OiIiGjSg4ShqgIA5XLZSXqWThhKeoBOyWYLr5qeDj4J6BCAXvphE0BmstnCe+r16veTHiaKfD7/YtXM1TMzwVqk45ePABARjAPYj976OYhF3wZsjOQBvLJXTzKMETvpGaLI5Z79XNXZWwC8tlf/Tpew13WznwOcvosX6OOA0fxtO4ve/G+cScspaNMay5ipywC8NulJIlAAH/e8ysVAZSbpYTrFJD0A9bo1lmVNXQ3g7UlPEoWq3uV59k4AfRsv0JtHJ+oZayzLmrpGBJuSniSie4Mgsxl4rJ70IJ3GIzAt4Tg7rfE2Guasen3i8aQH6QYegWlRtj19GSCpildV7w+CzMDEC/AITIuw7cJmQM5Oeo5o9LFMRs8fpHgBBkzHmIt3HMBI0rOEp4+pYmO1Wj2U9CTdxoDp/9n26Fy8kk16lvD0V6rY6PvOfUlPkgQGTADmj7xByuLFFICtgxovwItYBMC2i38PIG3xTqvqxb7vfCnpQZLEI/CAy2bzJ6jKnhTGe5HvO+Pow883R8GAB1g2mz/BmMxBEbww6VkimFoQ78BjwANqQbzHJz1LFCLYy3iP4mvgAZTLFV8lIqmLF9DbjMHlSU/RS3gEHjAjI6PPN0b+KY3xrlplNjuOU0l6kl7CI/AAsW37OCC4FpA0fS0Q8/H261012sEj8ICwbfs41czNgJyS9CxRqOIOxrs0HoEHwHy8IumKF9AfGxNcWC67jHcJDLjP2bb97LTGqyobPM99KOlJehlPoftbBsjsSGu8vl95MOlJeh2PwP0rY9ulHQC2JD1IFKp4GGC8YTHg/jQf706k6CxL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"><div><b>KajSohay</b><br><span>আপনার কাজে, আমাদের সহায়</span></div>
 <a class="btn homebtn" href="index.html" aria-label="হোম পেজে ফিরুন"><span class="hic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21 11h-2.6v8.2a1 1 0 0 1-1 1h-3.9v-6.1h-3v6.1H6.6a1 1 0 0 1-1-1V11H3L12 3.2Z" fill="#fff"/></svg></span>হোম</a>
@@ -108,18 +122,18 @@ footer{background:#0a0f0c;color:#cfe3d4;padding:44px 0;margin-top:30px}
 <div class="builder"><div class="steps" id="steps"></div>
 <div class="progress"><i id="prog"></i></div>
 <div class="bgrid"><div class="panel" id="panel"></div>
-<div><div class="phone"><div class="scr">
+<div><div class="phone"><div class="scr" id="scr">
 <div class="bar"><span id="url">rahimfashion.kajsohay.app</span><span>🔒 SSL</span></div>
 <div class="shophead" id="shophead"><b id="shopname">রহিম ফ্যাশন</b><div id="shopcat">পোশাকের দোকান · ঢাকা</div></div>
 <div class="prods" id="prods"></div>
-<div class="chatbtn">💬 AI এজেন্টকে জিজ্ঞেস করুন</div>
+<div class="chatbtn" id="chatbtn">💬 AI এজেন্টকে জিজ্ঞেস করুন</div>
 </div></div>
 <p style="text-align:center;color:#9db8a5;margin-top:12px">ক্রেতা মোবাইলে এমনই দেখবে · নমুনা তথ্য</p></div></div>
 <div class="navbtns"><button class="ghost" onclick="move(-1)">← আগের ধাপ</button><button class="btn green" id="next" onclick="move(1)">পরের ধাপ →</button></div>
 </div></section>
 
 <section><h2>Professional Premium থিম — বাছুন, নিজের মতো সাজান</h2><p class="lead">প্রতিটি থিম প্রফেশনাল প্রিমিয়াম ডিজাইনে তৈরি। প্রিসেট থিম থেকে শুরু করুন, তারপর থিম বিল্ডারে সেকশন টেনে সাজান, রঙ আর ফন্ট বদলান — কোড লাগবে না।</p>
-<div class="themes" id="themes"></div></section>
+<p class="lead" id="themeStatus" style="font-weight:700;color:#067a37"></p><div class="ks-themes" id="themes"></div></section>
 
 <section id="dash"><h2>এক ড্যাশবোর্ডে পুরো দোকান</h2><p class="lead">ওয়েবসাইট লাইভ হওয়ার পর এখান থেকেই অর্ডার, পণ্য, কাস্টমার, ডেলিভারি — সব চালাবেন, ফোন থেকেও।</p>
 <div class="dash"><aside class="side">
@@ -157,7 +171,7 @@ $('steps').innerHTML=steps.map((s,i)=>`<span class="step" onclick="go(${i})">${s
 const panels=[
 `<h3>ব্যবসার ধরন বাছুন</h3><p>আপনি কী বিক্রি করবেন? পরে বদলানো যাবে, পণ্য আর বুকিং একসঙ্গেও চলবে।</p><div class="opts">${['👕 নিজের পণ্য','💇 সার্ভিস ও বুকিং','🍔 খাবার','🎓 ডিজিটাল পণ্য','📦 রিসেল (সাপ্লায়ার পণ্য)','🏪 পাইকারি'].map((o,i)=>`<div class="opt ${i==0?'sel':''}" onclick="pick(this)">${o}</div>`).join('')}</div>`,
 `<h3>দোকানের তথ্য দিন</h3><p>নাম, ক্যাটাগরি আর যোগাযোগ — এতেই দোকান তৈরি শুরু।</p><label>দোকানের নাম</label><input value="রহিম ফ্যাশন" oninput="document.getElementById('shopname').textContent=this.value||'আপনার দোকান'"><label>ক্যাটাগরি</label><select><option>পোশাক</option><option>স্কিনকেয়ার</option><option>গ্যাজেট</option><option>খাবার</option></select><label>WhatsApp নম্বর</label><input placeholder="01XXXXXXXXX"><label>লোগো</label><input type="file">`,
-`<h3>থিম সাজান</h3><p>রঙ বাছুন, সেকশন টেনে সাজান, ভিডিও (Spotlight) যোগ করুন। ডান পাশে সঙ্গে সঙ্গে দেখুন।</p><label>ব্র্যান্ডের রঙ</label><div class="swatches">${['#00a846','#111111','#7c3aed','#e11d48','#2563eb','#f59e0b'].map((c,i)=>`<div class="sw ${i==0?'sel':''}" style="background:${c}" onclick="setColor('${c}',this)"></div>`).join('')}</div><label>হোমপেজের সেকশন</label>${['ব্যানার','ক্যাটাগরি','সেরা পণ্য','Spotlight ভিডিও','ক্রেতার রিভিউ'].map((s,i)=>`<div class="row"><span>⠿ ${s}</span><span class="tog ${i<4?'on':''}" onclick="this.classList.toggle('on')"></span></div>`).join('')}`,
+`<h3>থিম সাজান</h3><p>রঙ বাছুন, সেকশন টেনে সাজান, ভিডিও (Spotlight) যোগ করুন। ডান পাশে সঙ্গে সঙ্গে দেখুন।</p><label>থিম (নিচের থিম কার্ড থেকে বাছলে প্রিভিউ বদলাবে)</label><p style='color:#9db8a5'>নির্বাচিত থিম দোকান খোলার সময় সেভ হবে।</p><label>ব্র্যান্ডের রঙ</label><div class="swatches">${['#00a846','#111111','#7c3aed','#e11d48','#2563eb','#f59e0b'].map((c,i)=>`<div class="sw ${i==0?'sel':''}" style="background:${c}" onclick="setColor('${c}',this)"></div>`).join('')}</div><label>হোমপেজের সেকশন</label>${['ব্যানার','ক্যাটাগরি','সেরা পণ্য','Spotlight ভিডিও','ক্রেতার রিভিউ'].map((s,i)=>`<div class="row"><span>⠿ ${s}</span><span class="tog ${i<4?'on':''}" onclick="this.classList.toggle('on')"></span></div>`).join('')}`,
 `<h3>পণ্য যোগ করুন</h3><p>ছবি, নাম, দাম, সাইজ আর স্টক — বা শিট থেকে একসঙ্গে অনেক পণ্য (বাল্ক ইমপোর্ট)।</p><label>পণ্যের নাম</label><input id="pname" value="সাদা পাঞ্জাবি"><label>দাম (৳)</label><input id="pprice" value="১,২৫০"><p style="margin-top:16px"><button class="btn green" onclick="addProd()">＋ পণ্য যোগ করুন</button></p><div class="row"><span>ভ্যারিয়েন্ট (সাইজ/রঙ)</span><span class="tog on" onclick="this.classList.toggle('on')"></span></div><div class="row"><span>স্টক শেষ হলে সতর্কবার্তা</span><span class="tog on" onclick="this.classList.toggle('on')"></span></div>`,
 `<h3>পেমেন্ট সেটআপ</h3><p>ক্রেতা যেভাবে টাকা দেবে, চালু করুন।</p>${[['💵 ক্যাশ অন ডেলিভারি',1],['📱 বিকাশ',1],['📱 নগদ',0],['💳 কার্ড / গেটওয়ে',0],['🎟️ ডিসকাউন্ট কোড',1]].map(x=>`<div class="row"><span>${x[0]}</span><span class="tog ${x[1]?'on':''}" onclick="this.classList.toggle('on')"></span></div>`).join('')}`,
 `<h3>ডেলিভারি সেটআপ</h3><p>কুরিয়ার বাছুন, এলাকা অনুযায়ী চার্জ বসান, পার্সেল ট্র্যাক করুন এক জায়গা থেকে।</p><div class="opts">${['Steadfast','Pathao','RedX','Paperfly','CarryBee','নিজে ডেলিভারি'].map((o,i)=>`<div class="opt ${i==0?'sel':''}" onclick="pick(this)">${o}</div>`).join('')}</div><label>ঢাকার ভেতরে চার্জ (৳)</label><input value="৬০"><label>ঢাকার বাইরে চার্জ (৳)</label><input value="১২০">`,
@@ -169,11 +183,82 @@ function addProd(){products.push(['🧥',$('pname').value||'নতুন পণ�
 function go(i){cur=Math.max(0,Math.min(7,i));$('panel').innerHTML=panels[cur];document.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('on',j==cur));$('prog').style.width=((cur+1)/8*100)+'%';$('next').textContent=cur==7?'✓ সম্পন্ন':'পরের ধাপ →';$('builder').scrollIntoView({behavior:'smooth'})}
 function move(d){go(cur+d)}
 go(0);window.scrollTo(0,0);
-const themes=[['পোশাক ও ফ্যাশন','Noir Atelier','#111111'],['সেলুন ও বিউটি','Velvet Glow','#7c3aed'],['খাবার ও রেস্টুরেন্ট','Saffron Table','#e11d48'],['ক্লিনিক ও স্বাস্থ্য','Azure Clinic','#2563eb'],['মুদি ও গ্রোসারি','Verdant Market','#00a846'],['পারফিউম ও লাক্সারি','Oud Royale','#92400e'],['খেলাধুলা ও ফিটনেস','Arena Pulse','#0f766e'],['প্রিমিয়াম ডার্ক','Maison Noir','#000000'],['স্কিনকেয়ার','Lumière Skin','#db2777'],['গ্যাজেট ও ইলেকট্রনিক্স','Nova Circuit','#1d4ed8'],['হোম ও লিভিং','Casa Serene','#b45309'],['কোর্স ও ডিজিটাল','Scholar Pro','#065f46']];
-$('themes').innerHTML=themes.map(t=>`<div class="theme"><div class="prev" style="background:linear-gradient(135deg,${t[2]},#333)"><b>${t[0]}</b><div style="opacity:.8">${t[1]} থিম</div><div style="margin-top:26px;background:rgba(255,255,255,.9);color:#111;border-radius:12px;padding:10px">পণ্য · দাম · অর্ডার বাটন</div></div><div class="meta"><span>${t[1]}</span><span style="color:#00a846">ব্যবহার করুন →</span></div></div>`).join('');
+
+const KS_THEMES=[
+{name:'Noir Atelier',bn:'পোশাক ও ফ্যাশন',primary:'#111111',accent:'#c8a24a',bg:'#f6f3ec',ink:'#141414',card:'#ffffff',font:"Georgia,serif",radius:'6px',icon:'👕',sample:'কালো পাঞ্জাবি',price:'১,২৫০'},
+{name:'Velvet Glow',bn:'সেলুন ও বিউটি',primary:'#7c3aed',accent:'#f0abfc',bg:'#faf5ff',ink:'#2e1065',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'24px',icon:'💇',sample:'হেয়ার স্পা',price:'৮০০'},
+{name:'Saffron Table',bn:'খাবার ও রেস্টুরেন্ট',primary:'#e11d48',accent:'#f59e0b',bg:'#fff7ed',ink:'#431407',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'18px',icon:'🍔',sample:'চিকেন বার্গার',price:'২৫০'},
+{name:'Azure Clinic',bn:'ক্লিনিক ও স্বাস্থ্য',primary:'#2563eb',accent:'#38bdf8',bg:'#eff6ff',ink:'#172554',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'16px',icon:'🩺',sample:'ডাক্তার পরামর্শ',price:'৫০০'},
+{name:'Verdant Market',bn:'মুদি ও গ্রোসারি',primary:'#00a846',accent:'#84cc16',bg:'#f0fdf4',ink:'#052e16',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'20px',icon:'🥦',sample:'তাজা সবজি বাস্কেট',price:'৪৫০'},
+{name:'Oud Royale',bn:'পারফিউম ও লাক্সারি',primary:'#92400e',accent:'#d4af37',bg:'#1c1410',ink:'#f5e9d5',card:'#2a1e16',font:"Georgia,serif",radius:'10px',icon:'🪔',sample:'উদ আতর ১২ml',price:'৯৫০'},
+{name:'Arena Pulse',bn:'খেলাধুলা ও ফিটনেস',primary:'#0f766e',accent:'#a3e635',bg:'#0b1514',ink:'#ecfdf5',card:'#12211f',font:"'Hind Siliguri',sans-serif",radius:'14px',icon:'🏋️',sample:'জিম মেম্বারশিপ',price:'১,৫০০'},
+{name:'Maison Noir',bn:'প্রিমিয়াম ডার্ক',primary:'#000000',accent:'#ffffff',bg:'#0a0a0a',ink:'#ffffff',card:'#171717',font:"Georgia,serif",radius:'4px',icon:'🖤',sample:'প্রিমিয়াম ব্লেজার',price:'৩,৯৫০'},
+{name:'Lumière Skin',bn:'স্কিনকেয়ার',primary:'#db2777',accent:'#fbcfe8',bg:'#fdf2f8',ink:'#500724',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'28px',icon:'✨',sample:'গ্লো সিরাম',price:'৬৫০'},
+{name:'Nova Circuit',bn:'গ্যাজেট ও ইলেকট্রনিক্স',primary:'#1d4ed8',accent:'#22d3ee',bg:'#020617',ink:'#e0f2fe',card:'#0f172a',font:"'Hind Siliguri',sans-serif",radius:'12px',icon:'🎧',sample:'ওয়্যারলেস ইয়ারবাড',price:'১,৪৫০'},
+{name:'Casa Serene',bn:'হোম ও লিভিং',primary:'#b45309',accent:'#fcd34d',bg:'#fffbeb',ink:'#451a03',card:'#ffffff',font:"Georgia,serif",radius:'22px',icon:'🛋️',sample:'কটন বেডশিট',price:'১,১৫০'},
+{name:'Scholar Pro',bn:'কোর্স ও ডিজিটাল',primary:'#065f46',accent:'#facc15',bg:'#ecfdf5',ink:'#022c22',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'16px',icon:'🎓',sample:'অনলাইন কোর্স',price:'৯৯৯'}];
+function ksThemeCard(t,i,sel,onclick){return `<button type="button" class="ks-theme ${sel?'sel':''}" data-theme="${t.name}" onclick="${onclick}(${i})" aria-pressed="${sel?'true':'false'}">
+<span class="ks-mini" style="background:${t.bg};color:${t.ink};font-family:${t.font};border-radius:${t.radius}">
+<span class="ks-mini-bar" style="background:${t.primary};color:#fff"><b>${t.icon} আমার দোকান</b><i style="background:${t.accent}"></i></span>
+<span class="ks-mini-hero" style="color:${t.ink}"><b>${t.bn}</b><small>সেরা পণ্য, সহজ অর্ডার</small></span>
+<span class="ks-mini-prod" style="background:${t.card};border-radius:${t.radius}"><em>${t.icon}</em><span><b>${t.sample}</b><small style="color:${t.primary}">৳${t.price}</small></span><u style="background:${t.primary}">অর্ডার</u></span>
+<span class="ks-mini-prod" style="background:${t.card};border-radius:${t.radius}"><em>⭐</em><span><b>জনপ্রিয় পণ্য</b><small style="color:${t.primary}">৳৫৫০</small></span><u style="background:${t.primary}">অর্ডার</u></span>
+</span><span class="ks-theme-meta"><b>${t.name}</b><small>${t.bn}</small><strong>${sel?'✓ নির্বাচিত':'এই থিম ব্যবহার করুন →'}</strong></span></button>`}
+
+let ksSelTheme=Math.max(0,KS_THEMES.findIndex(t=>t.name===localStorage.getItem('ks_theme')));
+function renderThemes(){$('themes').innerHTML=KS_THEMES.map((t,i)=>ksThemeCard(t,i,i===ksSelTheme,'applyTheme')).join('')}
+function applyTheme(i,scroll=true){ksSelTheme=i;const t=KS_THEMES[i];localStorage.setItem('ks_theme',t.name);renderThemes();
+ const head=$('shophead');head.style.background=t.primary;head.style.color='#fff';head.style.fontFamily=t.font;
+ $('scr').style.background=t.bg;$('scr').style.color=t.ink;$('scr').style.fontFamily=t.font;
+ document.querySelectorAll('#prods .prod').forEach(c=>{c.style.background=t.card;c.style.color=t.ink;c.style.borderRadius=t.radius});
+ document.querySelectorAll('#prods .price').forEach(c=>c.style.color=t.primary);
+ const cb=$('chatbtn');cb.style.background=t.primary;cb.style.color='#fff';cb.style.borderRadius=t.radius;
+ $('themeStatus').textContent='✓ “'+t.name+'” থিম প্রয়োগ হয়েছে — উপরের ফোন প্রিভিউতে দেখুন। দোকান খুললে এই থিমই সেভ হবে।';
+ if(scroll)$('builder').scrollIntoView({behavior:'smooth'})}
+renderThemes();applyTheme(ksSelTheme,false);window.scrollTo(0,0);
+
 const menus=[['ড্যাশবোর্ড','আজকের বিক্রি, অর্ডার আর এজেন্টের উত্তর এক নজরে।'],['অর্ডার','অর্ডার কনফার্ম, ইনভয়েস প্রিন্ট, কুরিয়ারে পাঠানো, ট্র্যাকিং।'],['বুকিং','সার্ভিস বুকিং ক্যালেন্ডার — পণ্যের অর্ডারের সঙ্গে একই জায়গায়।'],['পণ্য','নিজের, ডিজিটাল ও রিসেল পণ্য; সাইজ/রঙ, স্টক, বাল্ক ইমপোর্ট।'],['ক্যাটাগরি','পণ্য সাজান ক্যাটাগরি আর কালেকশনে।'],['কাস্টমার','ক্রেতার হিস্ট্রি, ঠিকানা, রি-অর্ডার, লয়্যালটি।'],['দোকান সাজান','থিম, পেজ, মেনু, ব্যানার — দোকানের চেহারা বদলান।'],['থিম বিল্ডার','সেকশন টেনে সাজান, রঙ-ফন্ট বদলান, মোবাইল প্রিভিউ।'],['Spotlight ভিডিও','দোকানে পণ্যের ভিডিও দেখান।'],['ল্যান্ডিং পেজ','ক্যাম্পেইন পেজ, কম্বো অফার, এক পেজে চেকআউট।'],['অ্যাবানডনড কার্ট','কার্ট ফেলে যাওয়া ক্রেতাকে SMS/WhatsApp রিমাইন্ডার।'],['ডিসকাউন্ট','কুপন কোড আর অফার চালু করুন।'],['ডেলিভারি / কুরিয়ার','কুরিয়ার বুকিং, ট্র্যাকিং, এলাকাভিত্তিক চার্জ, COD হিসাব।'],['পেমেন্ট','COD, বিকাশ, নগদ, গেটওয়ে — পেমেন্ট রিপোর্টসহ।'],['AI এজেন্ট','কমেন্ট, ইনবক্স, WhatsApp ও ওয়েবসাইট চ্যাটে একই এজেন্ট। KajSohay-র বাড়তি শক্তি।'],['অ্যানালিটিক্স','বিক্রির রিপোর্ট, সেরা পণ্য, Google Analytics, এক্সপোর্ট।'],['ডোমেইন','ফ্রি সাবডোমেইন, নিজের ডোমেইন, ফ্রি SSL।'],['স্টাফ','কর্মীদের আলাদা অ্যাকাউন্ট ও অনুমতি।'],['সেটিংস','দোকানের তথ্য, চেকআউট অপশন, পলিসি পেজ, নম্বর ব্লক।'],['প্যাকেজ ও বিলিং','বর্তমান প্যাকেজ, বিল, আপগ্রেড।']];
 $('menus').innerHTML=menus.map((m,i)=>`<div class="menu ${i==0?'on':''}" onclick="setMenu(${i},this)">${m[0]}</div>`).join('');
 function setMenu(i,el){document.querySelectorAll('.menu').forEach(x=>x.classList.remove('on'));el.classList.add('on');$('mtitle').textContent=menus[i][0];$('mdesc').textContent=menus[i][1]}
 const feats=[['থিম বিল্ডার','ড্র্যাগ-অ্যান্ড-ড্রপ'],['Spotlight ভিডিও','পণ্যের ভিডিও'],['ল্যান্ডিং পেজ','ক্যাম্পেইন পেজ'],['ডিসকাউন্ট কোড','কুপন অফার'],['অ্যাবানডনড কার্ট','রিমাইন্ডার'],['ইনভয়েস','রিসিট প্রিন্ট'],['ভ্যারিয়েন্ট','সাইজ ও রঙ'],['স্টক অ্যালার্ট','কম স্টকে সতর্ক'],['বাল্ক ইমপোর্ট','শিট থেকে পণ্য'],['রিসেল','সাপ্লায়ার পণ্য'],['ডিজিটাল পণ্য','সঙ্গে সঙ্গে ডেলিভারি'],['বুকিং','সার্ভিস ক্যালেন্ডার'],['কুরিয়ার','বুকিং ও ট্র্যাকিং'],['এলাকাভিত্তিক চার্জ','ডেলিভারি ফি'],['পেমেন্ট গেটওয়ে','বিকাশ-নগদ-কার্ড'],['নিজের ডোমেইন','ফ্রি SSL'],['Facebook ক্যাটালগ','পিক্সেল ও GTM'],['রিভিউ','ক্রেতার মতামত'],['স্টাফ অ্যাকাউন্ট','অনুমতিসহ'],['AI এজেন্ট','KajSohay বাড়তি']];
 $('feats').innerHTML=feats.map(f=>`<div class="feat">✓ ${f[0]}<span>${f[1]}</span></div>`).join('');
-</script></body></html>
+</script>
+<style id="ks-menu-style">
+#ksBurger{display:none;border:1px solid rgba(0,200,83,.4);background:rgba(255,255,255,.9);width:46px;height:46px;border-radius:14px;font-size:24px;cursor:pointer;margin-left:auto;flex:none}
+#ksDrawer{display:none;position:absolute;top:calc(100% + 8px);right:16px;z-index:60;flex-direction:column;gap:4px;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border:1px solid #dfe8df;border-radius:18px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.18);min-width:220px}
+#ksDrawer.open{display:flex}#ksDrawer a{color:#0a0f0c;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:12px}#ksDrawer a:hover{background:#eafff1}
+header{position:relative}
+@media(max-width:900px){#ksBurger{display:block}}
+</style>
+<script id="ks-menu-script">
+(function(){
+function closeMenu(){var d=document.getElementById('drawer')||document.getElementById('ksDrawer');var b=document.getElementById('burger')||document.getElementById('ksBurger');
+ if(d)d.classList.remove('open');if(b){b.textContent='☰';b.setAttribute('aria-expanded','false')}}
+function init(){
+ var header=document.querySelector('header');if(!header)return;
+ var drawer=document.getElementById('drawer'),burger=document.getElementById('burger');
+ if(!drawer){
+   var nav=header.querySelector('nav');if(!nav)return;
+   drawer=document.createElement('div');drawer.id='ksDrawer';
+   nav.querySelectorAll('a').forEach(function(a){var c=a.cloneNode(true);c.removeAttribute('class');c.removeAttribute('style');drawer.appendChild(c)});
+   var home=document.createElement('a');home.href='index.html';home.textContent='হোম';drawer.insertBefore(home,drawer.firstChild);
+   header.appendChild(drawer);
+   burger=document.createElement('button');burger.id='ksBurger';burger.type='button';burger.textContent='☰';
+   burger.setAttribute('aria-label','মেনু');burger.setAttribute('aria-expanded','false');
+   (header.querySelector('.nav')||header).appendChild(burger);
+ }else{
+   burger.removeAttribute('onclick');burger.setAttribute('aria-label','মেনু');burger.setAttribute('aria-expanded','false');
+ }
+ burger.addEventListener('click',function(e){e.stopPropagation();var open=drawer.classList.toggle('open');
+   burger.textContent=open?'✕':'☰';burger.setAttribute('aria-expanded',open?'true':'false')});
+ drawer.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+ document.addEventListener('click',function(e){if(drawer.classList.contains('open')&&!drawer.contains(e.target)&&!burger.contains(e.target))closeMenu()});
+ document.addEventListener('touchstart',function(e){if(drawer.classList.contains('open')&&!drawer.contains(e.target)&&!burger.contains(e.target))closeMenu()},{passive:true});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+ window.addEventListener('resize',function(){if(window.innerWidth>900)closeMenu()});
+ window.addEventListener('scroll',function(){},{passive:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body></html>

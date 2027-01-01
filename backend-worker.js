@@ -87,14 +87,53 @@ export async function handle(req,env){
     await db.prepare('INSERT INTO domains(id,store_id,domain,status,created_at) VALUES(?,?,?,?,?)').bind(uid(),s.id,domain,'pending-dns',Date.now()).run();
     return json({domain,status:'pending-dns',instructions:`আপনার ডোমেইনের DNS-এ CNAME রেকর্ড যোগ করুন: www → ${s.slug}.kajsohay.com । ডোমেইন আমরা বিক্রি করি না, আপনি কিনে আনবেন।`},201);
   }
+  if(p==='/api/stores/theme'&&req.method==='POST'){
+    const userId=await auth();if(!userId)return json({error:'লগইন করুন'},401);
+    const themes=['Noir Atelier','Velvet Glow','Saffron Table','Azure Clinic','Verdant Market','Oud Royale','Arena Pulse','Maison Noir','Lumière Skin','Nova Circuit','Casa Serene','Scholar Pro'];
+    if(!themes.includes(body.theme))return json({error:'সঠিক থিম বাছুন'},400);
+    const st=await db.prepare('SELECT * FROM stores WHERE id=? AND owner_id=?').bind(body.store_id||'',userId).first();
+    if(!st)return json({error:'দোকান আপনার নয়'},403);
+    await db.prepare('UPDATE stores SET theme=? WHERE id=?').bind(body.theme,st.id).run();
+    return json({ok:true,theme:body.theme,store:{id:st.id,slug:st.slug,theme:body.theme}});
+  }
   if(p==='/api/agent/chat'&&req.method==='POST'){
     const s=await db.prepare('SELECT * FROM stores WHERE slug=?').bind(body.store_slug||'').first();
     if(!s)return json({error:'দোকান পাওয়া যায়নি'},404);
     const pr=await db.prepare('SELECT * FROM products WHERE store_id=? AND active=1').bind(s.id).all();
-    const msg=String(body.message||'');
-    const hit=pr.results.find(x=>msg.includes(x.name)||x.name.split(' ').some(w=>w.length>2&&msg.includes(w)));
-    if(hit)return json({reply:`${hit.name} — ${hit.price} টাকা${hit.sizes?`, সাইজ: ${hit.sizes}`:''}। অর্ডার করতে নাম, ঠিকানা ও মোবাইল নম্বর দিন।`});
-    return json({reply:`আসসালামু আলাইকুম, ${s.name}-এ স্বাগতম। কোন পণ্যটি দেখতে চান?`});
+    const products=pr.results||[];
+    const raw=String(body.message||'').trim();
+    const norm=x=>String(x||'').toLowerCase().replace(/[?।!,.:;'"()\-_]/g,' ').replace(/\s+/g,' ').trim();
+    const msg=norm(raw);
+    const greet=body.greeted?'':`আসসালামু আলাইকুম, ${s.name}-এ স্বাগতম। `;
+    const list=products.length?products.map(x=>`• ${x.name} — ${x.price} টাকা${x.sizes?` (সাইজ: ${x.sizes})`:''}`).join('\n'):'এখনো কোনো পণ্য যোগ হয়নি।';
+    if(!msg)return json({reply:greet+'কোন পণ্যটি দেখতে চান?'});
+    let best=null,bestScore=0;
+    for(const x of products){
+      const name=norm(x.name);let score=0;
+      if(msg.includes(name)||name.includes(msg))score=100;
+      const words=name.split(' ').filter(w=>w.length>1);
+      for(const w of words){if(msg.includes(w))score+=Math.max(10,w.length*4);
+        else{for(const mw of msg.split(' ')){if(mw.length>2&&w.length>2&&(w.startsWith(mw.slice(0,3))||mw.startsWith(w.slice(0,3))))score+=6;}}}
+      if(score>bestScore){bestScore=score;best=x}
+    }
+    const wantsList=/(কি কি|কী কী|সব পণ্য|পণ্য আছে|আছে কি|আছে নাকি|তালিকা|list|products|কি আছে|কী আছে)/.test(msg);
+    const asksPrice=/(দাম|কত|price|টাকা)/.test(msg);
+    const asksSize=/(সাইজ|size|মাপ)/.test(msg);
+    const asksDelivery=/(ডেলিভারি|delivery|চার্জ|পাঠাবেন|কুরিয়ার|ক্যাশ)/.test(msg);
+    const asksOrder=/(অর্ডার|order|কিনতে|নিতে চাই|নিব|নেব)/.test(msg);
+    const isGreeting=/(আসসালামু|সালাম|হ্যালো|hello|hi|হাই)/.test(msg)&&msg.length<30;
+    if(isGreeting&&!best)return json({reply:greet+'আমাদের পণ্যগুলো:\n'+list+'\nকোনটি নিতে চান?'});
+    if(asksDelivery&&!best)return json({reply:greet+'সারা দেশে ক্যাশ অন ডেলিভারিতে পাঠানো হয়, ডেলিভারি চার্জ অর্ডারের সময় মোটের সঙ্গে যোগ হয়। অর্ডার করতে পণ্য বেছে নাম, ঠিকানা ও মোবাইল নম্বর দিন।'});
+    if(best&&bestScore>=10){
+      let r=`${best.name} আছে — দাম ${best.price} টাকা।`;
+      if(best.sizes)r+=` সাইজ: ${best.sizes}।`;
+      else if(asksSize)r+=' এই পণ্যের আলাদা সাইজ নেই।';
+      if(best.stock!==null&&best.stock!==undefined&&best.stock<=0)r=`এই মুহূর্তে ${best.name} এখন স্টকে নেই। অন্য পণ্যগুলো:\n`+list;
+      else r+=' অর্ডার করতে নাম, ঠিকানা ও মোবাইল নম্বর দিন।';
+      return json({reply:greet+r});
+    }
+    if(wantsList||asksPrice||asksOrder)return json({reply:greet+'আমাদের পণ্যগুলো:\n'+list+'\nকোনটির দাম/সাইজ জানতে চান, নাম লিখুন।'});
+    return json({reply:greet+`“${raw}” নামে কোনো পণ্য পাইনি। আমাদের কাছে যা আছে:\n`+list+'\nএর মধ্যে কোনটি নিতে চান?'});
   }
 
   const requireAdmin=async()=>{const userId=await auth();if(!userId)return null;const u=await db.prepare('SELECT * FROM users WHERE id=?').bind(userId).first();return u&&u.role==='admin'?u:null;};
