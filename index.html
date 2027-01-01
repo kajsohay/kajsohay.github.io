@@ -211,7 +211,28 @@ html,body{max-width:100%;overflow-x:hidden}
 <button class="faqpill">কোন কোন জায়গায় কাজ করে?</button><div class="faqans">Messenger, Instagram, WhatsApp আর ফেসবুক কমেন্টে — এক এজেন্ট সব জায়গায়।</div>
 <button class="faqpill">বন্ধ করতে চাইলে?</button><div class="faqans">যখন খুশি বন্ধ করা যায়, কোনো চুক্তির বাঁধন নেই। আপনার তথ্য আপনার কাছেই থাকে।</div>
 </div></section>
-<section id="join"><h2 style="text-align:center">আবেদন করুন</h2>
+<section id="join"><h2 style="text-align:center">সাইন আপ করুন — সম্পূর্ণ ফ্রি</h2>
+<p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">সাইন আপে কোনো টাকা লাগবে না। টাকা লাগবে শুধু সার্ভিস নিলে।</p>
+<div class="form" id="signupbox">
+<button onclick="signup('Gmail')" style="background:#fff;color:#0a0a0a;border:1px solid rgba(0,0,0,.2);box-shadow:none">Gmail দিয়ে সাইন আপ</button>
+<button onclick="signup('Facebook')" style="background:#1877f2;box-shadow:none">Facebook দিয়ে সাইন আপ</button>
+<input id="su-id" placeholder="Gmail অথবা মোবাইল নম্বর">
+<input id="su-pass" type="password" placeholder="পাসওয়ার্ড">
+<button onclick="signup('নম্বর/Gmail')">সাইন আপ করুন</button>
+<p style="text-align:center;margin-top:14px;color:#555">আগে সাইন আপ করেছেন? <a href="#join" onclick="signup('লগইন')" style="color:#0a0a0a;font-weight:800">লগইন করুন</a></p>
+</div>
+<div class="form" id="dashboard" style="display:none">
+<h3 style="text-align:center;font-size:26px">আপনার ড্যাশবোর্ড</h3>
+<p id="dash-who" style="text-align:center;color:#444;margin:10px 0 18px"></p>
+<div class="cards">
+<div class="card"><h3>আমার পেজ</h3><p>পেজ যুক্ত করুন, এজেন্ট চালু করুন।</p></div>
+<div class="card"><h3>অর্ডার</h3><p>চ্যাটে আসা অর্ডার এখানে দেখবেন।</p></div>
+<div class="card"><h3>প্যাকেজ</h3><p>সার্ভিস নিতে প্যাকেজ বাছুন।</p></div>
+<div class="card"><h3>পেমেন্ট</h3><p>বিকাশে পেমেন্টের হিসাব।</p></div>
+</div>
+<button onclick="logout()" style="background:#fff;color:#0a0a0a;border:1px solid rgba(0,0,0,.2);box-shadow:none">লগআউট</button>
+</div>
+<h2 style="text-align:center;margin-top:50px">সার্ভিসের আবেদন</h2>
 <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">ফর্ম পূরণ করুন, তারপর লগইন করে আপনার পেজ যুক্ত করুন।</p>
 <div class="form">
 <input placeholder="আপনার নাম"><input placeholder="মোবাইল নম্বর"><input placeholder="ফেসবুক পেজের নাম">
@@ -280,4 +301,19 @@ document.querySelectorAll('.phone').forEach(ph=>{
 ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
 ph.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
 ph.addEventListener('pointerleave',()=>ph.style.transform='rotate(-3deg)')});
+</script><script>
+function signup(how){const id=document.getElementById('su-id').value||how;
+localStorage.setItem('ks_user',id);showDash()}
+function logout(){localStorage.removeItem('ks_user');location.reload()}
+function showDash(){const u=localStorage.getItem('ks_user');if(!u)return;
+document.getElementById('signupbox').style.display='none';
+const d=document.getElementById('dashboard');d.style.display='block';
+document.getElementById('dash-who').textContent='স্বাগতম, '+u+' — আপনি সাইন আপ করেছেন ✓';
+const cta=document.querySelector('nav .cta');if(cta)cta.textContent=u}
+showDash();
+// live chat: simple click toggle + drag
+const cb2=document.getElementById('chatbtn');
+cb2.addEventListener('click',e=>{e.preventDefault();const lc=document.getElementById('livechat');
+lc.style.display=lc.style.display=='flex'?'none':'flex';
+if(lc.style.display=='flex')document.getElementById('lcin').focus()});
 </script></body></html>
