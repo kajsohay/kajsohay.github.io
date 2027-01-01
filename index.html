@@ -110,16 +110,16 @@ html,body{max-width:100%;overflow-x:hidden}
 body.dark{background:#0a0a0a;color:#f5f5f5}body.dark section,body.dark .card{background:#141414;color:#f5f5f5}</style></head><body>
 <div class="glow"></div>
 <header><div class="lockup"><img src="logo-black.png" alt="KajSohay"><div><div class="name">KajSohay</div><div class="slogan">আপনার কাজে, আমাদের সহায়</div></div></div>
-<nav><a href="#services">সার্ভিস</a><a href="#how">কীভাবে কাজ করে</a><a href="#demo">ডেমো</a><a href="builder.html">ওয়েবসাইট বানান</a><a href="#price">প্রাইসিং</a><a href="#faq">প্রশ্ন</a><a href="#join">যোগাযোগ</a><a class="cta" href="#join">শুরু করুন</a>
+<nav><a href="#services">সার্ভিস</a><a href="#how">কীভাবে কাজ করে</a><a href="#demo">ডেমো</a><a href="builder.html">ওয়েবসাইট বানান</a><a href="#price">প্রাইসিং</a><a href="#faq">প্রশ্ন</a><a href="#join">যোগাযোগ</a><a href="dashboard.html?mode=login">লগইন</a><a class="cta" href="dashboard.html?mode=signup">শুরু করুন</a>
 <button id="burger" onclick="document.getElementById('drawer').classList.toggle('open')" style="border:0;background:none;font-size:28px;cursor:pointer;color:#0a0a0a">☰</button></nav>
 <div id="drawer">
-<a href="#services">সার্ভিস</a><a href="#how">কীভাবে কাজ করে</a><a href="#demo">ডেমো</a><a href="builder.html">ওয়েবসাইট বানান</a><a href="#price">প্রাইসিং</a><a href="#pay">পেমেন্ট</a><a href="#faq">সাধারণ প্রশ্ন</a><a href="#join">আবেদন ও লগইন</a><a href="#join">যোগাযোগ</a>
+<a href="#services">সার্ভিস</a><a href="#how">কীভাবে কাজ করে</a><a href="#demo">ডেমো</a><a href="builder.html">ওয়েবসাইট বানান</a><a href="#price">প্রাইসিং</a><a href="#pay">পেমেন্ট</a><a href="#faq">সাধারণ প্রশ্ন</a><a href="dashboard.html?mode=login">লগইন</a><a href="dashboard.html?mode=signup">সাইন আপ</a><a href="#join">আবেদন</a><a href="#join">যোগাযোগ</a>
 </div></header>
 
 <div class="hero">
 <h1>আপনি ঘুমে,<br><span>আপনার পেজ জেগে।</span></h1>
 <p>কমেন্টে উত্তর, ইনবক্সে অর্ডার, পোস্ট আর ওয়েবসাইট — আপনি শুধু ছবি আর দাম দিন, বাকি সব আমরা সাজিয়ে দেব।</p>
-<div class="btns"><a class="btn primary" href="#price">এখনই শুরু করুন</a><a class="btn glass" href="#demo">ডেমো দেখুন</a></div>
+<div class="btns"><a class="btn primary" href="dashboard.html?mode=signup">এখনই শুরু করুন</a><a class="btn glass" href="#demo">ডেমো দেখুন</a></div>
 </div>
 <section style="padding:26px 6vw 6px"><h2 style="font-size:30px">কীভাবে শুরু করবেন — মাত্র ৩ ধাপ</h2>
 <div class="cards" style="margin-top:18px">
@@ -191,7 +191,7 @@ body.dark{background:#0a0a0a;color:#f5f5f5}body.dark section,body.dark .card{bac
 </div></section>
 <section id="start" style="text-align:center"><h2>শুরু করতে প্রস্তুত?</h2>
 <p class="sub" style="margin-left:auto;margin-right:auto">আপনি শুধু ছবি আর দাম দিন, বাকি সব আমরা সাজিয়ে দেব।</p>
-<a class="btn primary" href="#price">এখনই শুরু করুন</a></section>
+<a class="btn primary" href="dashboard.html?mode=signup">এখনই শুরু করুন</a></section>
 
 <section><h2>এক নজরে</h2><div class="cards">
 <div class="card"><h3>২৪/৭</h3><p>রাত ৩টায়ও উত্তর যায়।</p></div>
@@ -228,18 +228,22 @@ body.dark{background:#0a0a0a;color:#f5f5f5}body.dark section,body.dark .card{bac
 <section id="join"><h2 style="text-align:center">সাইন আপ করুন — সম্পূর্ণ ফ্রি</h2>
 <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">সাইন আপে কোনো টাকা লাগবে না। টাকা লাগবে শুধু সার্ভিস নিলে।</p>
 <div class="form" id="signupbox">
-<button onclick="signup('Gmail')" style="background:#fff;color:#0a0a0a;border:1px solid rgba(0,0,0,.2);box-shadow:none">Gmail দিয়ে সাইন আপ</button>
-<button onclick="signup('Facebook')" style="background:#1877f2;box-shadow:none">Facebook দিয়ে সাইন আপ</button>
-<input id="su-id" placeholder="Gmail অথবা মোবাইল নম্বর">
-<input id="su-pass" type="password" placeholder="পাসওয়ার্ড">
-<button onclick="signup('নম্বর/Gmail')">সাইন আপ করুন</button>
-<p style="text-align:center;margin-top:14px;color:#555">আগে সাইন আপ করেছেন? <a href="#join" onclick="signup('লগইন')" style="color:#0a0a0a;font-weight:800">লগইন করুন</a></p>
+<div style="display:flex;gap:10px;margin-bottom:16px">
+<button type="button" id="tab-signup" onclick="authMode('signup')" style="flex:1;margin-top:0">সাইন আপ</button>
+<button type="button" id="tab-login" onclick="authMode('login')" style="flex:1;margin-top:0;background:rgba(255,255,255,.7);color:#0a0a0a;border:1px solid rgba(0,0,0,.18);box-shadow:none">লগইন</button>
+</div>
+<div id="su-msg" style="display:none;margin-bottom:12px;padding:13px 16px;border-radius:16px;font-weight:600"></div>
+<input id="su-name" placeholder="আপনার নাম" autocomplete="name">
+<input id="su-id" placeholder="Gmail অথবা মোবাইল নম্বর" autocomplete="username">
+<input id="su-pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password">
+<button type="button" id="su-btn" onclick="doAuth()">সাইন আপ করুন</button>
+<p id="su-switch" style="text-align:center;margin-top:14px;color:#555">আগে সাইন আপ করেছেন? <a href="#" onclick="authMode('login');return false" style="color:#0a0a0a;font-weight:800">লগইন করুন</a></p>
 </div>
 <div class="form" id="dashboard" style="display:none">
 <h3 style="text-align:center;font-size:26px">আপনার ড্যাশবোর্ড</h3>
 <p id="dash-who" style="text-align:center;color:#444;margin:10px 0 18px"></p>
 <div class="cards">
-<div class="card"><h3>আমার পেজ</h3><p>পেজ যুক্ত করুন, এজেন্ট চালু করুন।</p></div>
+<div class="card"><h3>আমার পেজ</h3><p>পেজ যুক্ত করুন, এজেন্ট চালু করুন।</p><p style="margin-top:10px"><a href="dashboard.html" style="color:#0a0a0a;font-weight:800">ড্যাশবোর্ডে যান →</a></p></div>
 <div class="card"><h3>অর্ডার</h3><p>চ্যাটে আসা অর্ডার এখানে দেখবেন।</p></div>
 <div class="card"><h3>প্যাকেজ</h3><p>সার্ভিস নিতে প্যাকেজ বাছুন।</p></div>
 <div class="card"><h3>পেমেন্ট</h3><p>বিকাশে পেমেন্টের হিসাব।</p></div>
@@ -249,12 +253,13 @@ body.dark{background:#0a0a0a;color:#f5f5f5}body.dark section,body.dark .card{bac
 <h2 style="text-align:center;margin-top:50px">সার্ভিসের আবেদন</h2>
 <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">ফর্ম পূরণ করুন, তারপর লগইন করে আপনার পেজ যুক্ত করুন।</p>
 <div class="form">
-<input placeholder="আপনার নাম"><input placeholder="মোবাইল নম্বর"><input placeholder="ফেসবুক পেজের নাম">
-<select><option>ব্যবসার ধরন বাছুন</option><option>পোশাক</option><option>গ্যাজেট</option><option>খাবার</option><option>অন্যান্য</option></select>
-<select><option>প্যাকেজ বাছুন</option><option>Basic — ৯৯৯৳</option><option>Standard — ১,৪৯৯৳</option><option>Premium — ২,৪৯৯৳</option></select>
-<button>আবেদন জমা দিন</button>
-<button style="background:rgba(255,255,255,.7);color:#0a0a0a;border:1px solid rgba(0,0,0,.18);box-shadow:none">লগইন করুন</button>
-<p style="text-align:center;margin-top:16px;color:#555">আগে অ্যাকাউন্ট খোলেননি? <a href="#join" style="color:#0a0a0a;font-weight:800">সাইন আপ করুন</a></p>
+<div id="app-msg" style="display:none;margin-bottom:12px;padding:13px 16px;border-radius:16px;font-weight:600"></div>
+<input id="app-name" placeholder="আপনার নাম"><input id="app-phone" placeholder="মোবাইল নম্বর"><input id="app-page" placeholder="ফেসবুক পেজের নাম">
+<select id="app-type"><option>ব্যবসার ধরন বাছুন</option><option>পোশাক</option><option>গ্যাজেট</option><option>খাবার</option><option>অন্যান্য</option></select>
+<select id="app-plan"><option>প্যাকেজ বাছুন</option><option>Basic — ৯৯৯৳</option><option>Standard — ১,৪৯৯৳</option><option>Premium — ২,৪৯৯৳</option></select>
+<button type="button" id="app-btn" onclick="submitApplication()">আবেদন জমা দিন</button>
+<a href="dashboard.html?mode=login" style="display:block;text-align:center;width:100%;padding:16px;border-radius:999px;background:rgba(255,255,255,.7);color:#0a0a0a;border:1px solid rgba(0,0,0,.18);font-size:19px;font-weight:700;text-decoration:none;margin-top:12px">লগইন করুন</a>
+<p style="text-align:center;margin-top:16px;color:#555">আগে অ্যাকাউন্ট খোলেননি? <a href="dashboard.html?mode=signup" style="color:#0a0a0a;font-weight:800">সাইন আপ করুন</a></p>
 </div></section>
 <footer><div class="lockup"><img src="logo.png" alt="KajSohay" style="filter:invert(0)"><div><div class="name">KajSohay</div><div class="slogan">আপনার কাজে, আমাদের সহায়</div></div></div>
 <p>কমেন্টে উত্তর, ইনবক্সে অর্ডার, পোস্ট আর ওয়েবসাইট — বিক্রির সব কাজ, KajSohay-এর হাতে।</p>
@@ -262,7 +267,7 @@ body.dark{background:#0a0a0a;color:#f5f5f5}body.dark section,body.dark .card{bac
 <div><h4 style="margin-bottom:14px">আমাদের সম্পর্কে</h4><a class="fl" href="#services">আমরা কারা</a><a class="fl" href="#how">কীভাবে কাজ করে</a><a class="fl" href="#demo">ডেমো দেখুন</a></div>
 <div><h4 style="margin-bottom:14px">আমাদের সার্ভিস</h4><a class="fl" href="#services">কমেন্টে উত্তর</a><a class="fl" href="#services">ইনবক্সে অর্ডার</a><a class="fl" href="#services">পোস্ট ও ভিডিও</a><a class="fl" href="#services">নিজের ওয়েবসাইট</a></div>
 <div><h4 style="margin-bottom:14px">মেনু</h4><a class="fl" href="#price">প্রাইসিং</a><a class="fl" href="#pay">পেমেন্ট</a><a class="fl" href="#faq">সাধারণ প্রশ্ন</a><a class="fl" href="#join">যোগাযোগ</a></div>
-<div><h4 style="margin-bottom:14px">অ্যাকাউন্ট</h4><a class="fl" href="#join">সাইন আপ</a><a class="fl" href="#join">লগইন</a><a class="fl" href="#join">আবেদন করুন</a></div>
+<div><h4 style="margin-bottom:14px">অ্যাকাউন্ট</h4><a class="fl" href="dashboard.html?mode=signup">সাইন আপ</a><a class="fl" href="dashboard.html?mode=login">লগইন</a><a class="fl" href="#join">আবেদন করুন</a></div>
 </div>
 <p style="margin-top:44px;font-size:14px;color:#888">© KajSohay — আপনার কাজে, আমাদের সহায়</p></footer>
 <script>
@@ -316,22 +321,62 @@ ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.cl
 ph.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
 ph.addEventListener('pointerleave',()=>ph.style.transform='rotate(-3deg)')});
 </script><script>
-function signup(how){const id=document.getElementById('su-id').value||how;
-localStorage.setItem('ks_user',id);showDash()}
-function logout(){localStorage.removeItem('ks_user');location.reload()}
-function showDash(){const u=localStorage.getItem('ks_user');if(!u)return;
+const API='https://kajsohay-backend.contact-noorhsadiq.workers.dev';
+let authM='signup';
+function escH(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function authMsg(text,ok){const e=document.getElementById('su-msg');e.style.display='block';e.textContent=text;e.style.background=ok?'#eafff1':'#fff1f1';e.style.border='1px solid '+(ok?'#b9f2cd':'#ffc9c9');e.style.color=ok?'#067a37':'#a11'}
+function authMode(x){authM=x;const on='background:#0a0a0a;color:#fff;border:0;box-shadow:0 0 36px rgba(0,220,120,.5)',off='background:rgba(255,255,255,.7);color:#0a0a0a;border:1px solid rgba(0,0,0,.18);box-shadow:none';
+document.getElementById('tab-signup').style.cssText='flex:1;margin-top:0;'+(x==='signup'?on:off);
+document.getElementById('tab-login').style.cssText='flex:1;margin-top:0;'+(x==='login'?on:off);
+document.getElementById('su-name').style.display=x==='signup'?'block':'none';
+document.getElementById('su-pass').placeholder=x==='signup'?'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)':'পাসওয়ার্ড';
+document.getElementById('su-pass').autocomplete=x==='signup'?'new-password':'current-password';
+document.getElementById('su-btn').textContent=x==='signup'?'সাইন আপ করুন':'লগইন করুন';
+document.getElementById('su-switch').innerHTML=x==='signup'
+?'আগে সাইন আপ করেছেন? <a href="#" onclick="authMode(\'login\');return false" style="color:#0a0a0a;font-weight:800">লগইন করুন</a>'
+:'আগে অ্যাকাউন্ট খোলেননি? <a href="#" onclick="authMode(\'signup\');return false" style="color:#0a0a0a;font-weight:800">সাইন আপ করুন</a>'}
+async function apiCall(path,body,token){let r;try{r=await fetch(API+path,{method:'POST',headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})}catch(e){throw new Error('সংযোগে সমস্যা হচ্ছে। ইন্টারনেট দেখে আবার চেষ্টা করুন।')}
+const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন।');return d}
+async function doAuth(){const nm=document.getElementById('su-name').value.trim(),id=document.getElementById('su-id').value.trim(),pw=document.getElementById('su-pass').value,btn=document.getElementById('su-btn');
+if(authM==='signup'&&!nm)return authMsg('আপনার নাম দিন।',false);
+if(!id)return authMsg('Gmail অথবা মোবাইল নম্বর দিন।',false);
+if(authM==='signup'&&pw.length<6)return authMsg('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।',false);
+if(authM==='login'&&!pw)return authMsg('পাসওয়ার্ড দিন।',false);
+btn.disabled=true;btn.textContent='অপেক্ষা করুন…';
+try{const d=await apiCall(authM==='signup'?'/api/signup':'/api/login',{name:nm,identity:id,password:pw});
+localStorage.setItem('ks_token',d.token);localStorage.setItem('ks_user',JSON.stringify(d.user));
+authMsg(authM==='signup'?'অ্যাকাউন্ট তৈরি হয়েছে ✓ ড্যাশবোর্ডে নিচ্ছি…':'লগইন হয়েছে ✓ ড্যাশবোর্ডে নিচ্ছি…',true);
+setTimeout(()=>location.href='dashboard.html',600)}
+catch(e){authMsg(e.message,false);btn.disabled=false;btn.textContent=authM==='signup'?'সাইন আপ করুন':'লগইন করুন'}}
+['su-name','su-id','su-pass'].forEach(i=>document.getElementById(i).addEventListener('keydown',e=>{if(e.key==='Enter')doAuth()}));
+async function submitApplication(){const e=document.getElementById('app-msg'),btn=document.getElementById('app-btn');
+const show=(t,ok)=>{e.style.display='block';e.textContent=t;e.style.background=ok?'#eafff1':'#fff1f1';e.style.border='1px solid '+(ok?'#b9f2cd':'#ffc9c9');e.style.color=ok?'#067a37':'#a11'};
+const nm=document.getElementById('app-name').value.trim(),ph=document.getElementById('app-phone').value.trim(),pg=document.getElementById('app-page').value.trim();
+if(!nm||!ph||!pg)return show('নাম, মোবাইল নম্বর আর পেজের নাম দিন।',false);
+const token=localStorage.getItem('ks_token');
+if(!token){show('আবেদনের আগে সাইন আপ করুন — সাইন আপ পেজে নিচ্ছি…',false);setTimeout(()=>location.href='dashboard.html?mode=signup',900);return}
+btn.disabled=true;btn.textContent='অপেক্ষা করুন…';
+try{await apiCall('/api/services/request',{service:'agent',details:'নাম: '+nm+' | মোবাইল: '+ph+' | পেজ: '+pg+' | ধরন: '+document.getElementById('app-type').value+' | প্যাকেজ: '+document.getElementById('app-plan').value},token);
+show('আবেদন জমা হয়েছে ✓ আমরা যোগাযোগ করব।',true)}
+catch(err){show(err.message,false)}
+btn.disabled=false;btn.textContent='আবেদন জমা দিন'}
+function logout(){localStorage.removeItem('ks_token');localStorage.removeItem('ks_user');location.reload()}
+function currentUser(){try{const u=JSON.parse(localStorage.getItem('ks_user')||'null');return u&&typeof u==='object'?u:null}catch(e){return null}}
+function showDash(){const token=localStorage.getItem('ks_token'),user=currentUser();
+if(!token||!user){if(localStorage.getItem('ks_user')&&!token)localStorage.removeItem('ks_user');return}
+const u=user.name||user.identity||'KajSohay';
 document.getElementById('signupbox').style.display='none';
 const d=document.getElementById('dashboard');d.style.display='block';
-document.getElementById('dash-who').textContent='স্বাগতম, '+u+' — আপনি সাইন আপ করেছেন ✓';
+document.getElementById('dash-who').textContent='স্বাগতম, '+u+' ✓';
 const cta=document.querySelector('nav .cta');
-if(cta){const ini=(u[0]||'K').toUpperCase();
-cta.innerHTML='<span style="display:inline-flex;width:34px;height:34px;border-radius:50%;background:#0a0a0a;color:#fff;align-items:center;justify-content:center;font-weight:800;vertical-align:-11px;margin-right:8px">'+ini+'</span>'+u;
+if(cta){const ini=(u[0]||'K').toUpperCase();cta.href='dashboard.html';
+cta.innerHTML='<span style="display:inline-flex;width:34px;height:34px;border-radius:50%;background:#fff;color:#0a0a0a;align-items:center;justify-content:center;font-weight:800;vertical-align:-11px;margin-right:8px">'+escH(ini)+'</span>'+escH(u);
 cta.onclick=e=>{e.preventDefault();let m=document.getElementById('acctmenu');
 if(!m){m=document.createElement('div');m.id='acctmenu';
 m.style.cssText='position:fixed;top:76px;right:16px;z-index:100;background:#fff;border:1px solid #eee;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.18);padding:18px;width:250px';
-m.innerHTML='<b>'+u+'</b><p style="color:#666;margin:6px 0 14px">আপনি সাইন আপ করেছেন ✓</p><p><a href="#join" style="color:#111">আমার ড্যাশবোর্ড</a></p><p style="margin-top:10px"><a href="#price" style="color:#111">আমার প্যাকেজ</a></p><p style="margin-top:10px"><a href="#" onclick="document.body.classList.toggle(&quot;dark&quot;);return false" style="color:#111">থিম বদলান</a></p><p style="margin-top:10px"><a href="#" onclick="logout();return false" style="color:#c00">লগআউট</a></p>';
+m.innerHTML='<b>'+escH(u)+'</b><p style="color:#666;margin:6px 0 14px">আপনি লগইন করেছেন ✓</p><p><a href="dashboard.html" style="color:#111">আমার ড্যাশবোর্ড</a></p><p style="margin-top:10px"><a href="#price" style="color:#111">আমার প্যাকেজ</a></p><p style="margin-top:10px"><a href="#" onclick="document.body.classList.toggle(&quot;dark&quot;);return false" style="color:#111">থিম বদলান</a></p><p style="margin-top:10px"><a href="#" onclick="logout();return false" style="color:#c00">লগআউট</a></p>';
 document.body.appendChild(m)}else m.style.display=m.style.display=='none'?'block':'none'}}}
-showDash();
+authMode('signup');showDash();
 // live chat: simple click toggle + drag
 const cb2=document.getElementById('chatbtn');
 cb2.onclick=e=>{e.preventDefault();const lc=document.getElementById('livechat');
