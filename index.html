@@ -225,13 +225,30 @@ const box2=document.getElementById('phchat2');let j=0;
 function step2(){if(!box2)return;if(j>=msgs.length){setTimeout(()=>{box2.innerHTML='';j=0;step2()},3600);return}
 const d=document.createElement('div');d.className='bubble '+msgs[j][0];d.textContent=msgs[j][1];d.style.animation='rise .6s both';box2.appendChild(d);j++;setTimeout(step2,1500)}
 step2();
-</script><a href="#" onclick="document.getElementById('livechat').style.display='flex';return false" style="position:fixed;right:22px;bottom:22px;z-index:9;background:#0a0a0a;color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)">💬 লাইভ চ্যাট</a>
+</script><a id="chatbtn" href="#" style="position:fixed;right:22px;bottom:22px;z-index:9;touch-action:none;user-select:none;-webkit-user-select:none;background:#0a0a0a;color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)">💬 লাইভ চ্যাট</a>
 <script>
 document.querySelectorAll('.faqpill').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;const was=a.classList.contains('open');document.querySelectorAll('.faqans').forEach(x=>x.classList.remove('open'));if(!was)a.classList.add('open')});
 </script><div id="livechat" style="display:none;position:fixed;right:22px;bottom:92px;z-index:10;width:min(380px,90vw);flex-direction:column;background:rgba(255,255,255,.75);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 34px 90px rgba(0,0,0,.22);padding:22px">
 <div class="ph-head"><img src="logo-black.png"><div><b>KajSohay</b><small>এখন সক্রিয় আছে</small></div>
 <button onclick="document.getElementById('livechat').style.display='none'" style="margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer">✕</button></div>
 <div class="bubble agent" style="margin-top:16px">আসসালামু আলাইকুম। KajSohay সম্পর্কে যা জানতে চান, জিজ্ঞেস করুন।</div>
-<div class="ph-input" style="margin-top:14px">মেসেজ লিখুন…</div>
+<div id="lcmsgs" style="display:flex;flex-direction:column;gap:10px;max-height:300px;overflow:auto;margin-top:10px"></div>
+<div style="display:flex;gap:8px;margin-top:14px"><input id="lcin" placeholder="মেসেজ লিখুন…" style="flex:1;border:0;background:rgba(0,0,0,.06);border-radius:999px;padding:13px 18px;font-family:inherit;font-size:16px;outline:none">
+<button id="lcsend" style="border:0;background:#0a0a0a;color:#fff;border-radius:999px;padding:0 22px;font-weight:700;font-family:inherit;cursor:pointer">পাঠান</button></div>
 </div>
-</body></html>
+<script>
+const cb=document.getElementById('chatbtn'),lc=document.getElementById('livechat');
+let drag=false,moved=false,sx,sy,ox,oy;
+cb.addEventListener('pointerdown',e=>{drag=true;moved=false;sx=e.clientX;sy=e.clientY;const r=cb.getBoundingClientRect();ox=r.left;oy=r.top;cb.setPointerCapture(e.pointerId)});
+cb.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){cb.style.left=Math.max(4,Math.min(innerWidth-cb.offsetWidth-4,ox+dx))+'px';cb.style.top=Math.max(4,Math.min(innerHeight-cb.offsetHeight-4,oy+dy))+'px';cb.style.right='auto';cb.style.bottom='auto'}});
+cb.addEventListener('pointerup',e=>{drag=false;if(!moved){lc.style.display=lc.style.display=='flex'?'none':'flex'}e.preventDefault()});
+const msgs=document.getElementById('lcmsgs'),inp=document.getElementById('lcin');
+async function send(){const t=inp.value.trim();if(!t)return;inp.value='';
+const u=document.createElement('div');u.className='bubble cust';u.textContent=t;msgs.appendChild(u);msgs.scrollTop=99999;
+try{const r=await fetch('https://kajsohay-agent.contact-noorhsadiq.workers.dev/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})});
+const d=await r.json();const a=document.createElement('div');a.className='bubble agent';a.textContent=d.reply||d.text||d.message||'উত্তর পাওয়া গেল না, আবার লিখুন।';msgs.appendChild(a)}
+catch(e){const a=document.createElement('div');a.className='bubble agent';a.textContent='সংযোগে সমস্যা হচ্ছে, একটু পরে আবার লিখুন।';msgs.appendChild(a)}
+msgs.scrollTop=99999}
+document.getElementById('lcsend').onclick=send;
+inp.addEventListener('keydown',e=>{if(e.key=='Enter')send()});
+</script></body></html>
