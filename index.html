@@ -1,633 +1,206 @@
-<!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KajSohay — বিক্রেতার সব কাজ, এক জায়গায়</title>
-<meta name="description" content="AI এজেন্ট, পোস্ট, ক্যাপশন, ভিডিও — ফেসবুক বিক্রেতাদের all-in-one সমাধান।">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KajSohay — আপনার কাজে, আমাদের সহায়</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#04150f;--bg2:#06211c;--card:#0a2e26;--line:#14503f;--ivory:#f2f4f1;--sage:#afc0b9;--em:#12a87b;--mint:#2ee6a8;--ink:#0c1714}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ivory);font-family:'Hind Siliguri',sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:50;background:rgba(4,21,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;gap:26px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:11px;font-family:Poppins;font-weight:800;font-size:24px}
-.tile{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--mint),var(--em));display:grid;place-items:center;color:var(--ink);font-family:'Hind Siliguri';font-weight:700;font-size:24px;box-shadow:0 0 24px rgba(46,230,168,.45)}
-nav{margin-left:auto;display:flex;gap:24px;align-items:center;font-weight:600}
-nav a:hover{color:var(--mint)}
-.btn{display:inline-block;background:var(--em);color:var(--ink);font-weight:700;padding:15px 30px;border-radius:999px;font-size:17px;transition:.25s;border:none;cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--mint);transform:translateY(-2px);box-shadow:0 14px 34px rgba(46,230,168,.35)}
-.btn.ghost{background:transparent;color:var(--ivory);border:1.5px solid var(--line)}
-.btn.sm{padding:10px 20px;font-size:15px}
-section{padding:96px 0;position:relative}
-.kicker{color:var(--mint);font-weight:700;letter-spacing:2px;font-size:14px;text-transform:uppercase;margin-bottom:14px}
-h1{font-size:clamp(44px,7vw,84px);line-height:1.12;font-weight:700}
-h2{font-size:clamp(34px,5vw,58px);line-height:1.2;font-weight:700;margin-bottom:16px}
-h2 .hl,h1 .hl{color:var(--mint)}
-.sub{color:var(--sage);font-size:19px;line-height:1.75;max-width:720px}
-.hero{padding:80px 0 90px;background:radial-gradient(900px 500px at 85% 10%,rgba(18,168,123,.28),transparent 60%),radial-gradient(700px 420px at 5% 90%,rgba(46,230,168,.14),transparent 60%)}
-.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 16px;color:var(--mint);font-weight:600;margin-bottom:22px;background:rgba(18,168,123,.1)}
-.hero p.lead{color:var(--sage);font-size:20px;line-height:1.8;margin:24px 0 32px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}.note{color:var(--sage);margin-top:16px;font-size:15px}
-.phone{width:min(360px,100%);margin:auto;background:#0b1f19;border:1px solid var(--line);border-radius:42px;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.55);animation:floaty 5s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.screen{background:#e9f2ec;border-radius:32px;padding:18px 14px;min-height:520px;color:var(--ink)}
-.phead{display:flex;gap:10px;align-items:center;border-bottom:1px solid #d5e0d8;padding-bottom:12px;margin-bottom:14px;font-weight:700}
-.phead .tile{width:36px;height:36px;font-size:20px;border-radius:10px}
-.phead small{display:block;color:#0b6e50;font-weight:600}
-.msg{max-width:84%;padding:11px 15px;border-radius:18px;margin-bottom:10px;line-height:1.55;font-size:15px;opacity:0;transform:translateY(14px);animation:msgIn .5s forwards}
-.msg.c{background:#fff;border-bottom-left-radius:5px}.msg.a{background:#c9f2df;margin-left:auto;border-bottom-right-radius:5px}
-@keyframes msgIn{to{opacity:1;transform:none}}
-.prod{background:#fff;border-radius:18px;padding:12px;margin:4px 0 10px auto;max-width:88%;opacity:0;animation:msgIn .5s forwards}
-.tee{height:110px;border-radius:14px;background:linear-gradient(135deg,#123b30,#0a2e26);display:grid;place-items:center;font-size:52px}
-.chips span{display:inline-block;border:1.5px solid var(--em);color:#0b6e50;border-radius:999px;padding:3px 13px;margin:8px 5px 0 0;font-weight:700}
-.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:var(--em)}
-.card h3{font-size:23px;margin:14px 0 10px}.card p{color:var(--sage);line-height:1.75}
-.icon{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:30px;font-weight:800;font-family:Poppins;color:#fff}
-.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}.wa{background:#25d366}
-.alt{background:var(--bg2)}
-.stepNum{width:54px;height:54px;border-radius:50%;background:var(--em);color:var(--ink);display:grid;place-items:center;font-size:24px;font-weight:800;font-family:Poppins;margin-bottom:16px}
-.timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:44px}
-.tstep{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 14px;text-align:center}
-.tstep b{color:var(--mint);font-family:Poppins}.tstep p{color:var(--sage);font-size:14.5px;line-height:1.6;margin-top:8px}
-.mock{background:#081d16;border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
-.mockBar{display:flex;gap:8px;margin-bottom:18px}.dot{width:12px;height:12px;border-radius:50%}
-.row{display:flex;justify-content:space-between;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin-bottom:11px}
-.row span{color:var(--sage)}.pill{background:rgba(46,230,168,.15);color:var(--mint);border-radius:999px;padding:3px 13px;font-weight:700;font-size:14px;white-space:nowrap}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.teach{background:#e9f2ec;color:var(--ink);border-radius:26px;padding:26px}
-.teach .you{background:#fff;border-radius:16px;padding:15px 18px;margin-bottom:12px;font-weight:600}
-.teach .ai{background:#c9f2df;border-radius:16px;padding:15px 18px;line-height:1.7}
-.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch;margin-top:44px}
-.vsBadge{align-self:center;width:64px;height:64px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;font-family:Poppins;font-weight:800;font-size:20px}
-.vs ul{list-style:none;margin-top:14px}.vs li{color:var(--sage);line-height:2}
-.big{font-size:clamp(40px,6vw,68px);font-weight:700;color:var(--mint);line-height:1.15}
-.priceCard{background:linear-gradient(160deg,#0d3a2d,#07231b);border:1.5px solid var(--em);border-radius:30px;padding:40px}
-#payform label{display:block;margin:14px 0 6px;font-weight:600}
-#payform input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ivory);font-family:inherit;font-size:16px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:13px}
-.faq summary{font-weight:700;font-size:18px;cursor:pointer}.faq p{color:var(--sage);line-height:1.8;margin-top:10px}
-.final{text-align:center;background:radial-gradient(700px 380px at 50% 0,rgba(46,230,168,.22),transparent 65%),var(--card);border:1px solid var(--line);border-radius:36px;padding:70px 30px}
-footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--sage)}
-.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px}
-footer h4{color:var(--ivory);margin-bottom:14px}footer a{display:block;line-height:2.1}footer a:hover{color:var(--mint)}
-.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:900px){nav a:not(.btn){display:none}.heroGrid,.split{grid-template-columns:1fr}.g3,.g4,.g2{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}.vs{grid-template-columns:1fr}.vsBadge{margin:auto}.fgrid{grid-template-columns:1fr 1fr}section{padding:64px 0}}
+*{margin:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
+body{background:linear-gradient(160deg,#ffffff 0%,#f4fff8 55%,#eafff2 100%);color:#0a0a0a;overflow-x:hidden}
+.glow{position:absolute;left:auto;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(0,220,120,.38),transparent 65%);top:-280px;right:-220px;filter:blur(50px);pointer-events:none}
+header{display:flex;align-items:center;padding:20px 6vw;position:relative;z-index:3}
+.lockup{display:flex;align-items:center;gap:16px}
+.lockup img{width:64px;height:64px;object-fit:contain}
+.lockup .name{font-size:28px;font-weight:700;line-height:1.05}
+.lockup .slogan{font-size:15px;color:#555;line-height:1.1}
+nav{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:17px}
+nav a{color:#0a0a0a;text-decoration:none}
+.cta{background:#0a0a0a;color:#fff!important;padding:12px 26px;border-radius:999px;font-weight:700;box-shadow:0 0 34px rgba(0,220,120,.45)}
+.hero{padding:64px 6vw 30px;position:relative;z-index:2;max-width:760px;float:left;width:58%}
+.hero h1{font-size:clamp(46px,7vw,96px);line-height:1.12;font-weight:700}
+.hero h1 span{text-shadow:0 0 46px rgba(0,220,120,.65)}
+.hero p{font-size:clamp(18px,2.4vw,27px);color:#444;margin:26px 0 36px;max-width:780px;line-height:1.6}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{padding:16px 36px;border-radius:999px;font-size:19px;font-weight:700;text-decoration:none}
+.btn.primary{background:#0a0a0a;color:#fff;box-shadow:0 0 40px rgba(0,220,120,.5)}
+.btn.glass{background:rgba(255,255,255,.65);color:#0a0a0a;border:1px solid rgba(0,0,0,.16);backdrop-filter:blur(14px)}
+.heroimg{margin:46px 6vw;border-radius:38px;overflow:hidden;border:1px solid rgba(0,0,0,.1);box-shadow:0 44px 110px rgba(0,0,0,.2);position:relative;z-index:2}
+.heroimg img{width:100%;display:block}
+section{padding:56px 6vw;position:relative;z-index:2}
+h2{font-size:clamp(34px,4.6vw,58px);line-height:1.2;margin-bottom:14px}
+.sub{color:#444;font-size:20px;max-width:760px;line-height:1.65;margin-bottom:36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}
+.card{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.8);border-radius:30px;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(22px) saturate(160%)}
+.card .ic{width:58px;height:58px;border-radius:18px;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 0 30px rgba(0,220,120,.45)}
+.card h3{font-size:25px;margin:16px 0 8px}
+.card p{color:#444;font-size:17px;line-height:1.65}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{border-radius:30px;padding:30px;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(160%)}
+.step b{font-size:15px;letter-spacing:1px;color:#777}
+.step h3{font-size:23px;margin:10px 0 8px}
+.step p{color:#444;line-height:1.6}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.plan{border-radius:32px;padding:36px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.45);box-shadow:0 24px 60px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(160%)}
+.plan.hot{background:#0a0a0a;color:#fff;box-shadow:0 0 70px rgba(0,220,120,.45)}
+.plan .amt{font-size:52px;font-weight:700;margin:12px 0}
+.plan li{margin:10px 0 10px 20px;line-height:1.55}
+.chat{max-width:560px;margin:auto;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:34px;padding:28px;box-shadow:0 34px 90px rgba(0,0,0,.14)}
+.bubble{max-width:82%;padding:14px 18px;border-radius:22px;margin:12px 0;line-height:1.55;font-size:17px}
+.bubble.me{background:#f1f1f1;color:#0a0a0a;margin-left:auto;border-bottom-right-radius:6px}
+.bubble.agent{background:#0084ff;color:#fff;box-shadow:none;border-bottom-left-radius:6px;box-shadow:0 0 28px rgba(0,220,120,.35)}
+footer{background:#0a0a0a;color:#fff;padding:56px 6vw;margin-top:40px}
+footer .lockup .slogan{color:#ddd}
+footer p{color:#ccc;margin-top:18px;line-height:1.7;max-width:640px}
+@keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+.hero h1,.hero p,.btns{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero p{animation-delay:.15s}.btns{animation-delay:.3s}
+@media(max-width:760px){nav a:not(.cta){display:none}}
 
-/* polish */
-.logo{flex:none;line-height:1.15;padding:4px 0;transition:opacity .25s}
-.logo:hover{opacity:.92}
-.logo .tile,.tile{flex:0 0 auto;overflow:visible;line-height:1;padding-bottom:3px;font-family:'Hind Siliguri',sans-serif}
-.hbar{min-height:72px}
-nav a{transition:color .25s,transform .25s}
-nav a:hover{transform:translateY(-1px)}
-a,button{transition:all .25s ease}
-img{max-width:100%;height:auto}
-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-:focus-visible{outline:2px solid #2ee6a8;outline-offset:3px;border-radius:8px}
-@media(max-width:900px){.hbar{gap:14px;flex-wrap:wrap;padding:12px 0}nav{gap:16px;flex-wrap:wrap;margin-left:0}.logo{font-size:21px}.tile{width:38px;height:38px;font-size:21px}}
-@media(max-width:520px){.wrap{padding:0 16px}nav{gap:12px;font-size:14px}.btn.sm{padding:8px 14px}}
-.ks-top{max-width:calc(100vw - 24px);margin-left:auto;margin-right:auto;box-sizing:border-box;overflow:visible}html,body{overflow-x:hidden;max-width:100vw}*{box-sizing:border-box}.ks-live{width:100%;box-sizing:border-box}
-nav.ks-nav{width:min(92vw,360px)!important;max-width:92vw;box-sizing:border-box}
-nav.ks-nav a,nav.ks-nav .tile{width:100%!important;box-sizing:border-box;display:flex}
-.mock .row{display:flex;align-items:center;gap:12px}
-.mock .row .tag,.mock .row span:last-child{margin-left:auto;white-space:nowrap;padding:6px 12px;border-radius:999px;height:auto}
-.steps,.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.timeline,.steps{display:flex!important;flex-direction:column;gap:12px}.tstep{display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;text-align:left;padding:18px}.tstep b{min-width:70px}</style>
-<style id="ks-polish2">
-/* header */
-header{background:linear-gradient(180deg,rgba(6,33,28,.96),rgba(4,21,15,.92))!important;box-shadow:0 10px 34px rgba(0,0,0,.35)}
-.hbar{min-height:76px;gap:18px!important}
-.logo{gap:12px!important}
-.logo .tile{border-radius:13px!important}
-nav{gap:6px!important;background:rgba(255,255,255,.045);border:1px solid rgba(46,230,168,.16);padding:6px;border-radius:999px}
-nav a{padding:8px 13px;border-radius:999px;white-space:nowrap}
-nav a:hover{background:rgba(46,230,168,.12);color:#2ee6a8!important;transform:none!important}
-nav a.on{background:rgba(46,230,168,.18);color:#2ee6a8!important}
-nav a.btn{background:linear-gradient(135deg,#2ee6a8,#12a87b)!important;box-shadow:0 8px 22px rgba(18,168,123,.4)}
-@media(max-width:900px){.hbar{flex-wrap:nowrap!important;padding:10px 0!important}nav{display:flex!important;overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 150px)}nav::-webkit-scrollbar{display:none}nav a:not(.btn){display:inline-block!important}}
-/* looping demos */
-@keyframes demoCycle{0%{opacity:0;transform:translateY(16px) scale(.97)}4%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-8px) scale(.98)}}
-.phone .screen .msg,.phone .screen .prod{animation:demoCycle 12s ease-in-out infinite!important}
-.phone .screen>*:nth-child(2){animation-delay:.3s!important}.phone .screen>*:nth-child(3){animation-delay:1.5s!important}.phone .screen>*:nth-child(4){animation-delay:3s!important}.phone .screen>*:nth-child(5){animation-delay:4.2s!important}.phone .screen>*:nth-child(6){animation-delay:5.6s!important}
-.typing{display:inline-flex;gap:4px;margin-left:4px;vertical-align:middle}.typing i{width:6px;height:6px;border-radius:50%;background:#0b6e50;animation:tdot 1.1s infinite}.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
-@keyframes tdot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
-.teach .you{animation:demoCycle 10s ease-in-out infinite}
-.teach .ai{animation:demoCycle 10s ease-in-out infinite;animation-delay:1.6s}
-.mock .row{animation:rowPulse 6s ease-in-out infinite}.mock .row:nth-child(3){animation-delay:1.2s}.mock .row:nth-child(4){animation-delay:2.4s}
-@keyframes rowPulse{0%,100%{border-color:#14503f}50%{border-color:#2ee6a8;box-shadow:0 0 0 1px rgba(46,230,168,.25)}}
-.phead small::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#12a87b;margin-right:5px;animation:tdot 1.6s infinite}
-/* avatars & icons */
-.avatar{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:21px;color:#fff;border:2px solid rgba(46,230,168,.5);box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.av1{background:linear-gradient(135deg,#f59e0b,#dc2626)}.av2{background:linear-gradient(135deg,#ec4899,#8b5cf6)}.av3{background:linear-gradient(135deg,#0ea5e9,#12a87b)}
-.person{display:flex;gap:13px;align-items:center;min-width:0}
-.icon svg{width:32px;height:32px;fill:#fff}
-.tee svg{width:76px;height:76px;fill:#e9f2ec;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
-.card h3 .cic{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(46,230,168,.14);margin-right:8px;vertical-align:-9px;font-size:20px}
-/* payment */
-.payWrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;align-items:stretch}
-.payCard{position:relative;overflow:hidden;background:linear-gradient(155deg,#0d3a2d,#051a14 70%);border:1.5px solid rgba(46,230,168,.45);border-radius:30px;padding:36px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
-.payCard::before{content:'';position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(226,19,110,.32),transparent 65%);top:-150px;right:-110px}
-.payCard>*{position:relative}
-.bkBadge{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#e2136e,#b30f57);color:#fff;font-family:Poppins;font-weight:800;font-size:21px;padding:10px 20px;border-radius:16px;box-shadow:0 14px 30px rgba(226,19,110,.4)}
-.bkBadge small{font-family:'Hind Siliguri';font-weight:600;font-size:13px;opacity:.92}
-.payNum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
-.payNum b{font-family:Poppins;font-size:clamp(28px,4vw,40px);letter-spacing:1.5px;color:#fff}
-.copyBtn{background:rgba(46,230,168,.15);border:1px solid #2ee6a8;color:#2ee6a8;border-radius:999px;padding:8px 16px;font-family:inherit;font-weight:700;cursor:pointer}
-.copyBtn:hover{background:#2ee6a8;color:#0c1714}
-.paySteps{display:grid;gap:13px;margin-top:26px}
-.payStep{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid rgba(46,230,168,.16);border-radius:18px;padding:15px 17px}
-.payStep i{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ee6a8,#12a87b);color:#0c1714;display:grid;place-items:center;font-style:normal;font-weight:800;font-family:Poppins}
-.payStep p{color:#cfe0d8!important;line-height:1.65!important}
-.payStep b{color:#fff}
-.secureNote{display:flex;gap:10px;align-items:center;margin-top:22px;color:#afc0b9;font-size:14.5px;line-height:1.6}
-#payform.payForm{background:linear-gradient(170deg,#0a2e26,#06211c);border:1px solid rgba(46,230,168,.35);border-radius:30px;padding:36px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-#payform .fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-#payform input:focus{border-color:#2ee6a8!important;box-shadow:0 0 0 3px rgba(46,230,168,.18);outline:none}
-#payform label{color:#e9f2ec}
-@media(max-width:900px){.payWrap{grid-template-columns:1fr}#payform .fgrid2{grid-template-columns:1fr}.payCard,#payform.payForm{padding:26px}}
-@media(prefers-reduced-motion:reduce){.phone .screen .msg,.phone .screen .prod,.teach .you,.teach .ai{animation:none!important;opacity:1!important}}
-</style>
+.phonewrap{position:relative;z-index:2;float:right;width:38%;padding:40px 6vw 30px 0}
+.phone{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:44px;padding:22px;box-shadow:0 44px 110px rgba(0,0,0,.2),inset 0 1px 0 #fff;backdrop-filter:blur(24px) saturate(160%);min-height:560px;display:flex;flex-direction:column}
+.ph-head{display:flex;gap:12px;align-items:center;border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:14px}
+.ph-head img{width:44px;height:44px}.ph-head small{display:block;color:#666}
+#phchat{flex:1;padding:16px 2px}
+.ph-input{background:rgba(0,0,0,.06);border-radius:999px;padding:13px 18px;color:#777}
+.pill{position:absolute;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(16px);padding:11px 18px;border-radius:999px;font-weight:700;box-shadow:0 18px 44px rgba(0,0,0,.14);animation:float 4s ease-in-out infinite}
+.p1{top:26px;right:8%}.p2{top:300px;left:-30px;animation-delay:1s}.p3{bottom:40px;right:2%;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+section{clear:both}
+.form{max-width:560px;margin:auto;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9);border-radius:34px;padding:34px;backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(0,0,0,.12)}
+.form input,.form select{width:100%;padding:15px 18px;margin:9px 0;border-radius:16px;border:1px solid rgba(0,0,0,.16);font-size:17px;font-family:inherit;background:rgba(255,255,255,.8)}
+.form button{width:100%;padding:16px;border:0;border-radius:999px;background:#0a0a0a;color:#fff;font-size:19px;font-weight:700;font-family:inherit;box-shadow:0 0 36px rgba(0,220,120,.5);margin-top:12px}
+@media(max-width:900px){.hero,.phonewrap{float:none;width:100%}}
 
-<style id="ks-header3">
-/* ===== KajSohay premium header v3 — floating glass bar, own emerald identity ===== */
-.ks-top{background:linear-gradient(90deg,#0b6e50,#12a87b 55%,#0b6e50);color:#eafff5;font-size:14px;font-weight:600}
-.ks-top-in{display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 22px;text-align:center}
-.ks-live{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.ks-live i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:ksPulse 1.8s infinite}
-@keyframes ksPulse{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-.ks-top-mid{opacity:.92;font-weight:500}
-.ks-top a{font-weight:800;color:#fff;border-bottom:1.5px solid rgba(255,255,255,.65);white-space:nowrap;transition:.25s}
-.ks-top a:hover{border-color:#fff;letter-spacing:.2px}
-header.ks-head{position:sticky;top:10px;z-index:200;background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none;padding:10px 0 4px}
-.ks-bar{position:relative;display:flex;align-items:center;gap:20px;padding:10px 12px 10px 16px;border-radius:22px;
- background:linear-gradient(160deg,rgba(13,58,45,.88),rgba(4,21,15,.92));border:1px solid rgba(46,230,168,.28);
- backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
- box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);transition:box-shadow .3s,border-color .3s,padding .3s}
-header.ks-head.scrolled .ks-bar{padding-top:7px;padding-bottom:7px;border-color:rgba(46,230,168,.5);box-shadow:0 22px 54px rgba(0,0,0,.6),0 0 0 1px rgba(46,230,168,.12),inset 0 1px 0 rgba(255,255,255,.08)}
-.ks-progress{position:absolute;left:22px;right:22px;bottom:-1px;height:2.5px;border-radius:99px;background:linear-gradient(90deg,#2ee6a8,#12a87b);transform-origin:left;transform:scaleX(0);opacity:.9;pointer-events:none}
-.ks-bar .logo{display:flex;align-items:center;gap:12px;flex:none;padding:0}
-.ks-bar .tile{position:relative;width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#2ee6a8,#12a87b 70%);display:grid;place-items:center;color:#06211c;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:26px;line-height:1;padding-bottom:4px;box-shadow:0 10px 26px rgba(18,168,123,.5),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .3s}
-.ks-bar .logo:hover .tile{transform:rotate(-5deg) scale(1.05)}
-.ks-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9)}
-.ks-word{display:none;flex-direction:column;line-height:1.05}
-.ks-word b{font-family:Poppins,sans-serif;font-weight:800;font-size:24px;letter-spacing:.2px;color:#fff}
-.ks-word b em{font-style:normal;color:#2ee6a8}
-.ks-word small{font-size:12px;color:#afc0b9;font-weight:600;margin-top:2px;white-space:nowrap}
-nav.ks-nav{margin:0 auto;display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.04);border:1px solid rgba(46,230,168,.14);padding:5px;border-radius:999px}
-nav.ks-nav a{position:relative;padding:9px 15px;border-radius:999px;font-weight:600;font-size:15.5px;color:#d8e6de;white-space:nowrap;transition:.25s}
-nav.ks-nav a:hover{background:rgba(46,230,168,.13);color:#fff;transform:none}
-nav.ks-nav a.on{background:linear-gradient(135deg,rgba(46,230,168,.28),rgba(18,168,123,.28));color:#2ee6a8;box-shadow:inset 0 0 0 1px rgba(46,230,168,.4)}
-nav.ks-nav a.on::after{content:'';position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#2ee6a8}
-nav.ks-nav a.ks-monly{display:none}
-.ks-actions{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
-.ks-login{font-weight:700;color:#e9f2ec;padding:10px 16px;border-radius:999px;border:1px solid rgba(46,230,168,.3);transition:.25s;white-space:nowrap}
-.ks-login:hover{border-color:#2ee6a8;color:#2ee6a8;background:rgba(46,230,168,.08)}
-.ks-cta{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#06211c;background:linear-gradient(135deg,#2ee6a8,#12a87b);padding:12px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(18,168,123,.45),inset 0 1px 0 rgba(255,255,255,.5);transition:.25s;white-space:nowrap}
-.ks-cta span{transition:transform .25s;font-family:Poppins}
-.ks-cta:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(18,168,123,.55)}
-.ks-cta:hover span{transform:translateX(4px)}
-.ks-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:14px;border:1px solid rgba(46,230,168,.35);background:rgba(46,230,168,.08);cursor:pointer;padding:0 12px}
-.ks-burger i{display:block;height:2.5px;border-radius:99px;background:#2ee6a8;transition:.3s}
-header.ks-head.open .ks-burger i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-header.ks-head.open .ks-burger i:nth-child(2){opacity:0}
-header.ks-head.open .ks-burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-@media(max-width:1120px){.ks-word small{display:none}nav.ks-nav a{padding:9px 11px;font-size:15px}}
-@media(max-width:940px){
- .ks-top-mid{display:none}
- nav.ks-nav{position:absolute;top:calc(100% + 10px);left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px;border-radius:20px;
-  background:linear-gradient(165deg,rgba(13,58,45,.97),rgba(4,21,15,.98));border:1px solid rgba(46,230,168,.35);
-  box-shadow:0 30px 60px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transition:.28s cubic-bezier(.2,.8,.25,1)}
- header.ks-head.open nav.ks-nav{opacity:1;visibility:visible;transform:none}
- nav.ks-nav a{display:flex!important;align-items:center;justify-content:flex-start;gap:12px;padding:14px 18px;font-size:17px;border-radius:14px}
- nav.ks-nav a::before{content:attr(data-ic);font-size:18px;margin-right:2px}
- nav.ks-nav a.on::after{display:none}
- nav.ks-nav a.ks-monly{display:flex!important}
- nav.ks-nav a.ks-mcta::before{display:none}
- nav.ks-nav a.ks-mcta{background:linear-gradient(135deg,#2ee6a8,#12a87b);color:#06211c;font-weight:800;justify-content:center;margin-top:6px}
- .ks-login{display:none}
- .ks-burger{display:flex}
- .ks-bar{gap:12px;padding:9px 10px 9px 13px;border-radius:19px}
- .ks-bar .tile{width:42px;height:42px;font-size:23px;border-radius:12px}
- .ks-word b{font-size:21px}
-}
-@media(max-width:560px){.ks-cta{display:none}.ks-top{font-size:13px}.ks-top-in{gap:10px;padding:7px 14px}}
-@media(prefers-reduced-motion:reduce){.ks-live i{animation:none}nav.ks-nav,.ks-bar .tile{transition:none}}
-</style>
-<style id="ks-lang-css">
-/* ===== KajSohay language toggle: Bangla (default) / English / Arabic ===== */
-.ks-lang{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.05);border:1px solid rgba(46,230,168,.28);padding:3px;border-radius:999px;flex:none}
-.ks-lang button{border:none;background:transparent;color:#cfe0d8;font-family:inherit;font-weight:700;font-size:13.5px;line-height:1;padding:7px 11px;border-radius:999px;cursor:pointer;transition:.25s;white-space:nowrap}
-.ks-lang button:hover{color:#fff;background:rgba(46,230,168,.14)}
-.ks-lang button.on{background:linear-gradient(135deg,#2ee6a8,#12a87b);color:#06211c;box-shadow:0 6px 16px rgba(18,168,123,.45)}
-.ks-lang button[lang="ar"]{font-family:'Noto Naskh Arabic',serif;font-size:15px;padding-top:5px;padding-bottom:5px}
-@media(max-width:1240px){nav.ks-nav a{padding:9px 10px;font-size:14.5px}.ks-login{padding:9px 12px}.ks-cta{padding:11px 16px}.ks-bar{gap:14px}}
-@media(max-width:760px){.ks-cta{display:none}}
-@media(max-width:560px){.ks-lang button{font-size:12.5px;padding:6px 8px}.ks-lang button[lang="ar"]{font-size:14px}.ks-word b{font-size:18px}.ks-bar .tile{width:38px;height:38px;font-size:21px}.ks-burger{width:42px;height:42px;padding:0 10px}.ks-bar{gap:9px}.ks-actions{gap:8px}}
-/* Arabic RTL */
-html[dir="rtl"] body{font-family:'Noto Naskh Arabic','Hind Siliguri',sans-serif}
-html[dir="rtl"] .ks-word b,html[dir="rtl"] .logo{font-family:Poppins,sans-serif}
-html[dir="rtl"] .ks-progress{transform-origin:right}
-html[dir="rtl"] .ks-cta:hover span{transform:translateX(-4px)}
-html[dir="rtl"] .kicker{letter-spacing:0}
-html[dir="rtl"] .phone,html[dir="rtl"] .teach,html[dir="rtl"] .mock{direction:ltr;text-align:left}
-html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select{text-align:right}
-</style>
-<style id="ks-burger-menu-css">
-/* ===== Hamburger menu at every width: tap the 3 bars to open Home/Categories/Pricing/Login ===== */
-.ks-actions{margin-left:auto}
-.ks-actions .ks-login,.ks-actions .ks-cta{display:none!important}
-.ks-burger{display:flex!important;flex-direction:column;justify-content:center;gap:6px;width:54px;height:48px;border-radius:15px;border:1.5px solid rgba(46,230,168,.55);background:linear-gradient(160deg,rgba(46,230,168,.18),rgba(18,168,123,.10));cursor:pointer;padding:0 14px;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);transition:.25s}
-.ks-burger:hover{border-color:#2ee6a8;background:rgba(46,230,168,.22);transform:translateY(-1px)}
-.ks-burger:focus-visible{outline:3px solid rgba(46,230,168,.65);outline-offset:3px}
-.ks-burger i{display:block;height:3px;border-radius:99px;background:#2ee6a8;transition:.3s}
-header.ks-head.open .ks-burger i:nth-child(1){transform:translateY(9px) rotate(45deg)}
-header.ks-head.open .ks-burger i:nth-child(2){opacity:0;transform:scaleX(.4)}
-header.ks-head.open .ks-burger i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
-nav.ks-nav{position:absolute;top:calc(100% + 10px);inset-inline-end:0;left:auto;right:auto;margin:0;width:min(370px,calc(100vw - 28px));max-height:calc(100vh - 130px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:4px;padding:12px;border-radius:20px;background:linear-gradient(165deg,rgba(13,58,45,.98),rgba(4,21,15,.99));border:1px solid rgba(46,230,168,.4);box-shadow:0 30px 60px rgba(0,0,0,.65);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:top right;transition:.28s cubic-bezier(.2,.8,.25,1);z-index:300}
-html[dir="rtl"] nav.ks-nav{transform-origin:top left}
-header.ks-head.open nav.ks-nav{opacity:1;visibility:visible;transform:none}
-nav.ks-nav a{display:flex!important;align-items:center;justify-content:flex-start;gap:12px;padding:14px 18px;font-size:17px;border-radius:14px}
-nav.ks-nav a::before{content:attr(data-ic);font-size:18px;margin-right:2px}
-nav.ks-nav a.on::after{display:none}
-nav.ks-nav a.ks-monly{display:flex!important}
-nav.ks-nav a.ks-mcta::before{display:none}
-nav.ks-nav a.ks-mcta{background:linear-gradient(135deg,#2ee6a8,#12a87b);color:#06211c;font-weight:800;justify-content:center;margin-top:6px}
-@media(max-width:560px){.ks-burger{width:48px;height:44px;padding:0 12px}nav.ks-nav{width:calc(100vw - 24px)}}
-@media(prefers-reduced-motion:reduce){nav.ks-nav,.ks-burger,.ks-burger i{transition:none}}
-</style>
-<style id="ks-final-polish">
-.ks-word small{display:block!important;font-size:11.5px;letter-spacing:.2px;color:#9fd8c3}
-@media(max-width:560px){.ks-word b{font-size:20px}.ks-word small{font-size:10px}}
-html{scroll-behavior:smooth}
-.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
-.btn,.card,.ks-burger,nav.ks-nav a{transition:all .28s cubic-bezier(.2,.8,.25,1)}
-.card:hover{transform:translateY(-4px)}
-#chatbox{transform-origin:bottom right}
-#chatbox.open{animation:ksChatIn .32s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes ksChatIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
-.cm{animation:ksMsg .3s ease}
-@keyframes ksMsg{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.faqwrap{max-width:820px;display:flex;flex-direction:column;gap:14px}
+.faqpill{text-align:left;font-family:inherit;font-size:20px;font-weight:700;padding:18px 28px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.5);backdrop-filter:blur(20px);box-shadow:0 16px 40px rgba(0,0,0,.08),inset 0 1px 0 #fff;cursor:pointer}
+.faqans{display:none;padding:6px 30px 14px;color:#444;font-size:18px;line-height:1.65}
+.faqans.open{display:block;animation:rise .45s both}
+</style></head><body>
+<div class="glow"></div>
+<header><div class="lockup"><img src="logo-black.png" alt="KajSohay"><div><div class="name">KajSohay</div><div class="slogan">আপনার কাজে, আমাদের সহায়</div></div></div>
+<nav><a href="#services">সার্ভিস</a><a href="#how">কীভাবে কাজ করে</a><a href="#demo">ডেমো</a><a href="#price">দাম</a><a class="cta" href="#start">শুরু করুন</a></nav></header>
 
-.payHead{margin:64px 0 6px}.payHead h2{margin-bottom:8px}.payTrust{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.payTrust span{background:rgba(46,230,168,.1);border:1px solid rgba(46,230,168,.3);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14.5px}.payWarn{margin-top:16px;background:rgba(226,19,110,.12);border:1px solid rgba(226,19,110,.4);border-radius:16px;padding:14px 16px;line-height:1.7;font-size:15px}.payNum b{word-break:break-all}@media(max-width:560px){.payNum b{font-size:27px}.copyBtn{width:100%;padding:12px}.payTrust span{width:100%;text-align:center}}
-</style>
-</head><body>
-<div class="ks-top"><div class="wrap ks-top-in"><span class="ks-live"><i></i>ফ্রি ট্রায়ালের আবেদন চলছে</span><span class="ks-top-mid">সেটআপ আমরাই করে দেব — আপনি শুধু ছবি আর দাম দিন</span><a href="signup.html">আবেদন করুন →</a></div></div>
-<header class="ks-head" id="ksHead"><div class="wrap"><div class="ks-bar">
-<a class="logo" href="index.html" aria-label="KajSohay হোম"><span class="tile">ক<span class="ks-dot"></span></span><span class="ks-word"><b>Kaj<em>Sohay</em></b><small>আপনার কাজে, আমাদের সহায়</small></span></a>
-<nav class="ks-nav" id="ksNav" aria-label="প্রধান মেনু"><a href="index.html" data-ic="🏠">হোম</a><a href="index.html#services" data-ic="🧰">সার্ভিস</a><a href="categories.html" data-ic="🧩">ক্যাটাগরি</a><a href="pricing.html" data-ic="💰">দাম</a><a href="agent.html" data-ic="🤖">এজেন্ট বানান</a><a href="help.html" data-ic="💬">সাহায্য</a><a href="about.html" data-ic="🌿">আমাদের সম্পর্কে</a><a class="ks-monly" href="login.html" data-ic="🔐">লগইন</a><a class="ks-monly ks-mcta" href="signup.html">ফ্রি শুরু করুন →</a></nav>
-<div class="ks-actions"><a class="ks-login" href="login.html">লগইন</a><a class="ks-cta" href="signup.html">ফ্রি শুরু করুন <span>→</span></a><button class="ks-burger" id="ksBurger" type="button" aria-expanded="false" aria-controls="ksNav" aria-label="মেনু খুলুন"><i></i><i></i><i></i></button></div>
-<span class="ks-progress" id="ksProg"></span>
-</div></div></header>
+<div class="hero">
+<h1>আপনি ঘুমে,<br><span>আপনার পেজ জেগে।</span></h1>
+<p>কমেন্টে উত্তর, ইনবক্সে অর্ডার, পোস্ট আর ওয়েবসাইট — আপনি শুধু ছবি আর দাম দিন, বাকি সব আমরা সাজিয়ে দেব।</p>
+<div class="btns"><a class="btn primary" href="#start">এখনই শুরু করুন</a><a class="btn glass" href="#demo">ডেমো দেখুন</a></div>
+</div>
+<div class="phonewrap"><div class="phone">
+<div class="ph-head"><img src="merchant-logo.png"><div><b>রহিম ফ্যাশন</b><small>এখন সক্রিয় আছে</small></div></div>
+<div id="phchat"></div>
+<div class="ph-input">মেসেজ লিখুন…</div>
+</div>
+<div class="pill p1">নতুন অর্ডার ✓</div><div class="pill p2">দাম কত?</div><div class="pill p3">ছবি, দাম, সাইজ পাঠালাম ✓</div>
+</div>
 
-<section class="hero"><div class="wrap heroGrid">
-<div><span class="badge">● অতি শীঘ্রই আসছে — ফ্রি ট্রায়ালের আবেদন চলছে</span>
-<h1>আপনি ঘুমে,<br><span class="hl">আপনার পেজ জেগে।</span></h1>
-<p class="lead">কাস্টমার মেসেজ দিলেই উত্তর যাবে সঙ্গে সঙ্গে — ছবি, দাম, সাইজসহ অর্ডার পর্যন্ত। ফেসবুক, ইনস্টাগ্রাম, হোয়াটসঅ্যাপ — বিক্রেতার সব কাজ এক জায়গায়।</p>
-<div class="cta"><a class="btn" href="https://kajsohay.github.io/kajsohay-form/">ফ্রি ট্রায়ালের আবেদন করুন</a><a class="btn ghost" href="agent.html">এজেন্ট বানিয়ে দেখুন</a></div>
-<p class="note">কার্ড লাগবে না · আগে পরীক্ষা, পরে সিদ্ধান্ত</p></div>
-<div class="phone"><div class="screen">
-<div class="phead"><span class="tile">ক</span><div>আপনার পেজ<small>এজেন্ট সক্রিয় — উত্তর দিচ্ছে<span class="typing"><i></i><i></i><i></i></span></small></div></div>
-<div class="msg c" style="animation-delay:.4s">ভাই, কালো টি-শার্টটা আছে?</div>
-<div class="prod" style="animation-delay:1.4s"><div class="tee"><svg viewBox="0 0 24 24" aria-label="কালো টি-শার্ট"><path d="M9 3 3 7l2.5 4L7 10v11h10V10l1.5 1L21 7l-6-4a3 3 0 0 1-6 0z"/></svg></div><b>কালো টি-শার্ট — ৫৫০ টাকা</b><div class="chips"><span>M</span><span>L</span><span>XL</span></div></div>
-<div class="msg c" style="animation-delay:2.6s">L সাইজ, অর্ডার করব</div>
-<div class="msg a" style="animation-delay:3.6s">ধন্যবাদ! নাম, মোবাইল নম্বর আর ঠিকানা দিন, অর্ডার নিশ্চিত করে দিচ্ছি।</div>
-<div class="msg a" style="animation-delay:4.8s">✅ অর্ডার নিশ্চিত হয়েছে</div>
-</div></div>
+
+<section id="services"><h2>বিক্রির সব কাজ, এক জায়গায়</h2>
+<p class="sub">আলাদা আলাদা লোক, আলাদা আলাদা খরচ নয়। KajSohay আপনার পেজের সব কাজ একসাথে সামলায়।</p>
+<div class="cards">
+<div class="card"><div class="ic">💬</div><h3>কমেন্টে উত্তর</h3><p>প্রতিটা কমেন্টে সঙ্গে সঙ্গে উত্তর, ক্রেতার নিজের ভাষায়।</p></div>
+<div class="card"><div class="ic">🛒</div><h3>ইনবক্সে অর্ডার</h3><p>ছবি, দাম আর সাইজ পাঠিয়ে চ্যাটেই অর্ডার নেওয়া হয়।</p></div>
+<div class="card"><div class="ic">🎬</div><h3>পোস্ট ও ভিডিও</h3><p>আপনার পণ্যের পোস্ট, ক্যাপশন আর ভিডিও সাজিয়ে দিই।</p></div>
+<div class="card"><div class="ic">🌐</div><h3>নিজের ওয়েবসাইট</h3><p>ব্যবসা অনুযায়ী থিমে আপনার নিজের অনলাইন দোকান।</p></div>
 </div></section>
 
-<section style="padding:56px 0"><div class="wrap">
-<p class="kicker" style="text-align:center">যেখানে কাস্টমার, সেখানেই উত্তর</p>
-<div class="grid g3">
-<div class="card reveal"><div class="icon fb"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg></div><h3>ফেসবুক মেসেঞ্জার</h3><p>পেজের ইনবক্সে সঙ্গে সঙ্গে উত্তর, পোস্টের কমেন্টেও রিপ্লাই আর ইনবক্সে বিস্তারিত।</p></div>
-<div class="card reveal"><div class="icon ig"><svg viewBox="0 0 24 24"><path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-2.1a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm6.9-.3a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0zM12 4.2c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9 0 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9C4.2 14.8 4.2 14.5 4.2 12s0-2.8.1-3.8c.1-2.6 1.3-3.8 3.9-3.9C9.2 4.2 9.5 4.2 12 4.2zM12 2.5c-2.6 0-2.9 0-3.9.1-3.4.2-5.2 1.9-5.4 5.4C2.6 9.1 2.5 9.4 2.5 12s0 2.9.1 3.9c.2 3.4 1.9 5.2 5.4 5.4 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.4-.2 5.2-1.9 5.4-5.4.1-1 .1-1.3.1-3.9s0-2.9-.1-3.9c-.2-3.4-1.9-5.2-5.4-5.4-1 0-1.3-.1-3.9-.1z"/></svg></div><h3>ইনস্টাগ্রাম</h3><p>ডিএমে ছবি চাইলে ছবি, দাম চাইলে দাম — একই এজেন্ট, একই যত্ন।</p></div>
-<div class="card reveal"><div class="icon wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></div><h3>WhatsApp Business</h3><p>নিজের নম্বরেই অর্ডার নেওয়া, কাস্টমারের সঙ্গে সরাসরি যোগাযোগ।</p></div>
-</div></div></section>
-
-<section id="services"><div class="wrap">
-<p class="kicker">আমাদের সার্ভিস</p><h2>প্রতিটা কাজ, <span class="hl">আলাদা করে গোছানো</span></h2>
-<p class="sub">আপনার যেটা দরকার, শুধু সেটাই নিন। প্রতিটা সার্ভিসের কাজ এক লাইনেই বোঝা যাবে।</p>
-<div class="grid g3" style="margin-top:34px">
-<div class="card reveal"><h3><span class="cic">🤖</span>AI এজেন্ট</h3><p>কমেন্ট আর মেসেজে সঙ্গে সঙ্গে উত্তর — ছবি, দাম, সাইজসহ অর্ডার পর্যন্ত।</p><p style="margin-top:14px"><a href="agent.html" style="color:var(--mint);font-weight:700">এজেন্ট বানিয়ে দেখুন →</a></p></div>
-<div class="card reveal"><h3><span class="cic">🌐</span>ওয়েবসাইট তৈরি</h3><p>আপনার ব্যবসার নিজের ওয়েবসাইট — পণ্যের পেজ, দাম আর অর্ডার এক জায়গায়।</p><p style="margin-top:14px"><a href="signup.html" style="color:var(--mint);font-weight:700">ওয়েবসাইটের আবেদন করুন →</a></p></div>
-<div class="card reveal"><h3><span class="cic">✍️</span>পোস্ট ও ক্যাপশন</h3><p>পণ্যের ছবি দিলেই সুন্দর পোস্ট আর মন ছুঁয়ে যাওয়া ক্যাপশন তৈরি।</p><p style="margin-top:14px"><a href="signup.html" style="color:var(--mint);font-weight:700">পোস্টের আবেদন করুন →</a></p></div>
-<div class="card reveal"><h3><span class="cic">🎬</span>ভিডিও তৈরি</h3><p>আপনার পণ্য বা সার্ভিসের জন্য প্রফেশনাল রিল আর প্রোমো ভিডিও।</p><p style="margin-top:14px"><a href="signup.html" style="color:var(--mint);font-weight:700">ভিডিওর আবেদন করুন →</a></p></div>
-<div class="card reveal"><h3><span class="cic">📦</span>ডিজিটাল পণ্য</h3><p>বিক্রেতার কাজ সহজ করার তৈরি টুল আর কিট — নমুনা দেখে তারপর সিদ্ধান্ত।</p><p style="margin-top:14px"><a href="categories.html" style="color:var(--mint);font-weight:700">ক্যাটাগরি দেখুন →</a></p></div>
-<div class="card reveal"><h3><span class="cic">💰</span>দাম ও ফ্রি ট্রায়াল</h3><p>আগে ফ্রি ট্রায়ালে পরীক্ষা করুন, পছন্দ হলেই কেবল পেমেন্ট।</p><p style="margin-top:14px"><a href="pricing.html" style="color:var(--mint);font-weight:700">দাম দেখুন →</a></p></div>
-</div></div></section>
-
-<section id="how" class="alt"><div class="wrap">
-<p class="kicker">কীভাবে কাজ করে</p><h2>একটা অর্ডার, <span class="hl">সাত ধাপে শেষ</span></h2>
-<p class="sub">কাস্টমারের প্রথম মেসেজ থেকে অর্ডার নিশ্চিত পর্যন্ত — আপনি হাত না দিলেও সব এগিয়ে যাবে।</p>
-<div class="timeline">
-<div class="tstep reveal"><b>০১</b><p>কাস্টমার মেসেজ দেয়</p></div>
-<div class="tstep reveal"><b>০২</b><p>এজেন্ট সালাম দিয়ে স্বাগত জানায়</p></div>
-<div class="tstep reveal"><b>০৩</b><p>পণ্যের ছবি ও দাম পাঠায়</p></div>
-<div class="tstep reveal"><b>০৪</b><p>সাইজ ও রঙ বেছে নেয় কাস্টমার</p></div>
-<div class="tstep reveal"><b>০৫</b><p>নাম, নম্বর, ঠিকানা নেয়</p></div>
-<div class="tstep reveal"><b>০৬</b><p>অর্ডার নিশ্চিত করে রসিদ পাঠায়</p></div>
-<div class="tstep reveal"><b>০৭</b><p>আপনার ড্যাশবোর্ডে অর্ডার জমা হয়</p></div>
-</div></div></section>
-
-<section><div class="wrap split">
-<div class="reveal"><p class="kicker">স্মার্ট এজেন্টই সামলাবে</p><h2>জটিল হলেও <span class="hl">এজেন্টই উত্তর দেবে</span></h2>
-<p class="sub">অভিযোগ, রিফান্ড বা বিশেষ অনুরোধ এলেও এজেন্টই স্মার্ট ও ভদ্রভাবে উত্তর দেবে। কোনো বিষয়ে আটকে গেলে কাস্টমারকে অপেক্ষায় না রেখে গোপনে আপনাকেই জানিয়ে দেবে।</p></div>
-<div class="mock reveal"><div class="mockBar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span></div>
-<div class="row"><div class="person"><img class="avatar" src="avatar-rahim.webp" alt="রহিম উদ্দিন" style="object-fit:cover"><div><b>রহিম উদ্দিন</b><br><span>রিফান্ডের বিষয়ে জানতে চান</span></div></div><span class="pill">এজেন্ট সামলেছে</span></div>
-<div class="row"><div class="person"><span class="avatar av2">ফ</span><div><b>ফাতেমা আক্তার</b><br><span>অর্ডার নিশ্চিত হয়েছে</span></div></div><span class="pill">এজেন্ট সামলেছে</span></div>
-<div class="row"><div class="person"><img class="avatar" src="avatar-karim.webp" alt="করিম হোসেন" style="object-fit:cover"><div><b>করিম হোসেন</b><br><span>ডেলিভারির খবর জানতে চান</span></div></div><span class="pill">এজেন্ট সামলেছে</span></div>
-</div></div></section>
-
-<section id="features" class="alt"><div class="wrap">
-<p class="kicker">ড্যাশবোর্ড</p><h2>সব চ্যাট, সব অর্ডার — <span class="hl">এক পর্দায়</span></h2>
-<p class="sub">ফেসবুক, ইনস্টাগ্রাম, হোয়াটসঅ্যাপের সব কথোপকথন এক জায়গায়। কে অপেক্ষায়, কার অর্ডার হলো, কোন পণ্য বেশি চলছে — সব চোখের সামনে।</p>
-<div class="grid g4" style="margin-top:44px">
-<div class="card reveal"><h3><span class="cic">📥</span>এক ইনবক্স</h3><p>সব চ্যানেলের মেসেজ একসাথে, অপেক্ষার সময় অনুযায়ী সাজানো।</p></div>
-<div class="card reveal"><h3><span class="cic">🧾</span>অর্ডার তালিকা</h3><p>নাম, নম্বর, ঠিকানা, পণ্য — গোছানো তালিকা, কুরিয়ারে পাঠানো সহজ।</p></div>
-<div class="card reveal"><h3><span class="cic">👥</span>কাস্টমার ইতিহাস</h3><p>কে আগে কী কিনেছে, কার সঙ্গে কী কথা হয়েছে — সব মনে থাকবে।</p></div>
-<div class="card reveal"><h3><span class="cic">📊</span>হিসাব ও রিপোর্ট</h3><p>কত উত্তর গেল, কত অর্ডার হলো — পরিষ্কার হিসাব প্রতিদিন।</p></div>
-</div></div></section>
-
-<section><div class="wrap split">
-<div class="teach reveal">
-<div class="you">আপনি: "ডেলিভারি চার্জ এখন থেকে ৮০ টাকা করো"</div>
-<div class="ai">এজেন্ট: ঠিক আছে! আগে ছিল ১০০ টাকা, এখন থেকে কাস্টমারকে ৮০ টাকাই বলব। নমুনা উত্তর দেখুন — পছন্দ হলে চালু করে দিচ্ছি। ✅</div>
-</div>
-<div class="reveal"><p class="kicker">এজেন্ট ডেস্ক</p><h2>সাধারণ কথায় <span class="hl">শেখান এজেন্টকে</span></h2>
-<p class="sub">কোনো জটিল সেটিংস নয়। নিজের ভাষায় বললেই এজেন্ট শিখে নেবে — দাম বদল, নতুন অফার, দোকানের সময়। বদলানোর আগে নমুনা উত্তর দেখিয়ে নেবে, ভুল হলে এক চাপে আগের অবস্থায় ফেরা যাবে।</p>
-<p style="margin-top:22px"><a class="btn ghost" href="agent.html">নিজের এজেন্ট বানিয়ে দেখুন →</a></p></div>
+<section id="how"><h2>শুরু করা খুব সহজ</h2>
+<p class="sub">আপনাকে কিছু বানাতে হবে না। ছবি আর দাম দিলেই আমরা সব সাজিয়ে দেব।</p>
+<div class="steps">
+<div class="step"><b>ধাপ ১</b><h3>ছবি আর দাম দিন</h3><p>আপনার পণ্যের ছবি, দাম আর সাইজ পাঠান।</p></div>
+<div class="step"><b>ধাপ ২</b><h3>আমরা সাজিয়ে দিই</h3><p>এজেন্ট, পোস্ট আর ওয়েবসাইট তৈরি করে দিই।</p></div>
+<div class="step"><b>ধাপ ৩</b><h3>পেজ যুক্ত করুন</h3><p>আপনার ফেসবুক পেজের সাথে যুক্ত করে দিই।</p></div>
+<div class="step"><b>ধাপ ৪</b><h3>অর্ডার পেতে থাকুন</h3><p>দিন-রাত উত্তর আর অর্ডার চলতে থাকে।</p></div>
 </div></section>
 
-<section class="alt"><div class="wrap">
-<p class="kicker">সার্ভিস ব্যবসার জন্যও</p><h2>শুধু পণ্য নয়, <span class="hl">বুকিংও নেবে</span></h2>
-<p class="sub">কোচিংয়ে ভর্তি, ক্লিনিকে সিরিয়াল, সেলুনে অ্যাপয়েন্টমেন্ট — সময় বেছে নেওয়া, অগ্রিম পেমেন্টের তথ্য নেওয়া, আগের দিন মনে করিয়ে দেওয়া, সব এজেন্টের কাজ।</p>
-<div class="grid g3" style="margin-top:44px">
-<div class="card reveal"><h3><span class="cic">🎓</span>কোচিং ও কোর্স</h3><p>ভর্তির তথ্য, ফি, সময়সূচি — প্রশ্নের উত্তর আর ভর্তি নেওয়া।</p></div>
-<div class="card reveal"><h3><span class="cic">🏥</span>ক্লিনিক ও সেবা</h3><p>সিরিয়াল বুকিং, সময় নিশ্চিতকরণ, মনে করিয়ে দেওয়ার মেসেজ।</p></div>
-<div class="card reveal"><h3><span class="cic">✂</span>️ সেলুন ও স্টুডিও</h3><p>অ্যাপয়েন্টমেন্ট, প্যাকেজের দাম, অগ্রিম পেমেন্টের হিসাব।</p></div>
-</div></div></section>
+<section id="demo"><h2 style="text-align:center">দেখুন, কীভাবে অর্ডার হয়</h2>
+<p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">ক্রেতা পণ্যের নাম বললেই ছবি, দাম আর সাইজ চলে যায়।</p>
+<div class="phone" style="max-width:430px;margin:auto">
+<div class="ph-head"><img src="merchant-logo.png"><div><b>রহিম ফ্যাশন</b><small>এখন সক্রিয় আছে</small></div></div>
+<div id="phchat2"></div>
+<div class="ph-input">মেসেজ লিখুন…</div>
+</div></section>
 
-<section><div class="wrap">
-<p class="kicker" style="text-align:center">তুলনা করে দেখুন</p>
-<h2 style="text-align:center">মডারেটর বনাম <span class="hl">KajSohay এজেন্ট</span></h2>
-<div class="vs">
-<div class="card reveal"><h3>মানুষ মডারেটর</h3><ul><li>• দিনে নির্দিষ্ট ঘণ্টা কাজ</li><li>• রাতে উত্তর বন্ধ, অর্ডার হাতছাড়া</li><li>• মাসে নির্দিষ্ট বেতন, কাজ থাকুক বা না থাকুক</li><li>• ছুটি, অসুস্থতা, মনোযোগের ঘাটতি</li></ul></div>
-<div class="vsBadge">VS</div>
-<div class="card reveal" style="border-color:var(--em)"><h3 style="color:var(--mint)">KajSohay এজেন্ট</h3><ul><li>✓ দিন-রাত, প্রতিদিন, বিরতিহীন</li><li>✓ সঙ্গে সঙ্গে উত্তর, অর্ডার পর্যন্ত</li><li>✓ যত কাজ, তত খরচ — বাড়তি নয়</li><li>✓ প্রতিটা কাস্টমারকে একই যত্ন</li></ul></div>
-</div></div></section>
+<section id="price"><h2>সহজ মাসিক প্যাকেজ</h2>
+<p class="sub">ওয়েবসাইট বানানোর আলাদা বড় খরচ নেই। এক মাসিক প্যাকেজেই সব।</p>
+<div class="price">
+<div class="plan"><h3>Basic</h3><div class="amt">৯৯৯৳</div><ul><li>কমেন্টে সঙ্গে সঙ্গে উত্তর</li><li>ইনবক্সে ছবি-দাম-সাইজ ও অর্ডার</li><li>২৪ ঘণ্টা এজেন্ট</li><li>পণ্যের তালিকা সাজানো</li></ul></div>
+<div class="plan hot"><h3>Standard</h3><div class="amt">১,৪৯৯৳</div><ul><li>Basic-এর সবকিছু</li><li>পোস্ট ও ক্যাপশন তৈরি</li><li>অর্ডারের হিসাব সাজানো</li><li>আগ্রহী ক্রেতাকে মনে করিয়ে দেওয়া</li></ul></div>
+<div class="plan"><h3>Premium</h3><div class="amt">২,৪৯৯৳</div><ul><li>Standard-এর সবকিছু</li><li>নিজের ওয়েবসাইট ও অনলাইন দোকান</li><li>ওয়েবসাইটেও একই এজেন্ট</li><li>আগে সাপোর্ট</li></ul></div>
+</div></section>
 
-<section class="alt"><div class="wrap split">
-<div class="reveal"><p class="kicker">খরচের হিসাব</p><h2>একজন মডারেটরের বেতনে <span class="hl">কত কাস্টমার?</span></h2>
-<p class="sub">মাসে ১৫,০০০ টাকা বেতনের মডারেটর দিনে ৮ ঘণ্টা কাজ করেন। এজেন্ট কাজ করে ২৪ ঘণ্টা, আর খরচ হয় শুধু যখন সত্যিই উত্তর যায়। ছোট পেজের জন্য এটাই সবচেয়ে বড় সাশ্রয়।</p></div>
-<div class="mock reveal">
-<div class="row"><span>মডারেটর (মাসিক বেতন)</span><b>১৫,০০০ টাকা</b></div>
-<div class="row"><span>কাজের সময়</span><b>দিনে ৮ ঘণ্টা</b></div>
-<div class="row"><span>KajSohay এজেন্ট</span><b style="color:var(--mint)">দিন-রাত ২৪ ঘণ্টা</b></div>
-<div class="row"><span>খরচের ধরন</span><b style="color:var(--mint)">যতটুকু ব্যবহার, ততটুকু</b></div>
-</div></div></section>
+<section id="pay"><h2>পেমেন্ট খুব সহজ</h2>
+<p class="sub">বিকাশে পেমেন্ট করুন, শেষ ৩টি সংখ্যা জানালেই প্যাকেজ চালু হয়ে যাবে। পিন বা ওটিপি কখনো চাইব না।</p>
+<div class="cards">
+<div class="card"><div class="ic">১</div><h3>প্যাকেজ বাছুন</h3><p>Basic, Standard বা Premium বেছে নিন।</p></div>
+<div class="card"><div class="ic">২</div><h3>বিকাশে পাঠান</h3><p>01874049936 নম্বরে টাকা পাঠান।</p></div>
+<div class="card"><div class="ic">৩</div><h3>শেষ ৩ সংখ্যা জানান</h3><p>আপনার নম্বরের শেষ ৩টি সংখ্যা জানান।</p></div>
+<div class="card"><div class="ic">৪</div><h3>চালু হয়ে যাবে</h3><p>যাচাই শেষে আপনার পেজে সার্ভিস চালু।</p></div>
+</div></section>
+<section id="start" style="text-align:center"><h2>শুরু করতে প্রস্তুত?</h2>
+<p class="sub" style="margin-left:auto;margin-right:auto">আপনি শুধু ছবি আর দাম দিন, বাকি সব আমরা সাজিয়ে দেব।</p>
+<a class="btn primary" href="#">এখনই শুরু করুন</a></section>
 
-<section id="pricing"><div class="wrap">
-<p class="kicker">দাম</p><h2>মাসিক ফি নেই, <span class="hl">যতটুকু ব্যবহার ততটুকু</span></h2>
-<p class="sub">আগে ফ্রি ট্রায়ালে নিজে পরীক্ষা করুন। নির্দিষ্ট চার্জ লঞ্চের সময় জানানো হবে — পছন্দ হলেই কেবল পেমেন্ট, আগে থেকে কোনো বাধ্যবাধকতা নেই।</p>
-<div style="margin-top:44px">
-<div class="priceCard reveal"><h3>ফ্রি ট্রায়াল</h3><div class="big">০ টাকা</div>
-<p style="color:var(--sage);line-height:1.8;margin:14px 0 24px">কার্ড লাগবে না। নিজের পেজে পরীক্ষা করে দেখুন এজেন্ট কেমন উত্তর দেয়, তারপর সিদ্ধান্ত নিন। মেয়াদ লঞ্চে জানানো হবে।</p>
-<a class="btn" href="https://kajsohay.github.io/kajsohay-form/">আবেদন করুন</a></div>
-<div class="payHead" id="payment"><p class="kicker">পেমেন্ট</p><h2>বিকাশে পেমেন্ট, <span class="hl">সহজ চার ধাপে</span></h2><p class="sub">আগে ফ্রি ট্রায়ালে পরীক্ষা করুন। পছন্দ হলে তবেই টাকা পাঠান — কোনো লুকানো খরচ নেই।</p><div class="payTrust"><span>🔒 তথ্য গোপন থাকবে</span><span>✓ যাচাইয়ের পর সার্ভিস চালু</span><span>🤝 KajSohay-এর নিজস্ব নম্বর</span></div></div>
-<div class="payWrap"><div class="payCard reveal"><span class="bkBadge">bKash <small>Personal</small></span>
-<div class="payNum"><b>01874-049936</b><button type="button" class="copyBtn" onclick="ksCopy('01874049936',this)">📋 নম্বর কপি করুন</button></div>
-<p style="color:var(--sage)">এই নম্বরে টাকা পাঠিয়ে পাশের ফর্মে নিশ্চিত করুন।</p>
-<div class="paySteps">
-<div class="payStep"><i>১</i><p><b>বিকাশ অ্যাপ খুলুন</b><br>Send Money-তে উপরের নম্বরটি দিন।</p></div>
-<div class="payStep"><i>২</i><p><b>টাকা পাঠান</b><br>যে নম্বর থেকে পাঠালেন, তার শেষ ৩ সংখ্যা মনে রাখুন।</p></div>
-<div class="payStep"><i>৩</i><p><b>ফর্মে নিশ্চিত করুন</b><br>নাম, মোবাইল নম্বর, শেষ ৩ সংখ্যা ও টাকার পরিমাণ দিয়ে সাবমিট করুন।</p></div>
-<div class="payStep"><i>৪</i><p><b>যাচাই ও সার্ভিস চালু</b><br>আমরা পেমেন্ট যাচাই করে জানাব, তারপর আপনার সার্ভিস চালু করে দেওয়া হবে ইনশাআল্লাহ।</p></div>
-</div>
-<p class="secureNote">🔒 আপনার তথ্য শুধু পেমেন্ট যাচাইয়ের কাজেই ব্যবহার হবে, কারো কাছে শেয়ার করা হবে না। এটি ম্যানুয়াল নিশ্চিতকরণ — স্বয়ংক্রিয় গেটওয়ে নয়, তাই যাচাইয়ে কিছুটা সময় লাগতে পারে।</p><p class="payWarn">⚠️ টাকা পাঠানোর আগে নম্বরটি ভালো করে মিলিয়ে নিন: <b>01874049936</b>। KajSohay কখনো আপনার বিকাশ PIN বা OTP চাইবে না — কাউকে দেবেন না।</p></div>
-<form id="payform" class="payForm reveal"><h3 style="font-size:24px">🧾 পেমেন্ট নিশ্চিতকরণ</h3>
-<p style="color:var(--sage);line-height:1.7;margin-top:8px">টাকা পাঠানোর পর নিচের তথ্যগুলো দিন। যাচাই শেষ হলেই সার্ভিস চালু করে জানিয়ে দেওয়া হবে।</p>
-<div class="fgrid2"><div><label>👤 আপনার নাম</label><input required id="pn" placeholder="নাম লিখুন"></div>
-<div><label>📱 মোবাইল নম্বর</label><input required id="pm" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}"></div>
-<div><label>🔢 পাঠানো নম্বরের শেষ ৩ সংখ্যা</label><input required id="pl" placeholder="যেমন: ৭৮৯" maxlength="3" pattern="[0-9০-৯]{3}"></div>
-<div><label>💵 পাঠানো টাকার পরিমাণ (টাকা)</label><input required id="pa" type="number" min="1" placeholder="যেমন: ৫০০"></div></div>
-<button class="btn" style="width:100%;margin-top:22px" type="submit">✓ সাবমিট করুন</button>
-<p id="pok" style="display:none;text-align:center;color:var(--mint);font-weight:700;margin-top:16px">ধন্যবাদ! পেমেন্টের তথ্য পৌঁছেছে। যাচাই করে আমরাই জানাব ইনশাআল্লাহ।</p>
-</form></div>
-</div></div></section>
-
-<section class="alt"><div class="wrap">
-<p class="kicker">ঝুঁকি ছাড়াই শুরু</p><h2>আগে পরীক্ষা, <span class="hl">পরে পেমেন্ট</span></h2>
-<div class="grid g3" style="margin-top:40px">
-<div class="card reveal"><h3><span class="cic">🆓</span>ফ্রি ট্রায়াল</h3><p>টাকা ছাড়াই নিজের পেজে এজেন্ট চালিয়ে দেখুন। ভালো না লাগলে থামিয়ে দিন।</p></div>
-<div class="card reveal"><h3><span class="cic">🚫</span>বাধ্যবাধকতা নেই</h3><p>চুক্তি নেই, জোর করে চালু রাখার শর্ত নেই। যখন ইচ্ছা বন্ধ করা যাবে।</p></div>
-<div class="card reveal"><h3><span class="cic">🤝</span>নিজেরাই পাশে আছি</h3><p>সমস্যা হলে ফেসবুক পেজে মেসেজ করুন — এজেন্ট সঙ্গে সঙ্গে উত্তর দেবে ইনশাআল্লাহ।</p></div>
-</div></div></section>
-
-<section><div class="wrap split">
-<div class="reveal"><p class="kicker">তথ্য ও নিয়ন্ত্রণ</p><h2>আপনার তথ্য, <span class="hl">আপনার হাতেই</span></h2>
-<p class="sub">পেজের তথ্য শুধু সার্ভিস দেওয়ার কাজেই ব্যবহার হবে, কারো কাছে বিক্রি বা শেয়ার করা হবে না। এজেন্ট কী বলবে, কোন দাম বলবে — সব আপনার দেওয়া তথ্য থেকেই, নিজে থেকে বানিয়ে কিছু বলবে না।</p></div>
-<div class="grid" style="gap:16px">
-<div class="row reveal"><span>দাম ও পণ্যের তথ্য</span><span class="pill">আপনার দেওয়া</span></div>
-<div class="row reveal"><span>কাস্টমারের তথ্য শেয়ার</span><span class="pill">কখনো নয়</span></div>
-<div class="row reveal"><span>এজেন্ট বন্ধ করা</span><span class="pill">যেকোনো সময়</span></div>
-<div class="row reveal"><span>ভুয়া বা অবৈধ ব্যবসা</span><span class="pill">সার্ভিস নয়</span></div>
-</div></div></section>
-
-<section class="alt"><div class="wrap">
-<p class="kicker">সেটআপ</p><h2>মাত্র <span class="hl">১০ মিনিটে লাইভ</span></h2>
-<div class="timeline" style="grid-template-columns:repeat(5,1fr)">
-<div class="tstep reveal"><b>০:০০</b><p>ফর্মে আবেদন করুন</p></div>
-<div class="tstep reveal"><b>০:০২</b><p>ফেসবুক পেজ যুক্ত করুন</p></div>
-<div class="tstep reveal"><b>০:০৪</b><p>হোয়াটসঅ্যাপ যুক্ত করুন</p></div>
-<div class="tstep reveal"><b>০:০৬</b><p>পণ্য, দাম, ডেলিভারি চার্জ দিন</p></div>
-<div class="tstep reveal"><b>১০:০০</b><p>টেস্ট মেসেজ, তারপর লাইভ ✅</p></div>
-</div></div></section>
-
-<section id="faq"><div class="wrap">
-<p class="kicker">প্রশ্নোত্তর</p><h2>সাধারণ <span class="hl">প্রশ্ন</span></h2>
-<div class="faq" style="margin-top:36px">
-<details class="reveal"><summary>এজেন্ট কি সত্যিই রাতে উত্তর দেবে?</summary><p>হ্যাঁ, এজেন্ট দিন-রাত সবসময় উত্তর দেবে — আপনি ঘুমে থাকলেও কাস্টমার ছবি, দাম, সাইজ পেয়ে অর্ডার করতে পারবে।</p></details>
-<details class="reveal"><summary>শুরু করতে কী লাগবে?</summary><p>শুধু ফর্মে নাম, পেজের লিংক আর মোবাইল নম্বর। লঞ্চের পর পেজ যুক্ত করে পণ্য যোগ করলেই টেস্ট করা যাবে।</p></details>
-<details class="reveal"><summary>দাম কত?</summary><p>আগে ফ্রি ট্রায়াল। নিয়মিত সার্ভিসের নির্দিষ্ট চার্জ লঞ্চের সময় জানানো হবে — পছন্দ হলেই কেবল পেমেন্ট।</p></details>
-<details class="reveal"><summary>পেমেন্ট কীভাবে করব?</summary><p>বিকাশে 01874049936 (Personal) নম্বরে পাঠিয়ে ওয়েবসাইটের ফর্মে শেষ ৩ সংখ্যা ও পরিমাণ দিয়ে নিশ্চিত করুন।</p></details>
-<details class="reveal"><summary>আমার পেজের তথ্য কি নিরাপদ?</summary><p>আপনার তথ্য শুধু সার্ভিস দেওয়ার কাজেই ব্যবহার হবে, কারো কাছে বিক্রি বা শেয়ার করা হবে না।</p></details>
-<details class="reveal"><summary>এজেন্ট ভুল দাম বলবে না তো?</summary><p>না। এজেন্ট শুধু আপনার দেওয়া পণ্য ও দামের তথ্য থেকেই উত্তর দেবে, নিজে থেকে বানিয়ে কিছু বলবে না।</p></details>
-<details class="reveal"><summary>জটিল প্রশ্ন এলে কী হবে?</summary><p>অভিযোগ বা বিশেষ অনুরোধ এলেও এজেন্টই স্মার্টভাবে উত্তর দেবে। আটকে গেলে গোপনে আপনাকেই জানাবে, কাস্টমারকে অপেক্ষায় রাখবে না।</p></details>
-<details class="reveal"><summary>হোয়াটসঅ্যাপেও কাজ করবে?</summary><p>হ্যাঁ, WhatsApp Business নম্বরে যুক্ত করা যাবে, ফোন আপনার হাতেই থাকবে।</p></details>
-<details class="reveal"><summary>বন্ধ করতে চাইলে?</summary><p>যেকোনো সময় বন্ধ করা যাবে, কোনো বাধ্যবাধকতা নেই।</p></details>
-<details class="reveal"><summary>কবে লঞ্চ হচ্ছে?</summary><p>অতি শীঘ্রই ইনশাআল্লাহ। ফর্ম পূরণ করে রাখলে লঞ্চের খবর সবার আগে পাবেন।</p></details>
-</div></div></section>
-
-<section><div class="wrap"><div class="final reveal">
-<h2>আজই অপেক্ষা তালিকায় <span class="hl">নাম লিখুন</span></h2>
-<p class="sub" style="margin:0 auto 30px">লঞ্চ হলেই সবার আগে জানাব ইনশাআল্লাহ। ফ্রি ট্রায়াল দিয়ে নিজে পরীক্ষা করে তবেই সিদ্ধান্ত নিন।</p>
-<a class="btn" href="https://kajsohay.github.io/kajsohay-form/">ফ্রি শুরু করুন</a>
-</div></div></section>
-
-<footer><div class="wrap"><div class="fgrid">
-<div><a class="logo" href="#"><span class="tile">ক</span>KajSohay</a><p style="margin-top:14px;line-height:1.8">আপনার কাজে, আমাদের সহায়।<br>বিক্রেতাদের all-in-one সমাধান।</p></div>
-<div><h4>সার্ভিস</h4><a href="#features">AI এজেন্ট</a><a href="agent.html">এজেন্ট বানান</a><a href="pricing.html">দাম</a></div>
-<div><h4>সাহায্য</h4><a href="#how">কীভাবে কাজ করে</a><a href="help.html">প্রশ্নোত্তর</a><a href="https://www.facebook.com/kajsohay">ফেসবুক পেজ</a></div>
-<div><h4>যোগাযোগ</h4><a href="https://www.facebook.com/kajsohay">facebook.com/kajsohay</a><a href="https://kajsohay.github.io/kajsohay-form/">ফ্রি ট্রায়াল ফর্ম</a></div>
-</div>
-<p style="margin-top:40px;font-size:14px">© KajSohay — সার্ভিসটি অতি শীঘ্রই আসছে ইনশাআল্লাহ।</p>
-</div></footer>
-
+<section><h2>এক নজরে</h2><div class="cards">
+<div class="card"><h3>২৪/৭</h3><p>রাত ৩টায়ও উত্তর যায়।</p></div>
+<div class="card"><h3>১০ মিনিট</h3><p>সেটআপে কোডিং লাগে না।</p></div>
+<div class="card"><h3>সব ইনবক্স</h3><p>Messenger, Instagram, WhatsApp আর কমেন্ট — এক এজেন্ট।</p></div>
+<div class="card"><h3>এক ড্যাশবোর্ড</h3><p>অর্ডার, লিড আর হিসাব এক জায়গায়।</p></div>
+</div></section>
+<section><h2>সাধারণ চ্যাটবট বনাম KajSohay</h2><div class="cards">
+<div class="card"><h3>সাধারণ চ্যাটবট</h3><p>মেনু আর নির্দিষ্ট শব্দেই আটকে থাকে। ছবি বোঝে না, অর্ডার নিতে পারে না।</p></div>
+<div class="card"><h3>KajSohay</h3><p>কথা বোঝে, ছবি-দাম-সাইজ পাঠায়, চ্যাটেই অর্ডার নেয়, ক্রেতাকে মনে রাখে।</p></div>
+</div></section>
+<section><h2>মডারেটর বনাম এজেন্ট</h2>
+<p class="sub">রাত ১১:৪২-এ মেসেজ এলে মডারেটরের উত্তর সকালে, এজেন্টের উত্তর এক মিনিটের মধ্যে। অপেক্ষায় ক্রেতা হারায় না।</p></section>
+<section><h2>আপনার তথ্য, আপনার নিয়ন্ত্রণ</h2><div class="cards">
+<div class="card"><h3>পাসওয়ার্ড নয়</h3><p>ফেসবুকের নিজের লগইন দিয়েই পেজ যুক্ত হয়।</p></div>
+<div class="card"><h3>তথ্য আপনারই</h3><p>বন্ধ করলেও আপনার তথ্য আপনার কাছেই থাকে।</p></div>
+<div class="card"><h3>যখন খুশি বন্ধ</h3><p>কোনো চুক্তির বাঁধন নেই।</p></div>
+</div></section>
+<section><h2>আরো যা যা পাবেন</h2><div class="cards">
+<div class="card"><h3>কুরিয়ার চেক</h3><p>ক্রেতার নম্বর দিলেই ডেলিভারি সফলতার হার জানা যায়, ভুয়া অর্ডার ধরা পড়ে।</p></div>
+<div class="card"><h3>পার্টনার প্রোগ্রাম</h3><p>অন্য বিক্রেতাকে আনলে কমিশন পাবেন।</p></div>
+<div class="card"><h3>সাহায্য</h3><p>সব প্রশ্নের উত্তর এক জায়গায়, লাইভ চ্যাটে এজেন্ট নিজেই উত্তর দেয়।</p></div>
+<div class="card"><h3>বুকিং</h3><p>সার্ভিস ব্যবসার জন্য বুকিং নেওয়া আর মনে করিয়ে দেওয়া।</p></div>
+</div></section>
+<section id="faq"><h2>সাধারণ প্রশ্ন</h2>
+<div class="faqwrap">
+<button class="faqpill">আমার ফেসবুক পাসওয়ার্ড লাগবে?</button><div class="faqans">না। ফেসবুকের নিজের লগইন দিয়েই পেজ যুক্ত হয়, পাসওয়ার্ড আমরা দেখি না।</div>
+<button class="faqpill">ভুল উত্তর দিলে?</button><div class="faqans">আপনার দেওয়া ছবি, দাম আর তথ্য থেকেই উত্তর দেয়। না জানলে বানিয়ে বলে না।</div>
+<button class="faqpill">শুরু করতে কী লাগবে?</button><div class="faqans">শুধু আপনার পেজ আর পণ্যের ছবি-দাম। বাকি সব আমরা সাজিয়ে দেব।</div>
+<button class="faqpill">পেমেন্ট কীভাবে?</button><div class="faqans">বিকাশে পাঠিয়ে শেষ ৩টি সংখ্যা জানালেই চালু। পিন বা ওটিপি কখনো চাইব না।</div>
+<button class="faqpill">কোন কোন জায়গায় কাজ করে?</button><div class="faqans">Messenger, Instagram, WhatsApp আর ফেসবুক কমেন্টে — এক এজেন্ট সব জায়গায়।</div>
+<button class="faqpill">বন্ধ করতে চাইলে?</button><div class="faqans">যখন খুশি বন্ধ করা যায়, কোনো চুক্তির বাঁধন নেই। আপনার তথ্য আপনার কাছেই থাকে।</div>
+</div></section>
+<section id="join"><h2 style="text-align:center">আবেদন করুন</h2>
+<p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">ফর্ম পূরণ করুন, তারপর লগইন করে আপনার পেজ যুক্ত করুন।</p>
+<div class="form">
+<input placeholder="আপনার নাম"><input placeholder="মোবাইল নম্বর"><input placeholder="ফেসবুক পেজের নাম">
+<select><option>ব্যবসার ধরন বাছুন</option><option>পোশাক</option><option>গ্যাজেট</option><option>খাবার</option><option>অন্যান্য</option></select>
+<select><option>প্যাকেজ বাছুন</option><option>Basic — ৯৯৯৳</option><option>Standard — ১,৪৯৯৳</option><option>Premium — ২,৪৯৯৳</option></select>
+<button>আবেদন জমা দিন</button>
+<button style="background:rgba(255,255,255,.7);color:#0a0a0a;border:1px solid rgba(0,0,0,.18);box-shadow:none">লগইন করুন</button>
+</div></section>
+<footer><div class="lockup"><img src="logo.png" alt="KajSohay" style="filter:invert(0)"><div><div class="name">KajSohay</div><div class="slogan">আপনার কাজে, আমাদের সহায়</div></div></div>
+<p>কমেন্টে উত্তর, ইনবক্সে অর্ডার, পোস্ট আর ওয়েবসাইট — বিক্রির সব কাজ, KajSohay-এর হাতে।</p></footer>
 <script>
-const io=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('in',x.isIntersecting)),{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.getElementById('payform').addEventListener('submit',function(e){e.preventDefault();
-var d=new FormData();
-d.append('entry.1954261751',document.getElementById('pn').value);
-d.append('entry.503853700','পেমেন্ট নিশ্চিতকরণ');
-d.append('entry.933642585','-');
-d.append('entry.702446294',document.getElementById('pm').value);
-d.append('entry.715654429','বিকাশ শেষ ৩ সংখ্যা: '+document.getElementById('pl').value+', পরিমাণ: '+document.getElementById('pa').value+' টাকা');
-d.append('entry.274070866','-');
-fetch('https://docs.google.com/forms/d/e/1FAIpQLSdZPlMFt92SqIBTyZKiMQ0wroLtNtkDQ5D3lo5xLpaRK8vyZw/formResponse',{method:'POST',mode:'no-cors',body:d});
-document.getElementById('pok').style.display='block';this.querySelector('button').disabled=true;});
-</script>
-<style>
-#chatbtn{position:fixed;bottom:22px;right:22px;width:62px;height:62px;border-radius:50%;background:#12a87b;border:none;font-size:28px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:60;animation:float 3s ease-in-out infinite}
-#chatbox{display:none;position:fixed;bottom:96px;right:22px;width:min(360px,calc(100vw - 32px));background:#f2f4f1;color:#0c1714;border-radius:24px;overflow:hidden;z-index:60;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-#chatbox.open{display:block;animation:pop .3s ease}
-#chead{background:#06211c;color:#f2f4f1;padding:16px 20px;font-weight:700}
-#chead span{display:block;font-size:13px;color:#2ee6a8;font-weight:500}
-#cbody{height:320px;overflow-y:auto;padding:16px}
-.cm{max-width:84%;padding:10px 14px;border-radius:16px;margin-bottom:9px;line-height:1.55;font-size:14.5px}
-.cm.b{background:#e2e8e4;border-bottom-left-radius:4px}
-.cm.u{background:#12a87b;margin-left:auto;border-bottom-right-radius:4px;font-weight:600}
-#cfoot{display:flex;gap:8px;padding:12px;border-top:1px solid #dde5e0}
-#cinput{flex:1;padding:12px 14px;border-radius:999px;border:1px solid #c9d4ce;font-family:inherit;font-size:15px}
-#csend{background:#12a87b;border:none;border-radius:999px;padding:0 20px;font-family:inherit;font-weight:700;cursor:pointer}
-.qr{display:inline-block;background:#fff;border:1px solid #12a87b;color:#0b6e50;border-radius:999px;padding:6px 13px;margin:0 6px 8px 0;font-size:13.5px;cursor:pointer;font-family:inherit}
-</style>
-<button id="chatbtn" onclick="toggleChat()">💬</button>
-<div id="chatbox"><div id="chead">KajSohay সহায়ক<span>● অনলাইনে আছি</span></div>
-<div id="cbody"></div>
-<div id="cfoot"><input id="cinput" placeholder="প্রশ্ন লিখুন..." onkeydown="if(event.key=='Enter')sendChat()"><button id="csend" onclick="sendChat()">পাঠান</button></div></div>
+const g=document.querySelector('.glow');let tx=innerWidth*.75,ty=180,x=tx,y=ty;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+(function loop(){x+=(tx-x)*.06;y+=(ty-y)*.06;g.style.left=(x-410)+'px';g.style.top=(y-410+scrollY)+'px';requestAnimationFrame(loop)})();
+</script><script>
+const msgs=[["me","ভাই, কালো টি-শার্টটার দাম কত?"],["agent","আসসালামু আলাইকুম। ছবি, দাম আর সাইজ পাঠালাম। কোন সাইজটা নেবেন?"],["me","L সাইজ, একটা।"],["agent","ঠিক আছে, অর্ডার নেওয়া হয়েছে ✓ নাম, ঠিকানা আর মোবাইল নম্বরটা দিন।"]];
+const box=document.getElementById('phchat');let i=0;
+function step(){if(i>=msgs.length){setTimeout(()=>{box.innerHTML='';i=0;step()},3600);return}
+const d=document.createElement('div');d.className='bubble '+msgs[i][0];d.textContent=msgs[i][1];d.style.animation='rise .6s both';box.appendChild(d);i++;setTimeout(step,1500)}
+step();
+const box2=document.getElementById('phchat2');let j=0;
+function step2(){if(!box2)return;if(j>=msgs.length){setTimeout(()=>{box2.innerHTML='';j=0;step2()},3600);return}
+const d=document.createElement('div');d.className='bubble '+msgs[j][0];d.textContent=msgs[j][1];d.style.animation='rise .6s both';box2.appendChild(d);j++;setTimeout(step2,1500)}
+step2();
+</script><a href="#" onclick="document.getElementById('livechat').style.display='flex';return false" style="position:fixed;right:22px;bottom:22px;z-index:9;background:#0a0a0a;color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 0 38px rgba(0,220,120,.55)">💬 লাইভ চ্যাট</a>
 <script>
-var greeted=false;
-function toggleChat(){var b=document.getElementById('chatbox');b.classList.toggle('open');if(!greeted){greeted=true;bot('আসসালামু আলাইকুম! আমি KajSohay-র সহায়ক। কী জানতে চান?');quick(['সার্ভিস কী কী?','ফ্রি ট্রায়াল কীভাবে?','দাম কত?','পেমেন্ট কীভাবে?'])}}
-function add(t,c){var d=document.createElement('div');d.className='cm '+c;d.textContent=t;var b=document.getElementById('cbody');b.appendChild(d);b.scrollTop=b.scrollHeight}
-function bot(t){setTimeout(function(){add(t,'b')},450)}
-function quick(list){var b=document.getElementById('cbody');list.forEach(function(q){var btn=document.createElement('button');btn.className='qr';btn.textContent=q;btn.onclick=function(){ask(q)};b.appendChild(btn)})}
-function ask(q){add(q,'u');reply(q)}
-function sendChat(){var i=document.getElementById('cinput');if(!i.value.trim())return;ask(i.value.trim());i.value=''}
-async function reply(q){try{var r=await fetch('https://kajsohay-agent.contact-noorhsadiq.workers.dev/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});if(r.ok){var d=await r.json();if(d.reply){bot(d.reply);return}}}catch(e){} replyLocal(q)}
-function replyLocal(q){var t=q.toLowerCase();
-var rules=[
-[/সালাম|হ্যালো|hello|hi|আসসালামু/,'ওয়া আলাইকুমুস সালাম! আমি KajSohay-র সহায়ক। সার্ভিস, ট্রায়াল, দাম বা পেমেন্ট — কী জানতে চান?'],
-[/ধন্যবাদ|thanks|শুকরিয়া/,'আপনাকেও অনেক ধন্যবাদ! আর কিছু জানতে চাইলে নির্দ্বিধায় বলুন।'],
-[/সার্ভিস|কী কী|কি কি|service|কী পাব|কি পাব/,'আমাদের সার্ভিস চারটি: ১) AI ইনবক্স এজেন্ট, ২) রিপ্লাই ও ক্যাপশন কিট, ৩) ভিডিও প্যাক, ৪) পোস্ট ও পেজ ডিজাইন। কোনটা সম্পর্কে বিস্তারিত জানতে চান?'],
-[/এজেন্ট|agent|ইনবক্স|অটো রিপ্লাই|auto/,'AI এজেন্ট আপনার পেজের কাস্টমার মেসেজের উত্তর দেবে সঙ্গে সঙ্গে — পণ্যের ছবি, দাম, সাইজসহ অর্ডার পর্যন্ত। রাতেও উত্তর যাবে, অর্ডার হাতছাড়া হবে না।'],
-[/ক্যাপশন|caption|রিপ্লাই কিট/,'রিপ্লাই ও ক্যাপশন কিটে বিক্রেতাদের তৈরি উত্তর আর ক্যাপশন থাকবে — দাম, ডেলিভারি, অর্ডার, অভিযোগ সব পরিস্থিতির জন্য।'],
-[/ভিডিও|video|রিল|reel/,'ভিডিও প্যাকে ফোনেই ফেসলেস ভিডিও বানানোর পুরো গাইড — স্ক্রিপ্ট, বাংলা ভয়েস আর এডিটিং, নমুনাসহ।'],
-[/পোস্ট|ডিজাইন|লোগো|কভার|design|logo/,'আমরা প্রফেশনাল পোস্ট ডিজাইন, কভার, লোগো আর পেজ সেটআপ করে দিই — আপনার ব্র্যান্ডের নিজস্ব পরিচয়ে।'],
-[/ট্রায়াল|trial|ফ্রি|free|পরীক্ষা/,'ফ্রি ট্রায়ালের জন্য ওয়েবসাইটের ফর্মটি পূরণ করুন — কোনো পেমেন্ট বা কার্ড লাগবে না। লঞ্চ হলেই সবার আগে জানাব ইনশাআল্লাহ।'],
-[/দাম|মূল্য|price|কত টাকা|চার্জ|খরচ|প্যাকেজ/,'সার্ভিসটি অতি শীঘ্রই লঞ্চ হচ্ছে, নির্দিষ্ট চার্জ লঞ্চের সময় জানানো হবে। তার আগে ফ্রি ট্রায়ালে নিজে পরীক্ষা করে দেখতে পারবেন — পছন্দ হলেই কেবল পেমেন্ট।'],
-[/পেমেন্ট|বিকাশ|bkash|টাকা পাঠা|পে কর/,'বিকাশে পেমেন্ট করুন: 01874049936 (Personal)। তারপর ওয়েবসাইটের পেমেন্ট ফর্মে আপনার নম্বরের শেষ ৩ সংখ্যা ও পরিমাণ দিয়ে নিশ্চিত করুন।'],
-[/কবে|লঞ্চ|launch|আসবে|শুরু/,'অতি শীঘ্রই লঞ্চ হচ্ছে ইনশাআল্লাহ। ফর্ম পূরণ করে রাখলে লঞ্চের খবর সবার আগে পাবেন।'],
-[/কীভাবে|কিভাবে|শুরু কর|নিতে চাই|অর্ডার কর/,'শুরু করা সহজ: ১) ফর্ম পূরণ করুন, ২) লঞ্চের পর ফ্রি ট্রায়াল নিন, ৩) পছন্দ হলে বিকাশে পেমেন্ট করে চালু রাখুন।'],
-[/যোগাযোগ|contact|মেসেজ|কথা বল|নম্বর|ফোন/,'আমাদের ফেসবুক পেজে মেসেজ করুন: facebook.com/kajsohay — এজেন্ট সঙ্গে সঙ্গে উত্তর দেবে ইনশাআল্লাহ।'],
-[/নিরাপদ|বিশ্বাস|প্রতারণা|ঠক/,'আগে ফ্রি ট্রায়ালে পরীক্ষা, তারপর পেমেন্ট — তাই ঝুঁকি নেই। আপনার পেজের তথ্য কারো কাছে শেয়ার করা হয় না।'],
-[/অর্ডার|order|কিনতে|কিনব/,'অর্ডার করতে ফর্ম পূরণ করুন অথবা পেজে মেসেজ করুন। AI এজেন্ট চালু হলে কাস্টমারের অর্ডার নিজে নিজেই নেওয়া হবে।'],
-[/ডেলিভারি|delivery|কুরিয়ার/,'ডেলিভারি আপনার নিজের ব্যবস্থায় থাকবে; এজেন্ট অর্ডারের তথ্য গুছিয়ে দেবে যাতে কুরিয়ারে পাঠানো সহজ হয়।'],
-[/সময়|কতক্ষণ|কতদিন|মেয়াদ/,'ফ্রি ট্রায়ালের মেয়াদ লঞ্চের সময় জানানো হবে। সেটআপে বেশি সময় লাগবে না ইনশাআল্লাহ।'],
-[/বাংলা|ইংরেজি|english|ভাষা/,'এজেন্ট বাংলা ও ইংরেজি দুই ভাষাতেই কাস্টমারের উত্তর দিতে পারবে।'],
-[/ফেসবুক|facebook|পেজ|page/,'আমাদের ফেসবুক পেজ: facebook.com/kajsohay — সেখানে প্রতিদিন পোস্ট ও রিল যাচ্ছে।'],
-[/ওয়েবসাইট|website|লিংক|link/,'আমাদের ওয়েবসাইট: kajsohay.github.io — সব সার্ভিস ও ফর্ম এখানেই আছে।'],
-[/ছবি|photo|ইমেজ/,'এজেন্ট কাস্টমারকে পণ্যের ছবিসহ দাম ও সাইজ পাঠাতে পারবে।'],
-[/রাত|ঘুম|24|সবসময়/,'হ্যাঁ, এজেন্ট দিন-রাত সবসময় উত্তর দেবে — আপনি ঘুমে থাকলেও অর্ডার হাতছাড়া হবে না।'],
-[/ভালো|সুন্দর|চমৎকার|দারুণ/,'অনেক ধন্যবাদ! আপনার ভালো লাগাই আমাদের প্রেরণা।'],
-[/খারাপ|সমস্যা|অভিযোগ|কাজ করছে না/,'সমস্যাটা এখানেই লিখুন, এজেন্ট এখনই সাহায্য করছে ইনশাআল্লাহ।'],
-[/কে|কারা|আপনারা|kajsohay কী|কাজসহায়/,'KajSohay বাংলাদেশের ফেসবুক বিক্রেতাদের all-in-one সমাধান — এজেন্ট, ক্যাপশন, ভিডিও, ডিজাইন সব এক জায়গায়। আমাদের মূলমন্ত্র: আপনার কাজে, আমাদের সহায়।']
-];
-for(var i=0;i<rules.length;i++){if(rules[i][0].test(t)){bot(rules[i][1]);return}}
-bot('বুঝেছি! সংক্ষেপে বলি — KajSohay বিক্রেতাদের all-in-one সমাধান: AI এজেন্ট, ক্যাপশন, ভিডিও, ডিজাইন। ফ্রি ট্রায়ালের জন্য ফর্ম পূরণ করুন, লঞ্চ হলেই জানাব। আর বিস্তারিত জানতে পেজে মেসেজ করুন: facebook.com/kajsohay');quick(['সার্ভিস কী কী?','ফ্রি ট্রায়াল কীভাবে?','দাম কত?','পেমেন্ট কীভাবে?'])}
-</script>
-
-<script id="ks-copy">function ksCopy(n,b){function done(){var o=b.textContent;b.textContent='✓ কপি হয়েছে';setTimeout(function(){b.textContent=o},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(done).catch(done)}else{var t=document.createElement('textarea');t.value=n;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}}</script>
-
-<script id="ks-header3-js">
-(function(){
- var head=document.getElementById('ksHead'),burger=document.getElementById('ksBurger'),nav=document.getElementById('ksNav'),prog=document.getElementById('ksProg');
- if(!head||!burger||!nav)return;
- var page=(location.pathname.split('/').pop()||'index.html');
- nav.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===page)a.classList.add('on');});
- function close(){head.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','মেনু খুলুন');}
- burger.addEventListener('click',function(e){e.stopPropagation();var open=head.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false');burger.setAttribute('aria-label',open?'মেনু বন্ধ করুন':'মেনু খুলুন');});
- nav.addEventListener('click',function(e){if(e.target.closest('a'))close();});
- document.addEventListener('click',function(e){if(head.classList.contains('open')&&!head.contains(e.target))close();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
- 
- var ticking=false;
- function onScroll(){
-   var y=window.scrollY||0;
-   head.classList.toggle('scrolled',y>24);
-   var max=document.documentElement.scrollHeight-window.innerHeight;
-   if(prog)prog.style.transform='scaleX('+(max>0?Math.min(y/max,1):0)+')';
-   ticking=false;
- }
- window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
- onScroll();
-})();
-</script>
-<script id="ks-lang-js">
-(function(){
-"use strict";
-var T={"ফ্রি ট্রায়ালের আবেদন চলছে": ["Free trial applications are open", "التسجيل في التجربة المجانية مفتوح"], "সেটআপ আমরাই করে দেব — আপনি শুধু ছবি আর দাম দিন": ["We set it up for you — just send photos and prices", "نُعدّ كل شيء عنك — أرسل الصور والأسعار فقط"], "আবেদন করুন →": ["Apply now →", "قدّم الآن ←"], "আপনার কাজে, আমাদের সহায়": ["Here to help with your work", "نساعدك في عملك"], "● অতি শীঘ্রই আসছে — ফ্রি ট্রায়ালের আবেদন চলছে": ["● Coming very soon — free trial applications are open", "● قادم قريبًا جدًا — التسجيل في التجربة المجانية مفتوح"], "কাস্টমার মেসেজ দিলেই উত্তর যাবে সঙ্গে সঙ্গে — ছবি, দাম, সাইজসহ অর্ডার পর্যন্ত। ফেসবুক, ইনস্টাগ্রাম, হোয়াটসঅ্যাপ — বিক্রেতার সব কাজ এক জায়গায়।": ["The moment a customer messages, the reply goes out instantly — photo, price, size, right through to the order. Facebook, Instagram, WhatsApp — all of a seller's work in one place.", "بمجرد أن يرسل العميل رسالة، يصله الرد فورًا — الصورة والسعر والمقاس حتى إتمام الطلب. فيسبوك وإنستغرام وواتساب — كل أعمال البائع في مكان واحد."], "কার্ড লাগবে না · আগে পরীক্ষা, পরে সিদ্ধান্ত": ["No card needed · Try first, decide later", "لا حاجة إلى بطاقة · جرّب أولًا ثم قرّر"], "ফ্রি শুরু করুন": ["Start free", "ابدأ مجانًا"], "এজেন্ট বানান": ["Build agent", "أنشئ وكيلك"], "শুরু করুন": ["Get started", "ابدأ الآن"], "ফ্রি ট্রায়ালের আবেদন করুন": ["Apply for the free trial", "قدّم للتجربة المجانية"], "এজেন্ট বানিয়ে দেখুন": ["Try building an agent", "جرّب إنشاء وكيل"], "নিজের এজেন্ট বানিয়ে দেখুন →": ["Try building your own agent →", "جرّب إنشاء وكيلك ←"], "আবেদন করুন": ["Apply now", "قدّم الآن"], "অপেক্ষা তালিকায় থাকুন": ["Join the waitlist", "انضم إلى قائمة الانتظار"], "ক্যাটাগরি দেখুন": ["See categories", "اطّلع على الفئات"], "আমাদের সম্পর্কে": ["About us", "من نحن"], "এজেন্ট ডেস্ক": ["Agent Desk", "مكتب الوكيل"], "কীভাবে কাজ করে": ["How it works", "كيف يعمل"], "খরচের হিসাব": ["Cost breakdown", "حساب التكلفة"], "ঝুঁকি ছাড়াই শুরু": ["Start with zero risk", "ابدأ دون أي مخاطرة"], "ড্যাশবোর্ড": ["Dashboard", "لوحة التحكم"], "তথ্য ও নিয়ন্ত্রণ": ["Data & control", "البيانات والتحكم"], "দাম": ["Pricing", "الأسعار"], "প্রশ্নোত্তর": ["FAQ", "الأسئلة الشائعة"], "স্মার্ট এজেন্টই সামলাবে": ["The smart agent handles it", "الوكيل الذكي يتولّى الأمر"], "লগইন": ["Log in", "تسجيل الدخول"], "সাইনআপ": ["Sign up", "إنشاء حساب"], "সার্ভিস ক্যাটাগরি": ["Service categories", "فئات الخدمات"], "সার্ভিস ব্যবসার জন্যও": ["For service businesses too", "لأعمال الخدمات أيضًا"], "সাহায্য": ["Help", "المساعدة"], "সেটআপ": ["Setup", "الإعداد"], "সার্ভিস": ["Services", "الخدمات"], "অ্যাকাউন্ট": ["Account", "الحساب"], "যোগাযোগ": ["Contact", "تواصل معنا"], "আপনার কাজে, আমাদের সহায়।": ["Here to help <span class=\"hl\">with your work.</span>", "نساعدك <span class=\"hl\">في عملك.</span>"], "আজই শুরু করুন": ["Start today", "ابدأ اليوم"], "আমাদের লক্ষ্য": ["Our goal", "هدفنا"], "আমাদের নীতি": ["Our principles", "مبادئنا"], "নিজের পেজের AI এজেন্ট বানান": ["Build an AI agent for your own page", "أنشئ وكيل ذكاء اصطناعي لصفحتك"], "১. এজেন্ট তৈরি করুন": ["1. Create your agent", "١. أنشئ وكيلك"], "২. পণ্য যোগ করুন": ["2. Add products", "٢. أضف المنتجات"], "আমার পণ্যের তালিকা": ["My product list", "قائمة منتجاتي"], "৩. টেস্ট চ্যাট — কাস্টমার সেজে পরীক্ষা করুন": ["3. Test chat — try it as a customer", "٣. محادثة تجريبية — جرّب بصفتك عميلًا"], "অর্ডারের তালিকা": ["Order list", "قائمة الطلبات"], "সব সার্ভিস এক জায়গায়": ["All services <span class=\"hl\">in one place</span>", "كل الخدمات <span class=\"hl\">في مكان واحد</span>"], "AI ইনবক্স এজেন্ট": ["AI inbox agent", "وكيل صندوق الوارد بالذكاء الاصطناعي"], "রিপ্লাই ও ক্যাপশন": ["Replies & captions", "الردود والتعليقات التوضيحية"], "ভিডিও প্যাক": ["Video pack", "حزمة الفيديو"], "ডিজাইন ও পেজ সাজানো": ["Design & page setup", "التصميم وإعداد الصفحة"], "সার্ভিস বুকিং": ["Service bookings", "حجوزات الخدمات"], "অর্ডার ও কুরিয়ার": ["Orders & courier", "الطلبات والتوصيل"], "আবার স্বাগতম": ["Welcome back", "مرحبًا بعودتك"], "মাসিক ফি নেই, ব্যবহার অনুযায়ী খরচ।": ["No monthly fee — <span class=\"hl\">pay for what you use.</span>", "لا رسوم شهرية — <span class=\"hl\">ادفع مقابل ما تستخدمه.</span>"], "পেমেন্ট বিকাশে": ["Payment via bKash", "الدفع عبر بكاش"], "আপনি ঘুমে, আপনার পেজ জেগে।": ["You sleep,<br><span class=\"hl\">your page stays awake.</span>", "أنت نائم،<br><span class=\"hl\">وصفحتك مستيقظة.</span>"], "একটা অর্ডার, সাত ধাপে শেষ": ["One order, done in seven steps", "طلب واحد، يكتمل في سبع خطوات"], "জটিল হলেও এজেন্টই উত্তর দেবে": ["Even when complex, the agent replies", "حتى في الأمور المعقّدة، الوكيل يردّ"], "সব চ্যাট, সব অর্ডার — এক পর্দায়": ["All chats, all orders — one screen", "كل المحادثات وكل الطلبات — في شاشة واحدة"], "সাধারণ কথায় শেখান এজেন্টকে": ["Teach your agent in plain words", "علّم وكيلك بكلمات بسيطة"], "শুধু পণ্য নয়, বুকিংও নেবে": ["Not just products — bookings too", "ليس المنتجات فقط — بل الحجوزات أيضًا"], "মডারেটর বনাম KajSohay এজেন্ট": ["Moderator vs KajSohay agent", "المشرف مقابل وكيل KajSohay"], "একজন মডারেটরের বেতনে কত কাস্টমার?": ["How many customers for one moderator's salary?", "كم عميلًا مقابل راتب مشرف واحد؟"], "মাসিক ফি নেই, যতটুকু ব্যবহার ততটুকু": ["No monthly fee — pay only for what you use", "لا رسوم شهرية — ادفع مقابل ما تستخدمه فقط"], "আগে পরীক্ষা, পরে পেমেন্ট": ["Try first, pay later", "جرّب أولًا، وادفع لاحقًا"], "আপনার তথ্য, আপনার হাতেই": ["Your data stays in your hands", "بياناتك تبقى في يدك"], "মাত্র ১০ মিনিটে লাইভ": ["Live in just 10 minutes", "انطلق خلال عشر دقائق فقط"], "সাধারণ প্রশ্ন": ["Common questions", "الأسئلة الشائعة"], "আজই অপেক্ষা তালিকায় নাম লিখুন": ["Join the waitlist today", "انضم إلى قائمة الانتظار اليوم"], "ফেসবুক মেসেঞ্জার": ["Facebook Messenger", "فيسبوك ماسنجر"], "ইনস্টাগ্রাম": ["Instagram", "إنستغرام"], "📥 এক ইনবক্স": ["📥 One inbox", "📥 صندوق وارد واحد"], "🧾 অর্ডার তালিকা": ["🧾 Order list", "🧾 قائمة الطلبات"], "👥 কাস্টমার ইতিহাস": ["👥 Customer history", "👥 سجل العملاء"], "📊 হিসাব ও রিপোর্ট": ["📊 Accounts & reports", "📊 الحسابات والتقارير"], "🎓 কোচিং ও কোর্স": ["🎓 Coaching & courses", "🎓 التدريب والدورات"], "🏥 ক্লিনিক ও সেবা": ["🏥 Clinics & care", "🏥 العيادات والرعاية"], "✂️ সেলুন ও স্টুডিও": ["✂️ Salons & studios", "✂️ الصالونات والاستوديوهات"], "মানুষ মডারেটর": ["Human moderator", "المشرف البشري"], "KajSohay এজেন্ট": ["KajSohay agent", "وكيل KajSohay"], "ফ্রি ট্রায়াল": ["Free trial", "التجربة المجانية"], "🧾 পেমেন্ট নিশ্চিতকরণ": ["🧾 Payment confirmation", "🧾 تأكيد الدفع"], "🆓 ফ্রি ট্রায়াল": ["🆓 Free trial", "🆓 التجربة المجانية"], "🚫 বাধ্যবাধকতা নেই": ["🚫 No obligation", "🚫 دون أي التزام"], "🤝 নিজেরাই পাশে আছি": ["🤝 We stand beside you", "🤝 نحن إلى جانبك"]},NAV={"index.html": ["Home", "الرئيسية"], "categories.html": ["Categories", "الفئات"], "pricing.html": ["Pricing", "الأسعار"], "agent.html": ["Build Agent", "أنشئ وكيلك"], "help.html": ["Help", "المساعدة"], "about.html": ["About Us", "من نحن"], "login.html": ["Log In", "تسجيل الدخول"], "signup.html": ["Start Free", "ابدأ مجانًا"]},TITLES={"index.html": ["KajSohay — All of a seller's work, in one place", "KajSohay — كل أعمال البائع في مكان واحد"], "categories.html": ["KajSohay — Service categories", "KajSohay — فئات الخدمات"], "pricing.html": ["KajSohay — Pricing", "KajSohay — الأسعار"], "agent.html": ["KajSohay — Build your agent", "KajSohay — أنشئ وكيلك"], "help.html": ["KajSohay — Help & FAQ", "KajSohay — المساعدة والأسئلة الشائعة"], "about.html": ["KajSohay — About us", "KajSohay — من نحن"], "login.html": ["KajSohay — Log in", "KajSohay — تسجيل الدخول"], "signup.html": ["KajSohay — Start free", "KajSohay — ابدأ مجانًا"]};
-var page=(location.pathname.split('/').pop()||'index.html');
-if(!TITLES[page])page='index.html';
-var origTitle=document.title;
-function norm(s){return (s||'').replace(/\s+/g,' ').trim();}
-var items=[];
-function add(el,tr){if(el&&tr)items.push({el:el,orig:el.innerHTML,en:tr[0],ar:tr[1]});}
-/* nav + header actions, keyed by href so duplicates (desktop/mobile) both switch */
-document.querySelectorAll('nav.ks-nav a,.ks-login,.ks-cta').forEach(function(a){
-  var href=(a.getAttribute('href')||'').split('/').pop().split('#')[0];
-  var tr=NAV[href]; if(!tr)return;
-  if(a.classList.contains('ks-cta'))tr=[tr[0]+' <span>\u2192</span>',tr[1]+' <span>\u2190</span>'];
-  else if(a.classList.contains('ks-mcta'))tr=[tr[0]+' \u2192',tr[1]+' \u2190'];
-  add(a,tr);
-});
-/* announcement strip (keep the live dot) */
-var live=document.querySelector('.ks-live');
-if(live&&T[norm(live.textContent)]){var lt=T[norm(live.textContent)];
-  add(live,['<i></i>'+lt[0],'<i></i>'+lt[1]]);}
-/* headings, kickers, hero text, buttons, footer headings — keyed by Bengali text */
-document.querySelectorAll('h1,h2,h3,h4,.kicker,.ks-top-mid,.ks-word small,.badge,.lead,.note,a.btn,.ks-top a').forEach(function(el){
-  add(el,T[norm(el.textContent)]);
-});
-/* build the toggle: Bangla first (default), then English, then Arabic */
-var box=document.createElement('div');
-box.className='ks-lang';box.setAttribute('role','group');box.setAttribute('aria-label','ভাষা / Language / اللغة');
-box.innerHTML='<button type="button" class="ks-lang-cur">বাংলা ▾</button><div class="ks-lang-menu" hidden><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">عربي</button></div>';box.style.position='relative';var cur=box.querySelector('.ks-lang-cur'),menu=box.querySelector('.ks-lang-menu');menu.style.cssText='position:absolute;top:110%;right:0;background:#064E3B;border-radius:12px;padding:6px;display:none;flex-direction:column;z-index:99';cur.onclick=function(){menu.style.display=menu.style.display==='flex'?'none':'flex'};
-var actions=document.querySelector('.ks-actions');
-if(actions)actions.insertBefore(box,actions.firstChild);
-function apply(lang){
-  if(lang!=='en'&&lang!=='ar')lang='bn';
-  var root=document.documentElement;
-  root.lang=lang; root.dir=(lang==='ar')?'rtl':'ltr';
-  items.forEach(function(it){it.el.innerHTML=(lang==='bn')?it.orig:it[lang];});
-  document.title=(lang==='bn')?origTitle:TITLES[page][lang==='en'?0:1];
-  box.querySelectorAll('button').forEach(function(b){
-    var on=b.getAttribute('data-lang')===lang;
-    if(on&&cur)cur.textContent=b.textContent+' ▾';
-  });
-  try{localStorage.setItem('ks-lang',lang);}catch(e){}
-}
-box.addEventListener('click',function(e){
-  var b=e.target.closest('button[data-lang]'); if(b){apply(b.getAttribute('data-lang'));menu.style.display='none';}
-});
-var saved='bn';
-try{saved=localStorage.getItem('ks-lang')||'bn';}catch(e){}
-apply(saved);
-})();
-</script>
-<script>setInterval(()=>{document.querySelectorAll('.phone .msg,.phone .prod,.teach .you,.teach .ai').forEach(e=>{e.style.animationPlayState='running'})},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)document.querySelectorAll('.phone .msg,.phone .prod').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''})});</script><script data-goatcounter="https://kajsohay.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+document.querySelectorAll('.faqpill').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;const was=a.classList.contains('open');document.querySelectorAll('.faqans').forEach(x=>x.classList.remove('open'));if(!was)a.classList.add('open')});
+</script><div id="livechat" style="display:none;position:fixed;right:22px;bottom:92px;z-index:10;width:min(380px,90vw);flex-direction:column;background:rgba(255,255,255,.75);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 34px 90px rgba(0,0,0,.22);padding:22px">
+<div class="ph-head"><img src="logo-black.png"><div><b>KajSohay</b><small>এখন সক্রিয় আছে</small></div>
+<button onclick="document.getElementById('livechat').style.display='none'" style="margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer">✕</button></div>
+<div class="bubble agent" style="margin-top:16px">আসসালামু আলাইকুম। KajSohay সম্পর্কে যা জানতে চান, জিজ্ঞেস করুন।</div>
+<div class="ph-input" style="margin-top:14px">মেসেজ লিখুন…</div>
+</div>
 </body></html>
