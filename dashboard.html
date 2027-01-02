@@ -56,7 +56,7 @@ body.dark .ks-remember .ks-box{background:rgba(255,255,255,.1);border-color:rgba
 <div id="app" style="display:none"><div class="row" style="justify-content:space-between"><h2 id="hello"></h2><button class="btn ghost" onclick="logout()">লগআউট</button></div>
 <h2 style="margin-top:26px">আমার দোকান</h2><div class="grid" id="stores"></div>
 <div class="grid2" style="margin-top:26px">
-<div class="card"><h2>নতুন দোকান বানান</h2><label>দোকানের নাম</label><input id="sname"><label>ঠিকানা (ইংরেজিতে, যেমন rahim-fashion)</label><input id="sslug"><label>ক্যাটাগরি</label><select id="scat"><option>general</option><option>fashion</option><option>food</option><option>service</option><option>digital</option></select><label>থিম বাছুন — কার্ডে চাপলেই নির্বাচিত হবে</label><div class="ks-themes" id="themePick" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));max-height:520px;overflow:auto;padding:4px"></div><p id="themeSel" style="font-weight:800;color:#067a37;margin-top:10px"></p><select id="stheme" style="display:none"><option>Noir Atelier</option><option>Velvet Glow</option><option>Saffron Table</option><option>Azure Clinic</option><option>Verdant Market</option><option>Oud Royale</option><option>Arena Pulse</option><option>Maison Noir</option><option>Lumière Skin</option><option>Nova Circuit</option><option>Casa Serene</option><option>Scholar Pro</option></select><p style="margin-top:16px"><button class="btn green" onclick="createStore()">দোকান চালু করুন</button></p><div id="storeOut"></div></div>
+<div class="card"><h2>নতুন দোকান বানান</h2><label>দোকানের নাম</label><input id="sname"><label>ঠিকানা (ইংরেজিতে, যেমন rahim-fashion)</label><input id="sslug"><label>ক্যাটাগরি</label><select id="scat"><option>general</option><option>fashion</option><option>food</option><option>service</option><option>digital</option></select><label>থিম বাছুন — কার্ডে চাপলেই নির্বাচিত হবে</label><div class="ks-themes" id="themePick" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));max-height:640px;overflow:auto;padding:4px"></div><p id="themeSel" style="font-weight:800;color:#067a37;margin-top:10px"></p><select id="stheme" style="display:none"><option>Noir Atelier</option><option>Velvet Glow</option><option>Saffron Table</option><option>Azure Clinic</option><option>Verdant Market</option><option>Oud Royale</option><option>Arena Pulse</option><option>Maison Noir</option><option>Lumière Skin</option><option>Nova Circuit</option><option>Casa Serene</option><option>Scholar Pro</option></select><p style="margin-top:16px"><button class="btn green" onclick="createStore()">দোকান চালু করুন</button></p><div id="storeOut"></div></div>
 <div class="card"><h2>পণ্য যোগ করুন</h2><label>দোকান</label><select id="pstore"></select><label>পণ্যের নাম</label><input id="pname"><label>দাম (টাকা)</label><input id="pprice" type="number" min="1"><label>সাইজ (কমা দিয়ে, যেমন M,L,XL)</label><input id="psizes"><label>পণ্যের ছবি</label><div class="imgup" id="imgUp" onclick="document.getElementById('pfile').click()"><b>📷 ছবি আপলোড করুন</b><br><small>ফোন/কম্পিউটার থেকে সরাসরি ছবি বাছুন — নিজে থেকে ছোট করে সেভ হবে</small><img id="pimgPrev" alt="পণ্যের ছবির প্রিভিউ"></div><input id="pfile" type="file" accept="image/*" style="display:none" onchange="pickImage(this)"><label>অথবা ছবির লিংক</label><input id="pimg" placeholder="https://…" oninput="previewLink()"><label>স্টক</label><input id="pstock" type="number" value="99"><p style="margin-top:16px"><button class="btn green" onclick="addProduct()">পণ্য যোগ করুন</button></p></div>
 <div class="card" id="domain"><h2>নিজের ডোমেইন যুক্ত করুন</h2><p class="sub">ধাপ: ১) নিজে ডোমেইন কিনুন ২) এখানে ডোমেইন লিখে যুক্ত করুন ৩) দেখানো DNS (CNAME) রেকর্ড আপনার ডোমেইনের সেটিংসে বসান ৪) কিছুক্ষণ পর ডোমেইন সার্চ করলেই আপনার দোকান খুলবে। ফ্রি ঠিকানা: ব্যবসারনাম.kajsohay.com (kajsohay.com চালুর পর)।</p><p class="sub">ডোমেইন আমরা বিক্রি করি না — আপনি কিনে এনে এখানে যুক্ত করুন।</p><label>দোকান</label><select id="dstore"></select><label>ডোমেইন</label><input id="domain" placeholder="yourshop.com"><p style="margin-top:16px"><button class="btn" onclick="connectDomain()">যুক্ত করুন</button></p><div id="domainOut"></div></div>
 <div class="card"><h2>সার্ভিসের আবেদন</h2><label>সার্ভিস</label><select id="service"><option value="website">ওয়েবসাইট</option><option value="agent">AI এজেন্ট</option><option value="video">ভিডিও</option><option value="post">পোস্ট/ক্যাপশন</option><option value="domain">ডোমেইন যুক্ত করা</option></select><label>বিস্তারিত</label><textarea id="details" rows="3"></textarea><p style="margin-top:16px"><button class="btn" onclick="serviceReq()">আবেদন পাঠান</button></p></div></div>
@@ -83,7 +83,7 @@ el('tabLogin').classList.toggle('on',m==='login');el('tabSignup').classList.togg
 el('nameRow').style.display=m==='signup'?'block':'none';
 el('authBtn').textContent=m==='signup'?'অ্যাকাউন্ট খুলুন':'লগইন করুন';
 el('password').autocomplete=m==='signup'?'new-password':'current-password';
-el('password').placeholder=m==='signup'?'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)':'পাসওয়ার্ড';
+el('password').placeholder=m==='signup'?'পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)':'পাসওয়ার্ড';
 el('authSwitch').innerHTML=m==='signup'
 ?'আগে অ্যাকাউন্ট খুলেছেন? <a href="#" onclick="mode(\'login\');return false" style="color:#0a0f0c;font-weight:800">লগইন করুন</a>'
 :'আগে অ্যাকাউন্ট খোলেননি? <a href="#" onclick="mode(\'signup\');return false" style="color:#0a0f0c;font-weight:800">নতুন অ্যাকাউন্ট খুলুন</a>';
@@ -91,7 +91,7 @@ try{history.replaceState(null,'','dashboard.html?mode='+m)}catch(e){}}
 async function auth(){const nm=el('name').value.trim(),id=el('identity').value.trim(),pw=el('password').value,btn=el('authBtn');
 if(m==='signup'&&!nm)return show('msg','আপনার নাম দিন।',false);
 if(!id)return show('msg','ইমেইল / মোবাইল নম্বর দিন।',false);
-if(m==='signup'&&pw.length<6)return show('msg','পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।',false);
+if(m==='signup'&&pw.length<8)return show('msg','পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।',false);
 if(m==='login'&&!pw)return show('msg','পাসওয়ার্ড দিন।',false);
 btn.disabled=true;btn.textContent='অপেক্ষা করুন…';
 try{const d=await api(m==='signup'?'/api/signup':'/api/login',{method:'POST',body:JSON.stringify({name:nm,identity:id,password:pw})});
@@ -129,25 +129,34 @@ async function serviceReq(){try{await api('/api/services/request',{method:'POST'
 ['name','identity','password'].forEach(i=>el(i).addEventListener('keydown',e=>{if(e.key==='Enter')auth()}));
 
 const KS_THEMES=[
-{name:'Noir Atelier',bn:'পোশাক ও ফ্যাশন',primary:'#111111',accent:'#c8a24a',bg:'#f6f3ec',ink:'#141414',card:'#ffffff',font:"Georgia,serif",radius:'6px',icon:'👕',sample:'কালো পাঞ্জাবি',price:'১,২৫০'},
-{name:'Velvet Glow',bn:'সেলুন ও বিউটি',primary:'#7c3aed',accent:'#f0abfc',bg:'#faf5ff',ink:'#2e1065',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'24px',icon:'💇',sample:'হেয়ার স্পা',price:'৮০০'},
-{name:'Saffron Table',bn:'খাবার ও রেস্টুরেন্ট',primary:'#e11d48',accent:'#f59e0b',bg:'#fff7ed',ink:'#431407',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'18px',icon:'🍔',sample:'চিকেন বার্গার',price:'২৫০'},
-{name:'Azure Clinic',bn:'ক্লিনিক ও স্বাস্থ্য',primary:'#2563eb',accent:'#38bdf8',bg:'#eff6ff',ink:'#172554',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'16px',icon:'🩺',sample:'ডাক্তার পরামর্শ',price:'৫০০'},
-{name:'Verdant Market',bn:'মুদি ও গ্রোসারি',primary:'#00a846',accent:'#84cc16',bg:'#f0fdf4',ink:'#052e16',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'20px',icon:'🥦',sample:'তাজা সবজি বাস্কেট',price:'৪৫০'},
-{name:'Oud Royale',bn:'পারফিউম ও লাক্সারি',primary:'#92400e',accent:'#d4af37',bg:'#1c1410',ink:'#f5e9d5',card:'#2a1e16',font:"Georgia,serif",radius:'10px',icon:'🪔',sample:'উদ আতর ১২ml',price:'৯৫০'},
-{name:'Arena Pulse',bn:'খেলাধুলা ও ফিটনেস',primary:'#0f766e',accent:'#a3e635',bg:'#0b1514',ink:'#ecfdf5',card:'#12211f',font:"'Hind Siliguri',sans-serif",radius:'14px',icon:'🏋️',sample:'জিম মেম্বারশিপ',price:'১,৫০০'},
-{name:'Maison Noir',bn:'প্রিমিয়াম ডার্ক',primary:'#000000',accent:'#ffffff',bg:'#0a0a0a',ink:'#ffffff',card:'#171717',font:"Georgia,serif",radius:'4px',icon:'🖤',sample:'প্রিমিয়াম ব্লেজার',price:'৩,৯৫০'},
-{name:'Lumière Skin',bn:'স্কিনকেয়ার',primary:'#db2777',accent:'#fbcfe8',bg:'#fdf2f8',ink:'#500724',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'28px',icon:'✨',sample:'গ্লো সিরাম',price:'৬৫০'},
-{name:'Nova Circuit',bn:'গ্যাজেট ও ইলেকট্রনিক্স',primary:'#1d4ed8',accent:'#22d3ee',bg:'#020617',ink:'#e0f2fe',card:'#0f172a',font:"'Hind Siliguri',sans-serif",radius:'12px',icon:'🎧',sample:'ওয়্যারলেস ইয়ারবাড',price:'১,৪৫০'},
-{name:'Casa Serene',bn:'হোম ও লিভিং',primary:'#b45309',accent:'#fcd34d',bg:'#fffbeb',ink:'#451a03',card:'#ffffff',font:"Georgia,serif",radius:'22px',icon:'🛋️',sample:'কটন বেডশিট',price:'১,১৫০'},
-{name:'Scholar Pro',bn:'কোর্স ও ডিজিটাল',primary:'#065f46',accent:'#facc15',bg:'#ecfdf5',ink:'#022c22',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'16px',icon:'🎓',sample:'অনলাইন কোর্স',price:'৯৯৯'}];
-function ksThemeCard(t,i,sel,onclick){return `<button type="button" class="ks-theme ${sel?'sel':''}" data-theme="${t.name}" onclick="${onclick}(${i})" aria-pressed="${sel?'true':'false'}">
-<span class="ks-mini" style="background:${t.bg};color:${t.ink};font-family:${t.font};border-radius:${t.radius}">
-<span class="ks-mini-bar" style="background:${t.primary};color:#fff"><b>${t.icon} আমার দোকান</b><i style="background:${t.accent}"></i></span>
-<span class="ks-mini-hero" style="color:${t.ink}"><b>${t.bn}</b><small>সেরা পণ্য, সহজ অর্ডার</small></span>
-<span class="ks-mini-prod" style="background:${t.card};border-radius:${t.radius}"><em>${t.icon}</em><span><b>${t.sample}</b><small style="color:${t.primary}">৳${t.price}</small></span><u style="background:${t.primary}">অর্ডার</u></span>
-<span class="ks-mini-prod" style="background:${t.card};border-radius:${t.radius}"><em>⭐</em><span><b>জনপ্রিয় পণ্য</b><small style="color:${t.primary}">৳৫৫০</small></span><u style="background:${t.primary}">অর্ডার</u></span>
-</span><span class="ks-theme-meta"><b>${t.name}</b><small>${t.bn}</small><strong>${sel?'✓ নির্বাচিত':'এই থিম ব্যবহার করুন →'}</strong></span></button>`}
+{name:'Noir Atelier',bn:'পোশাক ও ফ্যাশন',fam:'editorial',primary:'#141414',accent:'#c8a24a',bg:'#f5f1e8',ink:'#171512',card:'#fffdf8',font:"Georgia,'Hind Siliguri',serif",radius:'6px',icon:'👕',sample:'কালো পাঞ্জাবি',price:'১,২৫০',hero:'নতুন কালেকশন',sub:'প্রিমিয়াম কাপড়, নিখুঁত ফিট — প্রতিদিনের স্টাইলের জন্য।',ann:'সারাদেশে ক্যাশ অন ডেলিভারি',cats:['পাঞ্জাবি','টি-শার্ট','জিন্স','জ্যাকেট'],grad:'linear-gradient(120deg,#191713,#3a3122 58%,#c8a24a)',items:[['👕','কালো পাঞ্জাবি','১,২৫০','১,৫৫০','৪.৯'],['👖','স্লিম জিন্স','৯৯০','১,২৫০','৪.৮'],['🧥','ডেনিম জ্যাকেট','১,৮৫০','২,২০০','৫.০'],['👔','অক্সফোর্ড শার্ট','৮৫০','১,০৫০','৪.৭']]},
+{name:'Velvet Glow',bn:'সেলুন ও বিউটি',fam:'beauty',primary:'#7c3aed',accent:'#f0abfc',bg:'#fbf7ff',ink:'#33145e',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'26px',icon:'💇',sample:'হেয়ার স্পা',price:'৮০০',hero:'নিজেকে সাজান, ঝলমলে হোন',sub:'হেয়ার, স্কিন আর মেকআপ — বুকিং করুন এক ক্লিকে।',ann:'আজ বুকিংয়ে বিশেষ অফার',cats:['হেয়ার','স্কিন','মেকআপ','ব্রাইডাল'],grad:'linear-gradient(125deg,#7c3aed,#c026d3 55%,#f0abfc)',items:[['💇','হেয়ার স্পা','৮০০','১,০০০','৫.০'],['💅','ম্যানিকিউর','৫৫০','৭০০','৪.৯'],['✨','ফেসিয়াল গ্লো','১,২০০','১,৫০০','৪.৯'],['💄','পার্টি মেকআপ','১,৫০০','১,৯০০','৪.৮']]},
+{name:'Saffron Table',bn:'খাবার ও রেস্টুরেন্ট',fam:'food',primary:'#dc2626',accent:'#f59e0b',bg:'#fff8ef',ink:'#431407',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'20px',icon:'🍔',sample:'চিকেন বার্গার',price:'২৫০',hero:'গরম খাবার, দরজায় পৌঁছে যাবে',sub:'তাজা রান্না প্রতিদিন — অর্ডার করুন, আমরা পৌঁছে দেব।',ann:'ঢাকায় দ্রুত ডেলিভারি',cats:['বার্গার','পিৎজা','বিরিয়ানি','ডেজার্ট'],grad:'linear-gradient(125deg,#991b1b,#dc2626 45%,#f59e0b)',items:[['🍔','চিকেন বার্গার','২৫০','৩২০','৪.৯'],['🍕','চিজ পিৎজা','৫৫০','৬৯০','৪.৮'],['🍛','চিকেন বিরিয়ানি','৩২০','৩৯০','৫.০'],['🍰','চিজকেক','২৮০','৩৫০','৪.৭']]},
+{name:'Azure Clinic',bn:'ক্লিনিক ও স্বাস্থ্য',fam:'clinic',primary:'#2563eb',accent:'#38bdf8',bg:'#f2f8ff',ink:'#14264d',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'18px',icon:'🩺',sample:'ডাক্তার পরামর্শ',price:'৫০০',hero:'যত্নে থাকুন, সুস্থ থাকুন',sub:'অভিজ্ঞ ডাক্তারের পরামর্শ ও সেবা — সময় বুক করুন সহজে।',ann:'প্রতিদিন সকাল ৯টা — রাত ১০টা',cats:['পরামর্শ','টেস্ট','ফার্মেসি','হোম কেয়ার'],grad:'linear-gradient(125deg,#1e40af,#2563eb 55%,#38bdf8)',items:[['🩺','ডাক্তার পরামর্শ','৫০০','৭০০','৫.০'],['🧪','ব্লাড টেস্ট','৪৫০','৬০০','৪.৯'],['💊','মেডিসিন ডেলিভারি','৯৯','১৫০','৪.৮'],['🏠','হোম ভিজিট','৮০০','১,০০০','৪.৯']]},
+{name:'Verdant Market',bn:'মুদি ও গ্রোসারি',fam:'grocery',primary:'#15803d',accent:'#84cc16',bg:'#f4fbf2',ink:'#12351c',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'18px',icon:'🥦',sample:'তাজা সবজি বাস্কেট',price:'৪৫০',hero:'তাজা বাজার, প্রতিদিনের দামে',sub:'সবজি, চাল, ডাল, তেল — মাসের বাজার এক অর্ডারে।',ann:'৫০০ টাকার অর্ডারে ডেলিভারি সাশ্রয়',cats:['সবজি','চাল-ডাল','তেল','ফল'],grad:'linear-gradient(125deg,#14532d,#15803d 55%,#84cc16)',items:[['🥦','সবজি বাস্কেট','৪৫০','৫৫০','৪.৯'],['🍚','মিনিকেট চাল ৫কেজি','৩৬০','৪১০','৪.৮'],['🫒','সরিষার তেল ১লি','৩২০','৩৮০','৫.০'],['🥭','আম্রপালি আম','২৯০','৩৫০','৪.৭']]},
+{name:'Oud Royale',bn:'পারফিউম ও লাক্সারি',fam:'luxury',primary:'#b45309',accent:'#d4af37',bg:'#17100b',ink:'#f6ead2',card:'#241a12',font:"Georgia,'Hind Siliguri',serif",radius:'10px',icon:'🪔',sample:'উদ আতর ১২ml',price:'৯৫০',hero:'সুগন্ধে রাজকীয় ছোঁয়া',sub:'খাঁটি উদ ও প্রিমিয়াম আতর — সারাদিন স্থায়ী সুবাস।',ann:'প্রিমিয়াম গিফট প্যাকেজিং ফ্রি',cats:['উদ','আতর','পারফিউম','গিফট সেট'],grad:'linear-gradient(125deg,#17100b,#4a2c14 55%,#b45309)',items:[['🪔','উদ আতর ১২ml','৯৫০','১,২৫০','৫.০'],['🌹','রোজ আতর','৬৫০','৮৫০','৪.৯'],['✨','মুস্ক পারফিউম','১,৪৫০','১,৮৫০','৪.৯'],['🎁','গিফট সেট','১,৯৫০','২,৫০০','৫.০']]},
+{name:'Arena Pulse',bn:'খেলাধুলা ও ফিটনেস',fam:'sport',primary:'#0f766e',accent:'#a3e635',bg:'#081312',ink:'#ecfdf5',card:'#10201d',font:"'Hind Siliguri',sans-serif",radius:'14px',icon:'🏋️',sample:'জিম মেম্বারশিপ',price:'১,৫০০',hero:'শক্তি গড়ুন, প্রতিদিন',sub:'জিম, গিয়ার আর সাপ্লিমেন্ট — ফিটনেসের সব এক জায়গায়।',ann:'নতুন মেম্বারদের জন্য বিশেষ অফার',cats:['মেম্বারশিপ','গিয়ার','সাপ্লিমেন্ট','পোশাক'],grad:'linear-gradient(125deg,#04201c,#0f766e 55%,#65a30d)',items:[['🏋️','জিম মেম্বারশিপ','১,৫০০','২,০০০','৪.৯'],['🧤','ট্রেনিং গ্লাভস','৪৫০','৬০০','৪.৮'],['🥤','প্রোটিন শেক','১,৮৫০','২,২০০','৪.৯'],['👟','রানিং শু','২,৪৫০','৩,১০০','৫.০']]},
+{name:'Maison Noir',bn:'প্রিমিয়াম ডার্ক',fam:'editorial',primary:'#0a0a0a',accent:'#e7e5e4',bg:'#0b0b0b',ink:'#f5f5f4',card:'#171717',font:"Georgia,'Hind Siliguri',serif",radius:'4px',icon:'🖤',sample:'প্রিমিয়াম ব্লেজার',price:'৩,৯৫০',hero:'নীরব বিলাসিতা',sub:'সীমিত কালেকশন — যারা আলাদা, তাদের জন্য।',ann:'লিমিটেড কালেকশন এখন লাইভ',cats:['ব্লেজার','শার্ট','ঘড়ি','চামড়া'],grad:'linear-gradient(125deg,#000,#262626 60%,#57534e)',items:[['🧥','প্রিমিয়াম ব্লেজার','৩,৯৫০','৪,৯৫০','৫.০'],['👔','সিল্ক শার্ট','১,৬৫০','২,১০০','৪.৯'],['⌚','ক্লাসিক ঘড়ি','৪,৫০০','৫,৯০০','৫.০'],['👜','লেদার ব্যাগ','২,৮৫০','৩,৬০০','৪.৮']]},
+{name:'Lumière Skin',bn:'স্কিনকেয়ার',fam:'beauty',primary:'#db2777',accent:'#f9a8d4',bg:'#fff7fa',ink:'#57102e',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'28px',icon:'✨',sample:'গ্লো সিরাম',price:'৬৫০',hero:'ত্বকে প্রাকৃতিক উজ্জ্বলতা',sub:'ডার্মাটোলজিস্ট-বান্ধব ফর্মুলা, সব ত্বকের জন্য।',ann:'কম্বো কিনলেই বাড়তি সাশ্রয়',cats:['সিরাম','ময়েশ্চারাইজার','সানস্ক্রিন','ক্লিনজার'],grad:'linear-gradient(125deg,#9d174d,#db2777 55%,#f9a8d4)',items:[['✨','গ্লো সিরাম','৬৫০','৮৫০','৪.৯'],['🧴','ময়েশ্চারাইজার','৪৯০','৬২০','৪.৮'],['☀️','সানস্ক্রিন SPF50','৫৫০','৭০০','৫.০'],['🫧','জেন্টল ক্লিনজার','৩৯০','৪৯০','৪.৭']]},
+{name:'Nova Circuit',bn:'গ্যাজেট ও ইলেকট্রনিক্স',fam:'tech',primary:'#2563eb',accent:'#22d3ee',bg:'#050b1d',ink:'#e6f2ff',card:'#0c1730',font:"'Hind Siliguri',sans-serif",radius:'16px',icon:'🎧',sample:'ওয়্যারলেস ইয়ারবাড',price:'১,৪৫০',hero:'ভবিষ্যতের গ্যাজেট আজই',sub:'অরিজিনাল গ্যাজেট, ওয়ারেন্টিসহ — সারাদেশে ডেলিভারি।',ann:'অফিসিয়াল ওয়ারেন্টি সব পণ্যে',cats:['অডিও','স্মার্টওয়াচ','চার্জার','কীবোর্ড'],grad:'linear-gradient(125deg,#020617,#1d4ed8 58%,#0891b2)',items:[['🎧','ওয়্যারলেস ইয়ারবাড','১,৪৫০','১,৯৫০','৪.৯'],['⌚','স্মার্টওয়াচ','২,৯৫০','৩,৮৫০','৪.৮'],['🔋','পাওয়ার ব্যাংক','১,২৫০','১,৬৫০','৪.৯'],['⌨️','মেকানিক্যাল কীবোর্ড','৩,৪৫০','৪,২৫০','৫.০']]},
+{name:'Casa Serene',bn:'হোম ও লিভিং',fam:'home',primary:'#b45309',accent:'#fbbf24',bg:'#fffaf1',ink:'#472a10',card:'#ffffff',font:"Georgia,'Hind Siliguri',serif",radius:'22px',icon:'🛋️',sample:'কটন বেডশিট',price:'১,১৫০',hero:'ঘর হোক শান্তির ঠিকানা',sub:'নরম কাপড়, উষ্ণ রঙ — ঘরের প্রতিটি কোণের জন্য।',ann:'সেট কিনলে ডেলিভারি সাশ্রয়',cats:['বেডিং','পর্দা','ডেকর','রান্নাঘর'],grad:'linear-gradient(125deg,#78350f,#b45309 55%,#f59e0b)',items:[['🛏️','কটন বেডশিট','১,১৫০','১,৪৫০','৪.৯'],['🛋️','কুশন সেট','৬৫০','৮৫০','৪.৮'],['🪔','টেবিল ল্যাম্প','৯৫০','১,২৫০','৫.০'],['🍽️','ডিনার সেট','২,৪৫০','৩,১০০','৪.৭']]},
+{name:'Scholar Pro',bn:'কোর্স ও ডিজিটাল',fam:'course',primary:'#047857',accent:'#facc15',bg:'#f3fbf6',ink:'#0b3527',card:'#ffffff',font:"'Hind Siliguri',sans-serif",radius:'18px',icon:'🎓',sample:'অনলাইন কোর্স',price:'৯৯৯',hero:'শিখুন, এগিয়ে যান',sub:'লাইভ ক্লাস, রেকর্ডিং আর সার্টিফিকেট — নিজের গতিতে।',ann:'নতুন ব্যাচে ভর্তি চলছে',cats:['ফ্রিল্যান্সিং','ডিজাইন','প্রোগ্রামিং','ভাষা'],grad:'linear-gradient(125deg,#022c22,#047857 58%,#65a30d)',items:[['🎓','ফ্রিল্যান্সিং কোর্স','৯৯৯','১,৯৯৯','৫.০'],['🎨','ডিজাইন মাস্টারক্লাস','১,৪৯৯','২,৪৯৯','৪.৯'],['💻','ওয়েব ডেভেলপমেন্ট','১,৯৯৯','৩,৪৯৯','৪.৯'],['🗣️','ইংরেজি স্পোকেন','৭৯৯','১,৪৯৯','৪.৮']]}];
+function ksOff(p,o){const n=s=>parseFloat(String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/,/g,''));const a=n(p),b=n(o);return b>a?Math.round((1-a/b)*100):0}
+function ksMiniProd(t,it){return `<span class="ks-mp"><span class="ks-mp-media" style="background:${t.grad}"><i>${it[0]}</i><em>-${ksOff(it[2],it[3])}%</em><u>♡</u></span><span class="ks-mp-body"><b>${it[1]}</b><small class="ks-stars">★★★★★ <span>${it[4]}</span></small><span class="ks-mp-price"><strong>৳${it[2]}</strong><s>৳${it[3]}</s></span><u class="ks-mp-add">কার্টে যোগ করুন</u></span></span>`}
+function ksOff(p,o){const n=s=>parseFloat(String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/,/g,''));const a=n(p),b=n(o);return b>a?Math.round((1-a/b)*100):0}
+function ksMiniProd(t,it){return `<span class="ks-mp"><span class="ks-mp-media" style="background:${t.grad}"><i>${it[0]}</i><em>-${ksOff(it[2],it[3])}%</em><u>♡</u></span><span class="ks-mp-body"><b>${it[1]}</b><small class="ks-stars">★★★★★ <span>${it[4]}</span></small><span class="ks-mp-price"><strong>৳${it[2]}</strong><s>৳${it[3]}</s></span><u class="ks-mp-add">কার্টে যোগ করুন</u></span></span>`}
+function ksThemeCard(t,i,sel,onclick){return `<button type="button" class="ks-theme ${sel?'sel':''}" data-theme="${t.name}" onclick="${onclick}(${i})" aria-pressed="${sel?'true':'false'}" aria-label="${t.name} থিম বাছুন">
+<span class="ks-site ks-fam-${t.fam}" style="--tp:${t.primary};--ta:${t.accent};--tbg:${t.bg};--tink:${t.ink};--tcard:${t.card};--trad:${t.radius};background:${t.bg};color:${t.ink};font-family:${t.font}">
+<span class="ks-browser"><i></i><i></i><i></i><u>আমারদোকান.kajsohay.com</u></span>
+<span class="ks-announce">${t.ann}</span>
+<span class="ks-sitenav"><b><em>${t.icon}</em>আমার দোকান</b><span class="ks-navlinks">হোম&nbsp;&nbsp;পণ্য&nbsp;&nbsp;অফার</span><span class="ks-navicons">⌕&nbsp;♡&nbsp;<i>🛒<sup>২</sup></i></span></span>
+<span class="ks-hero" style="background:${t.grad}"><span class="ks-hero-copy"><small>${t.bn}</small><b>${t.hero}</b><span>${t.sub}</span><u>এখনই কিনুন →</u></span><span class="ks-hero-visual"><i>${t.icon}</i><em>★ ${t.items[0][4]} ক্রেতার পছন্দ</em></span></span>
+<span class="ks-chips">${t.cats.map((c,j)=>`<i class="${j===0?'on':''}">${c}</i>`).join('')}</span>
+<span class="ks-sec-head"><b>জনপ্রিয় পণ্য</b><small>সব দেখুন →</small></span>
+<span class="ks-mgrid">${t.items.map(it=>ksMiniProd(t,it)).join('')}</span>
+<span class="ks-featured"><b>⭐ সেরা অফার</b><span>${t.items[0][1]} — মাত্র ৳${t.items[0][2]}</span><u>অর্ডার করুন</u></span>
+<span class="ks-sitefoot"><b>আমার দোকান</b><span>পণ্য · অর্ডার ট্র্যাক · যোগাযোগ</span><small>Powered by KajSohay</small></span>
+</span><span class="ks-theme-meta"><span><b>${t.name}</b><small>${t.bn} · নমুনা প্রিভিউ</small></span><strong>${sel?'✓ নির্বাচিত':'এই থিম ব্যবহার করুন →'}</strong></span></button>`}
 
 let ksSelTheme=Math.max(0,KS_THEMES.findIndex(t=>t.name===localStorage.getItem('ks_theme')));
 function renderThemePick(){el('themePick').innerHTML=KS_THEMES.map((t,i)=>ksThemeCard(t,i,i===ksSelTheme,'pickTheme')).join('');
@@ -558,4 +567,70 @@ let tries=0;const iv=setInterval(()=>{tries++;if(tok()){clearInterval(iv);load()
 })();
 </script>
 <!-- ks-parity-end -->
-</body></html>
+<style id="ks-premium-themes-style">
+/* ===== KajSohay premium store themes ===== */
+.ks-themes{grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:20px}
+.ks-theme{padding:9px;border-radius:28px;background:linear-gradient(160deg,#fff,#f4fbf5);box-shadow:0 10px 34px rgba(10,40,25,.08)}
+.ks-theme:hover{transform:translateY(-5px);box-shadow:0 26px 56px rgba(10,40,25,.18)}
+.ks-site{display:block;overflow:hidden;border-radius:20px;border:1px solid rgba(0,0,0,.09);text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.ks-site *{box-sizing:border-box}
+.ks-browser{display:flex;align-items:center;gap:5px;padding:7px 10px;background:rgba(127,127,127,.14);font-size:10px}
+.ks-browser i{width:8px;height:8px;border-radius:50%;background:#f87171}.ks-browser i:nth-child(2){background:#fbbf24}.ks-browser i:nth-child(3){background:#34d399}
+.ks-browser u{flex:1;text-align:center;text-decoration:none;background:rgba(255,255,255,.75);color:#444;border-radius:99px;padding:2px 8px;margin-left:6px;white-space:nowrap;overflow:hidden}
+.ks-announce{display:block;text-align:center;font-size:11px;font-weight:700;letter-spacing:.02em;padding:6px 10px;background:var(--tp);color:#fff}
+.ks-fam-luxury .ks-announce,.ks-fam-editorial .ks-announce{background:var(--ta);color:#171310}
+.ks-sitenav{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--tcard);border-bottom:1px solid rgba(127,127,127,.16)}
+.ks-sitenav b{font-size:14.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ks-sitenav b em{font-style:normal;width:26px;height:26px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--tp);font-size:14px}
+.ks-navlinks{margin-left:auto;font-size:10.5px;opacity:.72;white-space:nowrap}
+.ks-navicons{font-size:13px;white-space:nowrap}.ks-navicons i{font-style:normal;position:relative}
+.ks-navicons sup{position:absolute;top:-7px;right:-8px;background:var(--tp);color:#fff;font-size:8px;border-radius:99px;padding:1px 4px}
+.ks-hero{position:relative;display:flex;align-items:center;gap:10px;padding:20px 16px;color:#fff;overflow:hidden;min-height:148px}
+.ks-hero:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.16);right:-55px;top:-80px}
+.ks-hero:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;border:22px solid rgba(255,255,255,.12);left:-45px;bottom:-70px}
+.ks-hero-copy{position:relative;z-index:1;flex:1;min-width:0}
+.ks-hero-copy small{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;backdrop-filter:blur(6px)}
+.ks-hero-copy b{display:block;font-size:23px;line-height:1.22;margin:8px 0 5px;text-wrap:balance}
+.ks-hero-copy span{display:block;font-size:11.5px;line-height:1.5;opacity:.92}
+.ks-hero-copy u{display:inline-block;margin-top:11px;background:#fff;color:#151515;text-decoration:none;font-size:11.5px;font-weight:800;padding:8px 14px;border-radius:99px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.ks-hero-visual{position:relative;z-index:1;flex:0 0 104px;text-align:center}
+.ks-hero-visual i{display:flex;align-items:center;justify-content:center;width:104px;height:104px;font-style:normal;font-size:54px;background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.45);border-radius:30px;backdrop-filter:blur(8px);box-shadow:0 18px 36px rgba(0,0,0,.28)}
+.ks-hero-visual em{display:inline-block;margin-top:8px;font-style:normal;font-size:9.5px;font-weight:700;background:rgba(0,0,0,.32);padding:4px 8px;border-radius:99px}
+.ks-fam-editorial .ks-hero,.ks-fam-luxury .ks-hero,.ks-fam-home .ks-hero{padding:24px 18px}
+.ks-fam-editorial .ks-hero-copy small,.ks-fam-luxury .ks-hero-copy small{text-transform:uppercase;letter-spacing:.14em;background:none;border:0;border-bottom:1px solid var(--ta);border-radius:0;padding:0 0 4px;color:var(--ta)}
+.ks-fam-editorial .ks-hero-copy u,.ks-fam-luxury .ks-hero-copy u{border-radius:3px;background:var(--ta)}
+.ks-fam-editorial .ks-hero-visual i,.ks-fam-luxury .ks-hero-visual i,.ks-fam-home .ks-hero-visual i{border-radius:999px 999px 16px 16px}
+.ks-fam-beauty .ks-hero-visual i{border-radius:58% 42% 55% 45%/52% 56% 44% 48%}
+.ks-fam-food .ks-hero-visual i{border-radius:50%;border:9px solid rgba(255,255,255,.85)}
+.ks-fam-clinic .ks-hero{color:#fff}.ks-fam-clinic .ks-hero-visual i{border-radius:24px}
+.ks-fam-sport .ks-hero-copy b{font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+.ks-fam-sport .ks-hero-visual i{transform:skewX(-7deg);border-radius:16px}
+.ks-fam-tech .ks-hero{background-image:linear-gradient(rgba(125,211,252,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.13) 1px,transparent 1px)}
+.ks-fam-tech .ks-hero-visual i{box-shadow:0 0 0 1px rgba(34,211,238,.55),0 0 34px rgba(34,211,238,.55)}
+.ks-fam-grocery .ks-hero{min-height:128px}.ks-fam-course .ks-hero-visual i{border-radius:18px;transform:rotate(-4deg)}
+.ks-chips{display:flex;gap:6px;padding:11px 12px 2px;overflow:hidden}
+.ks-chips i{font-style:normal;font-size:10.5px;font-weight:700;padding:6px 11px;border-radius:99px;border:1px solid rgba(127,127,127,.3);background:var(--tcard);white-space:nowrap}
+.ks-chips i.on{background:var(--tp);border-color:var(--tp);color:#fff}
+.ks-sec-head{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 8px}
+.ks-sec-head b{font-size:15px}.ks-sec-head small{font-size:10.5px;font-weight:700;color:var(--tp)}
+.ks-mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 12px}
+.ks-mp{display:block;background:var(--tcard);border:1px solid rgba(127,127,127,.16);border-radius:var(--trad);overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.07)}
+.ks-mp-media{position:relative;display:flex;align-items:center;justify-content:center;height:74px;overflow:hidden}
+.ks-mp-media:before{content:"";position:absolute;width:86px;height:86px;border-radius:50%;background:rgba(255,255,255,.2);right:-26px;top:-38px}
+.ks-mp-media i{font-style:normal;font-size:40px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));position:relative}
+.ks-mp-media em{position:absolute;left:7px;top:7px;font-style:normal;background:#dc2626;color:#fff;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:99px}
+.ks-mp-media u{position:absolute;right:7px;top:7px;text-decoration:none;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);color:#444;display:flex;align-items:center;justify-content:center;font-size:12px}
+.ks-mp-body{display:block;padding:8px 9px 10px}
+.ks-mp-body b{display:block;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ks-stars{display:block;color:#f59e0b;font-size:10px;letter-spacing:1px;margin:3px 0}.ks-stars span{color:inherit;opacity:.75;letter-spacing:0;font-weight:700}
+.ks-mp-price{display:flex;align-items:baseline;gap:6px}.ks-mp-price strong{font-size:14.5px;color:var(--tp)}.ks-mp-price s{font-size:10.5px;opacity:.5}
+.ks-mp-add{display:block;text-align:center;text-decoration:none;margin-top:7px;background:var(--tp);color:#fff;font-size:10.5px;font-weight:800;padding:7px 6px;border-radius:99px}
+.ks-fam-editorial .ks-mp-add,.ks-fam-luxury .ks-mp-add{border-radius:3px}
+.ks-featured{display:flex;align-items:center;gap:8px;margin:12px;padding:11px 13px;border-radius:var(--trad);background:var(--tp);color:#fff;font-size:11px}
+.ks-featured span{flex:1;opacity:.92}.ks-featured u{text-decoration:none;background:#fff;color:#151515;font-weight:800;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.ks-sitefoot{display:block;text-align:center;padding:13px 10px 15px;background:rgba(0,0,0,.86);color:#eee}
+.ks-sitefoot b{display:block;font-size:13px}.ks-sitefoot span{display:block;font-size:10px;opacity:.75;margin:4px 0}.ks-sitefoot small{font-size:9px;opacity:.5}
+.ks-theme-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 6px 5px}
+.ks-theme-meta b{font-size:17px}.ks-theme-meta strong{white-space:nowrap;font-size:13px}
+@media(max-width:520px){.ks-themes{grid-template-columns:1fr}.ks-navlinks{display:none}.ks-hero-copy b{font-size:21px}.ks-hero-visual{flex-basis:92px}.ks-hero-visual i{width:92px;height:92px;font-size:47px}}
+</style></body></html>
