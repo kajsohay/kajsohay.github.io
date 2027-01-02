@@ -36,19 +36,22 @@ function corsOrigin(req){
   return null;}
 function makeJson(req){
   const origin=corsOrigin(req);
-  return (o,status=200,extra={})=>new Response(JSON.stringify(o),{status,headers:{
-    'content-type':'application/json; charset=utf-8',
+  // 204/205/304 are null-body statuses: Response constructor throws if given a body,
+  // which broke CORS preflight (OPTIONS returned 500 instead of 204).
+  return (o,status=200,extra={})=>{const nullBody=status===204||status===205||status===304;
+    return new Response(nullBody?null:JSON.stringify(o),{status,headers:{
+    ...(nullBody?{}:{'content-type':'application/json; charset=utf-8'}),
     'x-content-type-options':'nosniff','x-frame-options':'DENY','referrer-policy':'no-referrer',
     'cache-control':'no-store',"content-security-policy":"default-src 'none'; frame-ancestors 'none'",
     ...(origin?{'access-control-allow-origin':origin,'vary':'Origin',
       'access-control-allow-headers':'content-type,authorization',
       'access-control-allow-methods':'GET,POST,OPTIONS','access-control-max-age':'86400'}:{}),
-    ...extra}});}
+    ...extra}});};} 
 const validImage=v=>{const x=String(v||'');return !x||/^https:\/\/[^\s"'<>]+$/i.test(x)||/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(x)};
 export async function handle(req,env){
   const url=new URL(req.url),p=url.pathname;
   const json=makeJson(req);
-  if(req.method==='OPTIONS')return corsOrigin(req)?json({},204):json({error:'origin not allowed'},403);
+  if(req.method==='OPTIONS')return corsOrigin(req)?json(null,204):json({error:'origin not allowed'},403);
   const db=env.DB;
   let body={};
   if(req.method!=='GET'){
