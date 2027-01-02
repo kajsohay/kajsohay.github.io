@@ -6,10 +6,10 @@ const uid=()=>crypto.randomUUID();
 const slugify=s=>String(s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const str=(v,max)=>String(v??'').trim().slice(0,max);
 const num=(v,min,max)=>{const n=+v;return Number.isFinite(n)?Math.min(max,Math.max(min,n)):null};
-const PW_ITER=210000;
+const PW_ITER=100000; // Cloudflare Workers PBKDF2 cap is 100000 iterations; higher throws (error 1101)
 async function hashPw(pw,salt){
   const m=String(salt).match(/^v2\$(\d+)\$(.+)$/);
-  const iter=m?+m[1]:100000, rawSalt=m?m[2]:String(salt);
+  const iter=Math.min(100000,m?+m[1]:100000), rawSalt=m?m[2]:String(salt);
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(pw)),'PBKDF2',false,['deriveBits']);
   const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(rawSalt),iterations:iter,hash:'SHA-256'},k,256);
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
