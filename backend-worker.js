@@ -239,7 +239,7 @@ export async function handle(req,env){
       if(msg.includes(name)||name.includes(msg))score=100;
       const words=name.split(' ').filter(w=>w.length>1);
       for(const w of words){if(msg.includes(w))score+=Math.max(10,w.length*4);
-        else{for(const mw of msg.split(' ')){if(mw.length>2&&w.length>2&&(w.startsWith(mw.slice(0,3))||mw.startsWith(w.slice(0,3))))score+=6;}}}
+        else{for(const mw of msg.split(' ')){if(mw.length>3&&w.length>3&&(w.startsWith(mw)||mw.startsWith(w)))score+=6;}}}
       if(score>bestScore){bestScore=score;best=x}
     }
     const wantsList=/(কি কি|কী কী|সব পণ্য|পণ্য আছে|আছে কি|আছে নাকি|তালিকা|list|products|কি আছে|কী আছে)/.test(msg);
@@ -258,6 +258,9 @@ export async function handle(req,env){
       else r+=' অর্ডার করতে নাম, ঠিকানা ও মোবাইল নম্বর দিন।';
       return json({reply:greet+r});
     }
+    const stop=new Set(['আছে','নাকি','কি','কী','দাম','কত','টাকা','সাইজ','অর্ডার','কিনতে','চাই','নিতে','নিব','নেব','পণ্য','সব','তালিকা','ডেলিভারি','চার্জ','কুরিয়ার','ক্যাশ','price','size','order','list','products','delivery','আসসালামু','সালাম','হ্যালো','hello','hi','হাই','আপনাদের','কাছে','হবে','পাব','পাওয়া','যাবে','দিন','বলুন','জানতে']);
+    const specific=msg.split(' ').filter(w=>w.length>1&&!stop.has(w));
+    if(specific.length&&!(best&&bestScore>=10))return json({reply:greet+`“${raw}” নামে কোনো পণ্য পাইনি — আমাদের দোকানে নেই। আমাদের কাছে যা আছে:\n`+list+'\nএর মধ্যে কোনটি নিতে চান?'});
     if(wantsList||asksPrice||asksOrder)return json({reply:greet+'আমাদের পণ্যগুলো:\n'+list+'\nকোনটির দাম/সাইজ জানতে চান, নাম লিখুন।'});
     return json({reply:greet+`“${raw}” নামে কোনো পণ্য পাইনি। আমাদের কাছে যা আছে:\n`+list+'\nএর মধ্যে কোনটি নিতে চান?'});
   }

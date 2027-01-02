@@ -49,14 +49,14 @@ body.dark .ks-remember .ks-box{background:rgba(255,255,255,.1);border-color:rgba
 @media(prefers-reduced-motion:reduce){.ks-remember,.ks-remember .ks-box,.ks-remember .ks-box svg{transition:none}}
 </style></head><body>
 <header><div class="wrap nav"><img src="logo.png" alt="KajSohay লোগো"><div><b>KajSohay</b><br><span>আপনার কাজে, আমাদের সহায়</span></div><a class="btn homebtn" href="index.html" aria-label="হোম পেজে ফিরুন"><span class="hic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21 11h-2.6v8.2a1 1 0 0 1-1 1h-3.9v-6.1h-3v6.1H6.6a1 1 0 0 1-1-1V11H3L12 3.2Z" fill="#fff"/></svg></span>হোম</a><nav><a href="builder.html">ওয়েবসাইট বানান</a><a href="dashboard.html">ড্যাশবোর্ড</a><a href="index.html">সার্ভিস</a></nav></div></header>
-<main><div class="wrap"><span class="pill">ড্যাশবোর্ড</span><h1>আপনার ব্যবসা, <em>এক জায়গায়।</em></h1><div class="msg" id="msg"></div>
+<main><div class="wrap"><span class="pill">ড্যাশবোর্ড</span><h1 style="font-size:32px;margin:10px 0 4px">আপনার ব্যবসা, <em>এক জায়গায়।</em></h1><div class="msg" id="msg"></div>
 <div class="card" id="authBox" style="max-width:560px"><div class="tabs"><button type="button" class="tab on" id="tabLogin" onclick="mode('login')">লগইন</button><button type="button" class="tab" id="tabSignup" onclick="mode('signup')">নতুন অ্যাকাউন্ট</button></div>
 <div id="nameRow" style="display:none"><label>নাম</label><input id="name" autocomplete="name" placeholder="আপনার নাম"></div><label>ইমেইল / মোবাইল</label><input id="identity" autocomplete="username" placeholder="Gmail অথবা মোবাইল নম্বর"><label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
 <label class="ks-remember" for="remember"><input type="checkbox" id="remember" checked><span class="ks-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="ks-rm-text">আমাকে মনে রাখুন<span class="ks-rm-hint">চালু থাকলে পরেরবার নিজে নিজেই লগইন থাকবে</span></span></label><p style="margin-top:18px"><button type="button" class="btn green" id="authBtn" onclick="auth()">লগইন করুন</button></p><p style="text-align:center;margin-top:10px"><a href="https://wa.me/8801874049936?text=পাসওয়ার্ড%20ভুলে%20গেছি" target="_blank" rel="noopener" style="color:#00a846;font-weight:700">পাসওয়ার্ড ভুলে গেছেন?</a></p><p id="authSwitch" style="margin-top:14px;color:#4c5a50"></p></div>
-<div id="app" style="display:none"><div class="row" style="justify-content:space-between"><h2 id="hello"></h2><button class="btn ghost" onclick="logout()">লগআউট</button></div>
+<div id="app" style="display:none"><div class="row" style="justify-content:space-between"><h2 id="hello" style="font-size:22px;margin:0"></h2><button class="btn ghost" onclick="logout()">লগআউট</button></div>
 <h2 style="margin-top:26px">আমার দোকান</h2><div class="grid" id="stores"></div>
 <div class="grid2" style="margin-top:26px">
-<div class="card"><h2>নতুন দোকান বানান</h2><label>দোকানের নাম</label><input id="sname"><label>ঠিকানা (ইংরেজিতে, যেমন rahim-fashion)</label><input id="sslug"><label>ক্যাটাগরি</label><select id="scat"><option>general</option><option>fashion</option><option>food</option><option>service</option><option>digital</option></select><label>থিম বাছুন — কার্ডে চাপলেই নির্বাচিত হবে</label><div class="ks-themes" id="themePick" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));max-height:640px;overflow:auto;padding:4px"></div><p id="themeSel" style="font-weight:800;color:#067a37;margin-top:10px"></p><select id="stheme" style="display:none"><option>Noir Atelier</option><option>Velvet Glow</option><option>Saffron Table</option><option>Azure Clinic</option><option>Verdant Market</option><option>Oud Royale</option><option>Arena Pulse</option><option>Maison Noir</option><option>Lumière Skin</option><option>Nova Circuit</option><option>Casa Serene</option><option>Scholar Pro</option></select><p style="margin-top:16px"><button class="btn green" onclick="createStore()">দোকান চালু করুন</button></p><div id="storeOut"></div></div>
+<div class="card"><h2>নতুন দোকান বানান</h2><label>দোকানের নাম</label><input id="sname"><label>ঠিকানা (ইংরেজিতে, যেমন rahim-fashion)</label><input id="sslug"><label>ক্যাটাগরি</label><select id="scat"><option value="general">সাধারণ</option><option value="fashion">পোশাক ও ফ্যাশন</option><option value="food">খাবার</option><option value="service">সার্ভিস</option><option value="digital">ডিজিটাল পণ্য</option></select><label>থিম বাছুন — কার্ডে চাপলেই নির্বাচিত হবে</label><div class="ks-themes" id="themePick" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:340px;overflow:auto;padding:4px;gap:10px"></div><p id="themeSel" style="font-weight:800;color:#067a37;margin-top:10px"></p><select id="stheme" style="display:none"><option>Noir Atelier</option><option>Velvet Glow</option><option>Saffron Table</option><option>Azure Clinic</option><option>Verdant Market</option><option>Oud Royale</option><option>Arena Pulse</option><option>Maison Noir</option><option>Lumière Skin</option><option>Nova Circuit</option><option>Casa Serene</option><option>Scholar Pro</option></select><p style="margin-top:16px"><button class="btn green" onclick="createStore()">দোকান চালু করুন</button></p><div id="storeOut"></div></div>
 <div class="card"><h2>পণ্য যোগ করুন</h2><label>দোকান</label><select id="pstore"></select><label>পণ্যের নাম</label><input id="pname"><label>দাম (টাকা)</label><input id="pprice" type="number" min="1"><label>সাইজ (কমা দিয়ে, যেমন M,L,XL)</label><input id="psizes"><label>পণ্যের ছবি</label><div class="imgup" id="imgUp" onclick="document.getElementById('pfile').click()"><b>📷 ছবি আপলোড করুন</b><br><small>ফোন/কম্পিউটার থেকে সরাসরি ছবি বাছুন — নিজে থেকে ছোট করে সেভ হবে</small><img id="pimgPrev" alt="পণ্যের ছবির প্রিভিউ"></div><input id="pfile" type="file" accept="image/*" style="display:none" onchange="pickImage(this)"><label>অথবা ছবির লিংক</label><input id="pimg" placeholder="https://…" oninput="previewLink()"><label>স্টক</label><input id="pstock" type="number" value="99"><p style="margin-top:16px"><button class="btn green" onclick="addProduct()">পণ্য যোগ করুন</button></p></div>
 <div class="card" id="domain"><h2>নিজের ডোমেইন যুক্ত করুন</h2><p class="sub">ধাপ: ১) নিজে ডোমেইন কিনুন ২) এখানে ডোমেইন লিখে যুক্ত করুন ৩) দেখানো DNS (CNAME) রেকর্ড আপনার ডোমেইনের সেটিংসে বসান ৪) কিছুক্ষণ পর ডোমেইন সার্চ করলেই আপনার দোকান খুলবে। ফ্রি ঠিকানা: ব্যবসারনাম.kajsohay.com (kajsohay.com চালুর পর)।</p><p class="sub">ডোমেইন আমরা বিক্রি করি না — আপনি কিনে এনে এখানে যুক্ত করুন।</p><label>দোকান</label><select id="dstore"></select><label>ডোমেইন</label><input id="domain" placeholder="yourshop.com"><p style="margin-top:16px"><button class="btn" onclick="connectDomain()">যুক্ত করুন</button></p><div id="domainOut"></div></div>
 <div class="card"><h2>সার্ভিসের আবেদন</h2><label>সার্ভিস</label><select id="service"><option value="website">ওয়েবসাইট</option><option value="agent">AI এজেন্ট</option><option value="video">ভিডিও</option><option value="post">পোস্ট/ক্যাপশন</option><option value="domain">ডোমেইন যুক্ত করা</option></select><label>বিস্তারিত</label><textarea id="details" rows="3"></textarea><p style="margin-top:16px"><button class="btn" onclick="serviceReq()">আবেদন পাঠান</button></p></div></div>
@@ -81,7 +81,7 @@ let m='login',myStores=[];
 function mode(x){m=x==='signup'?'signup':'login';
 el('tabLogin').classList.toggle('on',m==='login');el('tabSignup').classList.toggle('on',m==='signup');
 el('nameRow').style.display=m==='signup'?'block':'none';
-el('authBtn').textContent=m==='signup'?'অ্যাকাউন্ট খুলুন':'লগইন করুন';
+el('msg').textContent='';el('msg').className='msg';el('authBtn').textContent=m==='signup'?'অ্যাকাউন্ট খুলুন':'লগইন করুন';
 el('password').autocomplete=m==='signup'?'new-password':'current-password';
 el('password').placeholder=m==='signup'?'পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)':'পাসওয়ার্ড';
 el('authSwitch').innerHTML=m==='signup'
@@ -104,10 +104,10 @@ function logout(){ksClearAuth();location.href='dashboard.html?mode=login'}
 function currentUser(){try{const u=JSON.parse(ksUserRaw()||'null');return u&&typeof u==='object'?u:{}}catch(e){return {}}}
 async function enter(){if(!ksToken()){el('authBox').style.display='block';el('app').style.display='none';return}
 const u=currentUser();el('hello').textContent='আসসালামু আলাইকুম, '+(u.name||u.identity||'');
-el('authBox').style.display='none';el('app').style.display='block';
+el('msg').textContent='';el('msg').className='msg';el('authBox').style.display='none';el('app').style.display='block';const _kp=document.getElementById('ksParity');if(_kp)_kp.style.display='block';
 try{await loadAll()}catch(e){
 if(e.status===401||e.status===403){ksClearAuth();
-el('app').style.display='none';el('authBox').style.display='block';show('msg','লগইনের মেয়াদ শেষ। আবার লগইন করুন।',false)}
+el('app').style.display='none';el('authBox').style.display='block';const _kp2=document.getElementById('ksParity');if(_kp2)_kp2.style.display='none';show('msg','লগইনের মেয়াদ শেষ। আবার লগইন করুন।',false)}
 else show('msg',e.message,false)}}
 const ORDER_STATUS={pending:'অপেক্ষমাণ',confirmed:'নিশ্চিত',shipped:'পাঠানো হয়েছে',delivered:'ডেলিভারি হয়েছে',cancelled:'বাতিল'};
 let myOrders=[],orderFilter='all';
@@ -126,7 +126,7 @@ async function addProduct(){try{await api('/api/products',{method:'POST',body:JS
 async function connectDomain(){try{const d=await api('/api/domains',{method:'POST',body:JSON.stringify({store_id:el('dstore').value,domain:el('domain').value.trim()})});
 el('domainOut').innerHTML=`<div class="msg ok">${esc(d.instructions)}</div>`}catch(e){show('msg',e.message,false)}}
 async function serviceReq(){try{await api('/api/services/request',{method:'POST',body:JSON.stringify({service:el('service').value,details:el('details').value})});show('msg','আবেদন পাঠানো হয়েছে।')}catch(e){show('msg',e.message,false)}}
-['name','identity','password'].forEach(i=>el(i).addEventListener('keydown',e=>{if(e.key==='Enter')auth()}));
+['name','identity','password'].forEach(i=>{el(i).addEventListener('input',()=>{el('msg').textContent='';el('msg').className='msg'});el(i).addEventListener('keydown',e=>{if(e.key==='Enter')auth()})});
 
 const KS_THEMES=[
 {name:'Noir Atelier',bn:'পোশাক ও ফ্যাশন',fam:'editorial',primary:'#141414',accent:'#c8a24a',bg:'#f5f1e8',ink:'#171512',card:'#fffdf8',font:"Georgia,'Hind Siliguri',serif",radius:'6px',icon:'👕',sample:'কালো পাঞ্জাবি',price:'১,২৫০',hero:'নতুন কালেকশন',sub:'প্রিমিয়াম কাপড়, নিখুঁত ফিট — প্রতিদিনের স্টাইলের জন্য।',ann:'সারাদেশে ক্যাশ অন ডেলিভারি',cats:['পাঞ্জাবি','টি-শার্ট','জিন্স','জ্যাকেট'],grad:'linear-gradient(120deg,#191713,#3a3122 58%,#c8a24a)',items:[['👕','কালো পাঞ্জাবি','১,২৫০','১,৫৫০','৪.৯'],['👖','স্লিম জিন্স','৯৯০','১,২৫০','৪.৮'],['🧥','ডেনিম জ্যাকেট','১,৮৫০','২,২০০','৫.০'],['👔','অক্সফোর্ড শার্ট','৮৫০','১,০৫০','৪.৭']]},
@@ -437,8 +437,8 @@ addEventListener('resize',function(){if(menu.classList.contains('open'))place()}
 <!-- ks-parity-start -->
 <style id="ks-parity-style">
 #ksParity{max-width:1180px;margin:0 auto;padding:0 20px 70px;display:none}
-.ks-menu{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:76px;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);padding:12px;border:1px solid #e4eae4;border-radius:20px;margin:26px 0}
-.ks-menu a{padding:9px 15px;border-radius:999px;background:#f0f4f0;color:#101613;text-decoration:none;font-weight:700;font-size:15px}
+.ks-menu{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:76px;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);padding:12px;border:1px solid #e4eae4;border-radius:20px;margin:26px 0}
+.ks-menu a{padding:7px 12px;border-radius:999px;background:#f0f4f0;color:#101613;text-decoration:none;font-weight:700;font-size:15px}
 .ks-menu a:hover{background:#00c853;color:#04140a}
 .ks-sec{scroll-margin-top:160px;margin-top:26px}
 .ks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
@@ -448,7 +448,7 @@ addEventListener('resize',function(){if(menu.classList.contains('open'))place()}
 .ks-check li{margin:8px 0;font-size:17px}
 @media(max-width:700px){.ks-menu{top:64px}}
 </style>
-<section id="ksParity" aria-label="দোকান চালানোর সব অপশন">
+<section id="ksParity" style="display:none" aria-label="দোকান চালানোর সব অপশন">
 <nav class="ks-menu" aria-label="ড্যাশবোর্ড মেনু">
 <a href="#ks-overview">🏠 হোম</a><a href="#ks-products">📦 পণ্য ও স্টক</a><a href="#ks-bookings">📅 বুকিং</a><a href="#ks-customers">👥 কাস্টমার</a><a href="#ks-marketing">🎟️ মার্কেটিং</a><a href="#ks-settings">💳 পেমেন্ট ও ডেলিভারি</a><a href="#ks-landing">🚀 ল্যান্ডিং পেজ</a><a href="builder.html">🎨 ওয়েবসাইট বানান</a>
 </nav>

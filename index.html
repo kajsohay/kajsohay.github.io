@@ -267,7 +267,7 @@ body.dark .ks-remember .ks-box{background:rgba(255,255,255,.1);border-color:rgba
 <div id="su-msg" style="display:none;margin-bottom:12px;padding:13px 16px;border-radius:16px;font-weight:600"></div>
 <input id="su-name" placeholder="আপনার নাম" autocomplete="name">
 <input id="su-id" placeholder="Gmail অথবা মোবাইল নম্বর" autocomplete="username">
-<input id="su-pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password">
+<input id="su-pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" autocomplete="new-password">
 <label class="ks-remember" for="su-remember"><input type="checkbox" id="su-remember" checked><span class="ks-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="ks-rm-text">আমাকে মনে রাখুন<span class="ks-rm-hint">চালু থাকলে পরেরবার নিজে নিজেই লগইন থাকবে</span></span></label>
 <button type="button" id="su-btn" onclick="doAuth()">সাইন আপ করুন</button>
 <p style="text-align:center;margin-top:10px"><a href="https://wa.me/8801874049936?text=পাসওয়ার্ড%20ভুলে%20গেছি" target="_blank" rel="noopener" style="color:#00a846;font-weight:700">পাসওয়ার্ড ভুলে গেছেন?</a></p><p id="su-switch" style="text-align:center;margin-top:14px;color:#555">আগে সাইন আপ করেছেন? <a href="#" onclick="authMode('login');return false" style="color:#0a0a0a;font-weight:800">লগইন করুন</a></p>
@@ -362,11 +362,11 @@ function ksSaveAuth(token,user,remember){ksClearAuth();const s=remember?localSto
 let authM='signup';
 function escH(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function authMsg(text,ok){const e=document.getElementById('su-msg');e.style.display='block';e.textContent=text;e.style.background=ok?'#eafff1':'#fff1f1';e.style.border='1px solid '+(ok?'#b9f2cd':'#ffc9c9');e.style.color=ok?'#067a37':'#a11'}
-function authMode(x){authM=x;const on='background:#0a0a0a;color:#fff;border:0;box-shadow:0 0 36px rgba(0,220,120,.5)',off='background:rgba(255,255,255,.7);color:#0a0a0a;border:1px solid rgba(0,0,0,.18);box-shadow:none';
+function authMode(x){authM=x;const _sm=document.getElementById('su-msg');if(_sm){_sm.textContent='';_sm.style.display='none'}const on='background:#0a0a0a;color:#fff;border:0;box-shadow:0 0 36px rgba(0,220,120,.5)',off='background:rgba(255,255,255,.7);color:#0a0a0a;border:1px solid rgba(0,0,0,.18);box-shadow:none';
 document.getElementById('tab-signup').style.cssText='flex:1;margin-top:0;'+(x==='signup'?on:off);
 document.getElementById('tab-login').style.cssText='flex:1;margin-top:0;'+(x==='login'?on:off);
 document.getElementById('su-name').style.display=x==='signup'?'block':'none';
-document.getElementById('su-pass').placeholder=x==='signup'?'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)':'পাসওয়ার্ড';
+document.getElementById('su-pass').placeholder=x==='signup'?'পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)':'পাসওয়ার্ড';
 document.getElementById('su-pass').autocomplete=x==='signup'?'new-password':'current-password';
 document.getElementById('su-btn').textContent=x==='signup'?'সাইন আপ করুন':'লগইন করুন';
 document.getElementById('su-switch').innerHTML=x==='signup'
@@ -377,7 +377,7 @@ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'কি
 async function doAuth(){const nm=document.getElementById('su-name').value.trim(),id=document.getElementById('su-id').value.trim(),pw=document.getElementById('su-pass').value,btn=document.getElementById('su-btn');
 if(authM==='signup'&&!nm)return authMsg('আপনার নাম দিন।',false);
 if(!id)return authMsg('Gmail অথবা মোবাইল নম্বর দিন।',false);
-if(authM==='signup'&&pw.length<6)return authMsg('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।',false);
+if(authM==='signup'&&pw.length<8)return authMsg('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের দিন।',false);
 if(authM==='login'&&!pw)return authMsg('পাসওয়ার্ড দিন।',false);
 btn.disabled=true;btn.textContent='অপেক্ষা করুন…';
 try{const d=await apiCall(authM==='signup'?'/api/signup':'/api/login',{name:nm,identity:id,password:pw});

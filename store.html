@@ -11,7 +11,7 @@ body{background:var(--tbg);color:var(--tink);font-family:var(--tfont)}h1 em,.pri
 <div class="grid2" style="margin-top:30px">
 <div class="card"><h2>অর্ডার করুন</h2><div id="cart">কার্ট খালি — পণ্য থেকে “কার্টে যোগ করুন” চাপুন।</div>
 <label>আপনার নাম</label><input id="cname"><label>মোবাইল নম্বর</label><input id="cphone"><label>ঠিকানা</label><textarea id="caddr" rows="2"></textarea>
-<p style="margin:14px 0"><button class="btn green" onclick="order()">অর্ডার নিশ্চিত করুন</button></p><div id="orderOut"></div>
+<div id="checkoutSummary" aria-live="polite"></div><p style="margin:14px 0"><button class="btn green" id="orderBtn" onclick="order()">অর্ডার নিশ্চিত করুন</button></p><div id="orderOut"></div>
 <div id="bkashBox" style="display:none"><label>বিকাশে অগ্রিম পাঠালে নম্বরের শেষ ৩ ডিজিট</label><div class="row"><input id="last3" maxlength="3" style="max-width:140px"><button class="btn" onclick="bkash()">জানান</button></div></div></div>
 <div class="card"><h2>অর্ডার ট্র্যাক করুন</h2><p class="sub">অর্ডারের আইডি দিয়ে অবস্থা দেখুন।</p><label>অর্ডার আইডি</label><div class="row"><input id="trackId" placeholder="অর্ডার আইডি লিখুন" style="flex:1"><button class="btn green" onclick="trackOrder()">দেখুন</button></div><div id="trackOut" style="margin-top:14px"></div></div> <div class="card"><h2>দোকানের এজেন্টকে জিজ্ঞেস করুন</h2><div class="chatlog" id="chat"></div><div class="row" style="margin-top:12px"><input id="chatIn" placeholder="পণ্যের নাম লিখুন…" style="flex:1"><button class="btn green" onclick="chat()">পাঠান</button></div></div></div></div></main>
 <footer><div class="wrap"><a class="btn homebtn" href="index.html" aria-label="হোম পেজে ফিরুন"><span class="hic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21 11h-2.6v8.2a1 1 0 0 1-1 1h-3.9v-6.1h-3v6.1H6.6a1 1 0 0 1-1-1V11H3L12 3.2Z" fill="#fff"/></svg></span>হোম</a><p style="margin-top:16px"><b style="color:#fff">KajSohay</b> — আপনার কাজে, আমাদের সহায়</p></div></footer>
@@ -50,12 +50,14 @@ function applyStoreTheme(name){const t=KS_THEMES.find(x=>x.name===name)||KS_THEM
  r.setProperty('--tradius',t.radius);r.setProperty('--tfont',t.font);document.body.dataset.fam=t.fam;document.body.dataset.theme=t.name;window.__ksTheme=t;return t}
 
 
+const KS_CAT_BN={general:'সাধারণ',fashion:'পোশাক ও ফ্যাশন',food:'খাবার',service:'সার্ভিস',digital:'ডিজিটাল পণ্য',beauty:'বিউটি',grocery:'মুদি বাজার',electronics:'ইলেকট্রনিক্স',home:'হোম ও লিভিং',health:'স্বাস্থ্য'};
+function ksCatBn(c){return KS_CAT_BN[String(c||'').toLowerCase()]||c}
 function ksBn(n){return Number(n||0).toLocaleString('bn-BD')}
 function ksProdCard(p,t){const off=p.compare_price&&+p.compare_price>+p.price?Math.round((1-p.price/p.compare_price)*100):0;
- const rating=p.rating?`<div class="ks-rating">★★★★★ <span>${esc(p.rating)}</span></div>`:`<div class="ks-rating" style="color:#c9c9c9">★★★★★ <span>নতুন পণ্য</span></div>`;
+ const rating=p.rating?`<div class="ks-rating">★ <span>${esc(p.rating)} / ৫</span></div>`:`<div class="ks-rating" style="color:inherit;opacity:.65;letter-spacing:0">নতুন পণ্য</div>`;
  const stock=(p.stock!==null&&p.stock!==undefined)?(p.stock<=0?'<span class="stockb">স্টক শেষ</span>':p.stock<=5?`<span class="stockb ks-stock">মাত্র ${ksBn(p.stock)}টি বাকি</span>`:'<span class="stockb ks-stock">স্টকে আছে</span>'):'';
  return `<div class="card prod" id="prod-${esc(p.id)}"><div class="ks-prod-media" style="background:${t.grad}">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:`<i>${t.icon}</i>`}${off?`<span class="off">-${ksBn(off)}%</span>`:''}${stock}<button type="button" class="ks-wish" aria-label="পছন্দে রাখুন" onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'♥':'♡'">♡</button></div>
- <div class="ks-prod-body">${p.category?`<span class="ks-prod-cat">${esc(p.category)}</span>`:''}<h3>${esc(p.name)}</h3>${rating}
+ <div class="ks-prod-body">${p.category?`<span class="ks-prod-cat">${esc(ksCatBn(p.category))}</span>`:''}<h3>${esc(p.name)}</h3>${rating}
  <div class="ks-price-row"><span class="price">৳${ksBn(p.price)}</span>${off?`<s>৳${ksBn(p.compare_price)}</s>`:''}</div>
  ${p.sizes?`<label>সাইজ</label><select id="sz-${p.id}">${p.sizes.split(',').map(s=>`<option>${esc(s.trim())}</option>`).join('')}</select>`:''}
  <div class="ks-buy-row"><input type="number" min="1" value="1" id="q-${p.id}" aria-label="পরিমাণ"><button class="btn green" data-add="${esc(p.id)}" ${p.stock<=0?'disabled style="opacity:.45"':''}>🛒 কার্টে যোগ করুন</button></div></div></div>`}
@@ -64,12 +66,12 @@ function ksBuildStorefront(d,t){const wrap=document.querySelector('main .wrap');
  const first=d.products[0];
  const html=`<div class="ks-announce-bar">${esc(st.announcement||t.ann)}</div>
  <div class="ks-storenav"><b>${t.icon} ${esc(d.store.name)}</b><a href="#top">হোম</a><a href="#shop-products">পণ্য</a><a href="#order-box">অর্ডার</a><a href="#track-box">ট্র্যাক</a><a href="#agent-box">এজেন্ট</a></div>
- <section class="ks-store-hero" style="background:${t.grad}"><div><span class="eyebrow">${esc(d.store.category||t.bn)}</span><h2>${esc(t.hero)}</h2><p>${esc(t.sub)}</p>
+ <section class="ks-store-hero" style="background:${t.grad}"><div><span class="eyebrow">${esc(ksCatBn(d.store.category)||t.bn)}</span><h2>${esc(t.hero)}</h2><p>${esc(t.sub)}</p>
  <div class="ks-hero-cta"><a href="#shop-products">এখনই কিনুন →</a><a class="ghost" href="#agent-box">💬 এজেন্টকে জিজ্ঞেস করুন</a></div>
  <div class="ks-hero-stats"><div><b>${ksBn(d.products.length)}+</b><span>পণ্য</span></div><div><b>${ksBn(Math.max(0,cats.length-1))}</b><span>ক্যাটাগরি</span></div><div><b>COD</b><span>ক্যাশ অন ডেলিভারি</span></div></div></div>
  <div class="ks-hero-art">${first&&first.image_url?`<img src="${esc(first.image_url)}" alt="${esc(first.name)}">`:`<i>${t.icon}</i>`}</div></section>
  <div class="ks-trust"><div><b>💵 ক্যাশ অন ডেলিভারি</b><span>পণ্য হাতে পেয়ে টাকা দিন</span></div><div><b>🛒 সহজ অর্ডার</b><span>কার্টে যোগ করে এক ফর্মেই অর্ডার</span></div><div><b>📦 অর্ডার ট্র্যাক</b><span>আইডি দিয়ে অবস্থা দেখুন</span></div><div><b>💬 AI এজেন্ট</b><span>দাম-সাইজের উত্তর সঙ্গে সঙ্গে</span></div></div>`;
- const msg=document.getElementById('msg');msg.insertAdjacentHTML('afterend',html);
+ ['cat','shopName','shopSub'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});const msg=document.getElementById('msg');msg.insertAdjacentHTML('afterend',html);
  const sec=document.getElementById('products').closest('section');if(sec)sec.id='shop-products';
  const h2=sec?sec.querySelector('h2'):null;if(h2)h2.textContent='সব পণ্য';
  if(sec){const chips=document.createElement('div');chips.className='ks-cat-chips';
@@ -94,11 +96,22 @@ function ksBuildStorefront(d,t){const wrap=document.querySelector('main .wrap');
 }
 
 const slug=new URLSearchParams(location.search).get('s')||'';let cart=[],lastOrder=null;
-async function load(){if(!slug){show('msg','দোকানের ঠিকানা নেই।',false);return}try{const d=await api('/api/stores/'+encodeURIComponent(slug));document.title=d.store.name+' — KajSohay';shopName.textContent=d.store.name;cat.textContent=d.store.category||'দোকান';const __t=applyStoreTheme(d.store.theme);shopSub.textContent=__t.sub;window.__ksProducts=d.products;products.innerHTML=d.products.length?d.products.map(p=>ksProdCard(p,__t)).join(''):'<p>এখনো পণ্য যোগ হয়নি।</p>';ksBuildStorefront(d,__t)}catch(e){show('msg',e.message,false);shopName.textContent='দোকান পাওয়া যায়নি'}}
+async function load(){if(!slug){show('msg','দোকানের ঠিকানা নেই।',false);return}try{const d=await api('/api/stores/'+encodeURIComponent(slug));document.title=d.store.name+' — KajSohay';shopName.textContent=d.store.name;cat.textContent=ksCatBn(d.store.category)||'দোকান';const __t=applyStoreTheme(d.store.theme);shopSub.textContent=__t.sub;window.__ksProducts=d.products;window.__ksSettings=d.settings||{};products.innerHTML=d.products.length?d.products.map(p=>ksProdCard(p,__t)).join(''):'<p>এখনো পণ্য যোগ হয়নি।</p>';ksBuildStorefront(d,__t)}catch(e){show('msg',e.message,false);shopName.textContent='দোকান পাওয়া যায়নি'}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){const pr=(window.__ksProducts||[]).find(x=>x.id===b.dataset.add);if(pr)add(pr.id,pr.name)}});
-function add(id,name){const qty=Math.max(1,+document.getElementById('q-'+id).value||1);const sz=document.getElementById('sz-'+id);cart.push({product_id:id,name,qty,size:sz?sz.value:''});cartEl()}
-function cartEl(){document.getElementById('cart').innerHTML=cart.length?cart.map((c,i)=>`<div class="row" style="justify-content:space-between"><span>${esc(c.name)} × ${c.qty} ${esc(c.size)}</span><button class="btn ghost" onclick="cart.splice(${i},1);cartEl()">বাদ দিন</button></div>`).join(''):'কার্ট খালি।'}
-async function order(){try{const d=await api('/api/orders',{method:'POST',body:JSON.stringify({store_slug:slug,customer_name:cname.value,phone:cphone.value,address:caddr.value,items:cart})});lastOrder=d.order;orderOut.innerHTML=`<div class="msg ok">অর্ডার হয়েছে। মোট ${esc(d.order.total)} টাকা (ডেলিভারি চার্জসহ)। ${esc(d.order.payment)}<br><b>অর্ডার আইডি: ${esc(d.order.id)}</b> — এই আইডি দিয়ে নিচে ট্র্যাক করতে পারবেন।</div>`;document.getElementById('trackId').value=d.order.id;bkashBox.style.display='block';cart=[];cartEl()}catch(e){show('msg',e.message,false)}}
+function add(id,name){const qty=Math.max(1,+document.getElementById('q-'+id).value||1);const sz=document.getElementById('sz-'+id);const _p=(window.__ksProducts||[]).find(x=>x.id===id);cart.push({product_id:id,name,qty,size:sz?sz.value:'',price:_p?+_p.price:0});cartEl()}
+function ksTotals(){const sub=cart.reduce((a,c)=>a+(c.price||0)*c.qty,0);const area=document.getElementById('ksArea');const st=window.__ksSettings||{};const del=cart.length?(area&&area.value==='inside'?(st.delivery_inside??60):(st.delivery_outside??120)):0;return{sub,del,total:sub+del}}
+function cartEl(){document.getElementById('cart').innerHTML=cart.length?cart.map((c,i)=>`<div class="row" style="justify-content:space-between"><span>${esc(c.name)} × ${ksBn(c.qty)} ${esc(c.size)} — ৳${ksBn((c.price||0)*c.qty)}</span><button class="btn ghost" onclick="cart.splice(${i},1);cartEl()">বাদ দিন</button></div>`).join(''):'কার্ট খালি — পণ্য থেকে “কার্টে যোগ করুন” চাপুন।';
+ const t=ksTotals(),sum=document.getElementById('checkoutSummary'),btn=document.getElementById('orderBtn');
+ if(sum)sum.innerHTML=cart.length?`<div class="msg ok" style="display:block">পণ্যের মোট: ৳${ksBn(t.sub)}<br>ডেলিভারি চার্জ: ৳${ksBn(t.del)}<br><b>সর্বমোট (ক্যাশ অন ডেলিভারি): ৳${ksBn(t.total)}</b><br><small>ডিসকাউন্ট কোড থাকলে নিশ্চিত করার পর ছাড় বাদ যাবে।</small></div>`:'';
+ if(btn&&!window.__ksOrdering)btn.disabled=!cart.length;}
+window.ksCopyOrder=async function(id,btn){try{await navigator.clipboard.writeText(id);btn.textContent='✓ কপি হয়েছে'}catch(e){btn.textContent=id}};
+function ksOrderDone(d){const o=d.order;const items=(o.items||cart).map(i=>esc(i.name)+' × '+ksBn(i.qty)+(i.size?' ('+esc(i.size)+')':'')).join('<br>');
+ orderOut.innerHTML=`<div class="msg ok">✅ <b>অর্ডার নিশ্চিত হয়েছে</b><br>${items}<br>মোট: <b>৳${ksBn(o.total)}</b>${o.discount?' (ছাড় ৳'+ksBn(o.discount)+')':''} — ${esc(o.payment||'ক্যাশ অন ডেলিভারি')}<br>নাম: ${esc(cname.value)} · মোবাইল: ${esc(cphone.value)}<br><b>অর্ডার আইডি: ${esc(o.id)}</b> <button type="button" class="btn ghost" style="padding:6px 14px" onclick="ksCopyOrder('${esc(o.id)}',this)">আইডি কপি করুন</button><br><small>আইডিটি রেখে দিন — নিচে ট্র্যাক করতে পারবেন।</small></div>`;
+ document.getElementById('trackId').value=o.id;bkashBox.style.display='block';cart=[];cartEl();orderOut.scrollIntoView({behavior:'smooth',block:'center'})}
+async function order(){if(window.__ksOrdering)return;if(!cart.length)return show('msg','আগে কার্টে পণ্য যোগ করুন।',false);if(!cname.value.trim()||!cphone.value.trim()||!caddr.value.trim())return show('msg','নাম, মোবাইল নম্বর ও ঠিকানা দিন।',false);
+ window.__ksOrdering=true;const btn=document.getElementById('orderBtn');if(btn){btn.disabled=true;btn.textContent='অর্ডার পাঠানো হচ্ছে…'}
+ try{const d=await api('/api/orders',{method:'POST',body:JSON.stringify({store_slug:slug,customer_name:cname.value,phone:cphone.value,address:caddr.value,items:cart})});lastOrder=d.order;ksOrderDone(d)}
+ catch(e){show('msg',e.message,false)}finally{window.__ksOrdering=false;if(btn){btn.textContent='অর্ডার নিশ্চিত করুন';btn.disabled=!cart.length}}}
 const ORDER_STATUS={pending:'অপেক্ষমাণ',confirmed:'নিশ্চিত',shipped:'পাঠানো হয়েছে',delivered:'ডেলিভারি হয়েছে',cancelled:'বাতিল'};
 async function trackOrder(){const id=document.getElementById('trackId').value.trim(),out=document.getElementById('trackOut');if(!id){out.innerHTML='<div class="msg err">অর্ডার আইডি দিন।</div>';return}try{const d=await api('/api/orders/'+encodeURIComponent(id));const o=d.order;out.innerHTML=`<div class="msg ok">অবস্থা: <b>${esc(ORDER_STATUS[o.status]||o.status)}</b><br>মোট: ${esc(o.total)} টাকা<br>${esc((o.items||[]).map(i=>i.name+' × '+i.qty+(i.size?' ('+i.size+')':'')).join(', '))}</div>`}catch(e){out.innerHTML=`<div class="msg err">${esc(e.message)}</div>`}}
 async function bkash(){try{const d=await api('/api/payments/bkash',{method:'POST',body:JSON.stringify({order_id:lastOrder.id,last3:last3.value,amount:lastOrder.total})});show('msg','ধন্যবাদ। '+d.payment.note)}catch(e){show('msg',e.message,false)}}
@@ -165,7 +178,7 @@ header nav .ks-prof{margin-left:2px}
 .ks-prof-item:active{transform:scale(.985)}
 .ks-prof-item svg{width:17px;height:17px;flex:0 0 17px;stroke:#00a846;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ks-prof-item.danger{color:#c62828}.ks-prof-item.danger svg{stroke:#c62828}
-@media(max-width:760px){body.ks-logged-in .homebtn{display:none}body.ks-logged-in .slogan{display:none}.ks-prof-name{max-width:66px;font-size:13.5px}.ks-prof-btn{height:38px;padding-right:9px;gap:6px}.ks-prof-ava{width:29px;height:29px;flex-basis:29px}.ks-prof-menu{width:204px}}
+@media(max-width:760px){#products{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))!important}body.ks-logged-in .homebtn{display:none}body.ks-logged-in .slogan{display:none}.ks-prof-name{max-width:66px;font-size:13.5px}.ks-prof-btn{height:38px;padding-right:9px;gap:6px}.ks-prof-ava{width:29px;height:29px;flex-basis:29px}.ks-prof-menu{width:204px}}
 @media(prefers-reduced-motion:reduce){.ks-prof-btn,.ks-prof-menu,.ks-prof-chev{transition:none}}
 </style>
 <script id="ks-profile-script">
@@ -327,7 +340,7 @@ async function init(){
  try{data=await api('/api/stores/'+encodeURIComponent(slug))}catch(e){return}
  const st=data.settings||{},wrap=document.querySelector('main .wrap');if(!wrap)return;
  if(st.announcement&&!document.querySelector('.ks-announce-bar')){const bar=document.createElement('div');bar.className='msg ok';bar.style.display='block';bar.textContent='📣 '+st.announcement;wrap.insertBefore(bar,wrap.children[3]||null)}
- if(data.landing&&data.landing.active!==false){const l=data.landing;const hero=document.createElement('div');hero.className='card';hero.style.cssText='margin:26px 0;text-align:center;padding:44px 26px';
+ if(data.landing&&data.landing.active!==false&&new URLSearchParams(location.search).get('landing')){const l=data.landing;const hero=document.createElement('div');hero.className='card';hero.style.cssText='margin:26px 0;text-align:center;padding:44px 26px';
   hero.innerHTML=`<h2 style="font-size:36px">${esc2(l.headline)}</h2><p class="sub">${esc2(l.sub||'')}</p><p style="margin-top:18px"><a class="btn green" href="#products">${esc2(l.cta||'এখনই অর্ডার করুন')}</a></p>`;
   const sec=document.getElementById('products')?.closest('section');if(sec)wrap.insertBefore(hero,sec);
   if(new URLSearchParams(location.search).get('landing'))hero.scrollIntoView();}
@@ -358,11 +371,13 @@ async function init(){
   extra.innerHTML=`<label>এলাকা</label><select id="ksArea"><option value="inside">ঢাকার ভেতরে — ডেলিভারি ${st.delivery_inside??60} টাকা</option><option value="outside">ঢাকার বাইরে — ডেলিভারি ${st.delivery_outside??120} টাকা</option></select>
   <label>ডিসকাউন্ট কোড (থাকলে)</label><input id="ksCoupon" placeholder="যেমন: EID10">
   <p class="sub" style="margin-top:12px">💵 ক্যাশ অন ডেলিভারি${st.bkash?' · 📱 বিকাশ: '+esc2(st.bkash):''}${st.nagad?' · 📱 নগদ: '+esc2(st.nagad):''}</p>`;
-  const btnP=orderCard.querySelector('p');orderCard.insertBefore(extra,btnP);}
+  const btnP=orderCard.querySelector('p');orderCard.insertBefore(extra,btnP);const ar=$('ksArea');if(ar)ar.addEventListener('change',()=>window.cartEl&&cartEl());if(window.cartEl)cartEl();}
  const origOrder=window.order;
- window.order=async function(){try{const d=await api('/api/orders',{method:'POST',body:JSON.stringify({store_slug:slug,customer_name:cname.value,phone:cphone.value,address:caddr.value,items:cart,area:$('ksArea')?$('ksArea').value:'outside',coupon:$('ksCoupon')?$('ksCoupon').value.trim():''})});
-  lastOrder=d.order;orderOut.innerHTML=`<div class="msg ok">অর্ডার হয়েছে। মোট ${esc2(d.order.total)} টাকা${d.order.discount?' (ছাড় '+esc2(d.order.discount)+' টাকা)':''}। ${esc2(d.order.payment)}<br><b>অর্ডার আইডি: ${esc2(d.order.id)}</b> — এই আইডি দিয়ে নিচে ট্র্যাক করতে পারবেন।</div>`;
-  $('trackId').value=d.order.id;bkashBox.style.display='block';cart=[];cartEl()}catch(e){show('msg',e.message,false)}};
+ window.order=async function(){if(window.__ksOrdering)return;if(!cart.length)return show('msg','আগে কার্টে পণ্য যোগ করুন।',false);if(!cname.value.trim()||!cphone.value.trim()||!caddr.value.trim())return show('msg','নাম, মোবাইল নম্বর ও ঠিকানা দিন।',false);
+  window.__ksOrdering=true;const btn=$('orderBtn');if(btn){btn.disabled=true;btn.textContent='অর্ডার পাঠানো হচ্ছে…'}
+  try{const d=await api('/api/orders',{method:'POST',body:JSON.stringify({store_slug:slug,customer_name:cname.value,phone:cphone.value,address:caddr.value,items:cart,area:$('ksArea')?$('ksArea').value:'outside',coupon:$('ksCoupon')?$('ksCoupon').value.trim():''})});
+  lastOrder=d.order;ksOrderDone(d)}catch(e){show('msg',e.message,false)}
+  finally{window.__ksOrdering=false;if(btn){btn.textContent='অর্ডার নিশ্চিত করুন';btn.disabled=!cart.length}}};
  // abandoned cart capture when phone typed but order not placed
  const phone=$('cphone');let sent=false;
  if(phone)phone.addEventListener('blur',()=>{if(sent||!phone.value.trim()||!cart.length)return;sent=true;
@@ -373,13 +388,14 @@ async function init(){
   bk.innerHTML=`<h2>সার্ভিস বুকিং</h2><p class="sub">পার্লার, ক্লিনিক, টেইলরিং বা যেকোনো সার্ভিসের সময় বুক করুন।</p>
   <label>আপনার নাম</label><input id="bkName"><label>মোবাইল নম্বর</label><input id="bkPhone">
   <label>সার্ভিস</label><input id="bkService" placeholder="যেমন: হেয়ার কাট / টেইলরিং">
-  <div class="row"><div style="flex:1"><label>তারিখ</label><input id="bkDate" type="date"></div><div style="flex:1"><label>সময়</label><input id="bkTime" placeholder="বিকাল ৪টা"></div></div>
+  <div class="row"><div style="flex:1"><label>তারিখ</label><input id="bkDate" type="date" min="${new Date().toISOString().slice(0,10)}"></div><div style="flex:1"><label>সময়</label><input id="bkTime" placeholder="বিকাল ৪টা"></div></div>
   <label>নোট (ঐচ্ছিক)</label><input id="bkNote">
   <p style="margin:14px 0"><button class="btn green" id="bkBtn">বুকিং করুন</button></p><div id="bkOut"></div>`;
   grid.appendChild(bk);
-  $('bkBtn').onclick=async()=>{try{const d=await api('/api/bookings',{method:'POST',body:JSON.stringify({store_slug:slug,customer_name:$('bkName').value,phone:$('bkPhone').value,service:$('bkService').value,date:$('bkDate').value,time:$('bkTime').value,note:$('bkNote').value})});
-   $('bkOut').innerHTML=`<div class="msg ok">বুকিং হয়েছে। দোকান থেকে নিশ্চিত করা হবে। বুকিং আইডি: <b>${esc2(d.booking.id)}</b></div>`}
-   catch(e){$('bkOut').innerHTML=`<div class="msg err">${esc2(e.message)}</div>`}};}
+  $('bkBtn').onclick=async()=>{const bb=$('bkBtn');if(bb.disabled)return;if(!$('bkName').value.trim()||!$('bkPhone').value.trim()||!$('bkService').value.trim()||!$('bkDate').value){$('bkOut').innerHTML='<div class="msg err">নাম, মোবাইল, সার্ভিস ও তারিখ দিন।</div>';return}
+   bb.disabled=true;bb.textContent='বুকিং পাঠানো হচ্ছে…';try{const d=await api('/api/bookings',{method:'POST',body:JSON.stringify({store_slug:slug,customer_name:$('bkName').value,phone:$('bkPhone').value,service:$('bkService').value,date:$('bkDate').value,time:$('bkTime').value,note:$('bkNote').value})});
+   $('bkOut').innerHTML=`<div class="msg ok">✅ বুকিং হয়েছে — ${esc2($('bkService').value)}, ${esc2($('bkDate').value)}${$('bkTime').value?' · '+esc2($('bkTime').value):''}<br>দোকান থেকে নিশ্চিত করা হবে। বুকিং আইডি: <b>${esc2(d.booking.id)}</b> <button type="button" class="btn ghost" style="padding:6px 14px" onclick="ksCopyOrder('${esc2(d.booking.id)}',this)">আইডি কপি করুন</button></div>`}
+   catch(e){$('bkOut').innerHTML=`<div class="msg err">${esc2(e.message)}</div>`}finally{bb.disabled=false;bb.textContent='বুকিং করুন'}};}
  // pixel
  if(st.pixel_id&&/^\d+$/.test(st.pixel_id)){const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);
   window.fbq=window.fbq||function(){(window.fbq.q=window.fbq.q||[]).push(arguments)};fbq('init',st.pixel_id);fbq('track','PageView');}
@@ -493,8 +509,8 @@ body[data-fam="editorial"] .ks-hero-cta a,body[data-fam="luxury"] .ks-hero-cta a
 .ks-feat-card:hover{transform:translateY(-3px)}
 .ks-feat-card i{font-style:normal;font-size:32px;width:58px;height:58px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:16px;color:#fff}
 .ks-feat-card b{display:block;line-height:1.35}.ks-feat-card span{font-weight:800;color:var(--tp)}
-#products{grid-template-columns:repeat(4,1fr)}
-body[data-fam="grocery"] #products{grid-template-columns:repeat(4,1fr)}
+#products{grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
+body[data-fam="grocery"] #products{grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
 .prod{padding:0!important;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .prod:hover{transform:translateY(-5px);box-shadow:0 26px 54px rgba(0,0,0,.15)}
 .ks-prod-media{position:relative;height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -520,6 +536,6 @@ main section .tab{display:none!important}
 .ks-store-foot h3{color:#fff;font-size:22px;margin-bottom:8px}
 .ks-store-foot a{color:#cfe3d4;text-decoration:none;display:block;margin:7px 0}
 @media(max-width:1000px){#products{grid-template-columns:repeat(3,1fr)}.ks-featured-row,.ks-trust{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.ks-store-hero{grid-template-columns:1fr;padding:30px 22px}.ks-store-hero h2{font-size:34px}.ks-hero-art{min-height:220px}.ks-hero-art i{font-size:110px}#products{grid-template-columns:1fr 1fr;gap:12px}.ks-prod-media{height:150px}.ks-prod-media i{font-size:66px}.ks-prod-body{padding:13px}.ks-prod-body h3{font-size:16.5px}.ks-price-row .price{font-size:20px}.ks-store-foot{grid-template-columns:1fr}.ks-storenav a{padding:7px 9px;font-size:13.5px}}
+@media(max-width:760px){#products{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))!important}.ks-store-hero{grid-template-columns:1fr;padding:30px 22px}.ks-store-hero h2{font-size:34px}.ks-hero-art{min-height:220px}.ks-hero-art i{font-size:110px}#products{grid-template-columns:1fr 1fr;gap:12px}.ks-prod-media{height:150px}.ks-prod-media i{font-size:66px}.ks-prod-body{padding:13px}.ks-prod-body h3{font-size:16.5px}.ks-price-row .price{font-size:20px}.ks-store-foot{grid-template-columns:1fr}.ks-storenav a{padding:7px 9px;font-size:13.5px}}
 @media(max-width:430px){.ks-trust,.ks-featured-row{grid-template-columns:1fr}.ks-buy-row{flex-direction:column}.ks-buy-row input{width:100%}}
 </style></body></html>
